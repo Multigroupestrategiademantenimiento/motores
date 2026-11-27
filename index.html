@@ -1364,7 +1364,7 @@ body.dark .pc b{color:#12161D}body.dark .pc.e b{color:#8C95A4}body.dark .lbl{col
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 27 nov 2026, 9:45 a. m.</p>
+<p class="ver no-print">Versión 27 nov 2026, 9:55 a. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -4016,8 +4016,10 @@ body.has-dock #bradyChip{bottom:96px}
 <script type="module">
 import BradySdk from "brady-web-sdk";
 
-const ES_ANDROID = /Android/i.test(navigator.userAgent);
-const USAR_BRADY = ES_ANDROID && "bluetooth" in navigator;   // en PC se sigue usando window.print()
+/* Android también en tablets con "modo computadora" (el navegador se presenta como Linux con pantalla táctil) */
+const UA = navigator.userAgent;
+const ES_ANDROID = /Android/i.test(UA) || (navigator.userAgentData && navigator.userAgentData.platform === "Android") || (/Linux/i.test(UA) && !/CrOS/i.test(UA) && navigator.maxTouchPoints > 1);
+const USAR_BRADY = "bluetooth" in navigator;   // cualquier equipo con Bluetooth web (Chrome/Edge)
 const chip = document.getElementById("bradyChip"), tx = document.getElementById("bradyTx"), bt = document.getElementById("bradyBtn");
 const sdk = new BradySdk(estado, false);
 
@@ -4080,8 +4082,11 @@ async function imprimirBrady(lista){
 
 if (USAR_BRADY){
   chip.style.display = "flex";
-  window.printOne = id => { const m = state.motores.find(x => x.id === id); if (m) imprimirBrady([m]); };
-  window.printLabels = () => imprimirBrady(sorted(state.motores.filter(m => E.sel.has(m.id))));
+  /* Android/tablet: siempre a la M211. Computadora: a la M211 si está conectada; si no, impresión normal (hoja). */
+  const normalOne = window.printOne, normalLabels = window.printLabels;
+  const aBrady = () => ES_ANDROID || sdk.isConnected();
+  window.printOne = id => { if (!aBrady()) return normalOne(id); const m = state.motores.find(x => x.id === id); if (m) imprimirBrady([m]); };
+  window.printLabels = () => { if (!aBrady()) return normalLabels(); imprimirBrady(sorted(state.motores.filter(m => E.sel.has(m.id)))); };
 }
 </script>
 <!-- ===== Fin impresión Brady M211 ===== -->
