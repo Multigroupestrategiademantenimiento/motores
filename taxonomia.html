@@ -1338,6 +1338,10 @@ body.dark .pc b{color:#12161D}body.dark .pc.e b{color:#8C95A4}body.dark .lbl{col
 }
 </style>
 <style id="page-style"></style>
+<!-- Impresora Brady M211: SDK web de Brady -->
+<script type="importmap">
+{ "imports": { "brady-web-sdk": "https://cdn.jsdelivr.net/npm/@bradycorporation/brady-web-sdk@3.3.3/dist/bundle.js" } }
+</script>
 </head>
 <body>
 <header class="top">
@@ -1360,7 +1364,7 @@ body.dark .pc b{color:#12161D}body.dark .pc.e b{color:#8C95A4}body.dark .lbl{col
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 27 nov 2026, 9:25 a. m.</p>
+<p class="ver no-print">Versión 27 nov 2026, 9:45 a. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -3999,5 +4003,87 @@ function sampleData(){ return {motores: BASE_MOTORES.map(cleanMotor), historial:
   if (API()) loadRemote();
 })();
 </script>
+<!-- ===== Impresión Brady M211 por Bluetooth (Android + Chrome) · agregado SSO Multigroup ===== -->
+<style>
+#bradyChip{position:fixed;left:12px;bottom:12px;z-index:9999;display:none;align-items:center;gap:8px;background:#fff;border:1px solid #D9D9D9;border-radius:22px;padding:8px 14px;font:600 13px Arial,sans-serif;color:#343434;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#bradyChip i{width:10px;height:10px;border-radius:50%;background:#BDBDBD;display:inline-block}
+#bradyChip.ok i{background:#1E8E3E}
+#bradyChip button{border:0;background:#EA0029;color:#fff;border-radius:14px;padding:5px 10px;font:700 12px Arial,sans-serif}
+@media print{#bradyChip{display:none!important}}
+body.has-dock #bradyChip{bottom:96px}
+</style>
+<div id="bradyChip" class="no-print"><i></i><span id="bradyTx">M211 sin conectar</span><button type="button" id="bradyBtn">Conectar</button></div>
+<script type="module">
+import BradySdk from "brady-web-sdk";
+
+const ES_ANDROID = /Android/i.test(navigator.userAgent);
+const USAR_BRADY = ES_ANDROID && "bluetooth" in navigator;   // en PC se sigue usando window.print()
+const chip = document.getElementById("bradyChip"), tx = document.getElementById("bradyTx"), bt = document.getElementById("bradyBtn");
+const sdk = new BradySdk(estado, false);
+
+function estado(){
+  const c = sdk.isConnected();
+  chip.classList.toggle("ok", c);
+  tx.textContent = c ? (sdk.printerName || "M211") + (sdk.batteryLevelPercentage != null ? " · " + sdk.batteryLevelPercentage + "%" : "") : "M211 sin conectar";
+  bt.textContent = c ? "Desconectar" : "Conectar";
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+async function conectar(){
+  if (sdk.isConnected()) return true;
+  const ok = await sdk.showDiscoveredBleDevices();      // debe ocurrir dentro del toque del usuario
+  estado();
+  if (!ok){ toast("No se pudo conectar la M211. Enciéndala y cierre Brady Express Labels.", "bad"); return false; }
+  for (let i = 0; i < 30 && !(sdk.supplyName && sdk.supplyWidth != null); i++) await esperar(250);
+  return true;
+}
+bt.onclick = async () => { if (sdk.isConnected()){ await sdk.disconnect(); estado(); } else { await conectar(); } };
+
+/* ---- Dibujo de la etiqueta en blanco y negro (formato Multi adaptado a cinta M211) ---- */
+function textos(m){
+  const d = new DOMParser().parseFromString(labelHtml(m, "x"), "text/html");
+  const t = s => (d.querySelector(s)?.textContent || "").replace(/\s+/g, " ").trim();
+  return [t(".lx1"), t(".lx2"), t(".lx3"), t(".lx4")];
+}
+function ajustar(ctx, s, peso, max, ancho){
+  let t = max; do { ctx.font = `${peso} ${t}px Arial, Helvetica, sans-serif`; t--; } while (ctx.measureText(s).width > ancho && t > 10);
+}
+function lienzo(m){
+  const W = 880, H = 200, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#000";
+  const url = motorUrl(m.id), {n, dark} = qrMatrix(url || m.id);
+  const mod = Math.floor((H - 12) / n), lado = mod * n, x0 = 6, y0 = Math.floor((H - lado) / 2);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (dark(r, c)) x.fillRect(x0 + c * mod, y0 + r * mod, mod, mod);
+  const xt = x0 + lado + 16, an = W - xt - 8, [l1, l2, l3, l4] = textos(m);
+  x.fillRect(xt, 8, an, 54); x.fillStyle = "#fff"; ajustar(x, l1, "bold", 40, an - 20); x.fillText(l1, xt + 10, 48); x.fillStyle = "#000";
+  ajustar(x, l2, "bold", 30, an); x.fillText(l2, xt, 100);
+  ajustar(x, l3, "bold", 28, an); x.fillText(l3, xt, 142);
+  ajustar(x, l4, "normal", 26, an); x.fillText(l4, xt, 184);
+  const img = x.getImageData(0, 0, W, H), p = img.data;               // 1 bit: sin grises
+  for (let i = 0; i < p.length; i += 4){ const v = (p[i] + p[i+1] + p[i+2]) / 3 < 150 ? 0 : 255; p[i] = p[i+1] = p[i+2] = v; p[i+3] = 255; }
+  x.putImageData(img, 0, 0);
+  return new Promise((ok, mal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = mal; im.src = cv.toDataURL("image/png"); });
+}
+async function imprimirBrady(lista){
+  if (!lista.length) return;
+  if (!baseUsable()){ toast("Primero configura la dirección pública en Etiquetas QR.", "bad"); return; }
+  if (!(await conectar())) return;
+  sdk.setCopies(1); sdk.setCutOption(0);
+  let ok = 0;
+  for (const m of lista){
+    toast(`Imprimiendo ${m.id} (${ok + 1} de ${lista.length})…`);
+    if (await sdk.printBitmap(await lienzo(m))) ok++; else { toast(`La M211 rechazó ${m.id}. Revise cinta y batería.`, "bad"); break; }
+    await esperar(400);
+  }
+  if (ok) toast(`✔ ${ok} ${ok === 1 ? "etiqueta enviada" : "etiquetas enviadas"} a la M211.`, "ok");
+  estado();
+}
+
+if (USAR_BRADY){
+  chip.style.display = "flex";
+  window.printOne = id => { const m = state.motores.find(x => x.id === id); if (m) imprimirBrady([m]); };
+  window.printLabels = () => imprimirBrady(sorted(state.motores.filter(m => E.sel.has(m.id))));
+}
+</script>
+<!-- ===== Fin impresión Brady M211 ===== -->
 </body>
 </html>
