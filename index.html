@@ -1486,6 +1486,47 @@ body.dark.v-lay .dk-pop{background:rgba(30,18,22,.8);box-shadow:0 24px 50px -16p
 }
 @media (max-width:760px){body.v-lay .cx,body.v-lay .lcard,body.v-lay .panel,body.v-lay .ly-tab{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}}
 @media print{body.v-lay::before{display:none}}
+
+/* ===== Ficha: última medición arriba y casillas desplegables ===== */
+.s-med-top{margin-bottom:16px}
+.s-med-top .sec-b{padding:16px 20px}
+.fbx-wrap{margin-bottom:16px}
+.fbx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fbx{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:66px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #12000510,0 4px 14px -8px #12000522;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform 160ms ease-out,background-color 150ms ease,border-color 150ms ease}
+.fbx:active{transform:scale(.98)}
+.fbx:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
+.fbx-ic{display:grid;place-items:center;width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--navy-soft);color:var(--navy-2);transition:background-color 150ms ease,color 150ms ease}
+.fbx-ic .ic{width:20px;height:20px}
+.fbx-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.fbx-t b{font:700 15px var(--ff-h);color:var(--ink)}
+.fbx-t small{margin-top:3px;font-size:12px;color:var(--muted)}
+.fbx-t small.w{color:#C2410C;font-weight:700}
+.fbx-ch{margin-left:auto;flex-shrink:0;color:var(--faint);transition:transform 200ms var(--ease-out)}
+.fbx-ch .ic{width:18px;height:18px}
+.fbx.on{border-color:var(--navy-2);background:#FBF3F5}
+.fbx.on .fbx-ic{background:var(--navy-2);color:#fff}
+.fbx.on .fbx-ch{transform:rotate(90deg);color:var(--navy-2)}
+.fbx.on::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:#fff;border-right:1px solid var(--navy-2);border-bottom:1px solid var(--navy-2);transform:rotate(45deg);z-index:2}
+.fbx-pan{position:relative;margin-top:14px;background:#fff;border:1px solid var(--navy-2);border-radius:14px;box-shadow:0 18px 40px -24px #6e001466;animation:fbxIn 220ms var(--ease-out)}
+.fbx-ph{display:flex;align-items:center;gap:11px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.fbx-ph .fbx-ic{width:32px;height:32px;background:var(--navy-2);color:#fff}
+.fbx-ph h2{margin:0;font:700 18px var(--ff-h)}
+.fbx-ph .ib{margin-left:auto}
+.fbx-b{padding:16px 18px}
+.fbx-b .kv{max-width:760px}
+@keyframes fbxIn{from{opacity:0;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:none}}
+@media (hover:hover) and (pointer:fine){.fbx:not(.on):hover{border-color:#e3c3ca;background:#FDF8F9}}
+@media (prefers-reduced-motion:reduce){.fbx-pan{animation:none}.fbx-ch,.fbx{transition:none}}
+body.dark .fbx,body.dark .fbx-pan{background:#1B1215;border-color:#3a2a2f}
+body.dark .fbx-t b,body.dark .fbx-ph h2{color:#F1E8EA}
+body.dark .fbx-ic{background:#2E1A20;color:#FFB3C1}
+body.dark .fbx.on{background:#24161B;border-color:#FF8FA3}
+body.dark .fbx.on::after{background:#1B1215;border-color:#FF8FA3}
+body.dark .fbx-pan{border-color:#FF8FA3}
+body.dark .fbx-ph{border-color:#3a2a2f}
+@media (max-width:1100px){.fbx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.fbx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fbx{min-height:60px;padding:10px 11px;gap:9px}.fbx-ic{width:32px;height:32px}.fbx-ch{display:none}.fbx.on::after{display:none}}
+@media print{.fbx-grid,.fbx-ph .ib{display:none}.fbx-pan[hidden]{display:block!important}.fbx-pan{border-color:var(--line);box-shadow:none;margin-top:10px;break-inside:avoid;animation:none}}
 </style>
 <style id="page-style"></style>
 <!-- Impresora Brady M211: SDK web de Brady -->
@@ -1514,7 +1555,7 @@ body.dark.v-lay .dk-pop{background:rgba(30,18,22,.8);box-shadow:0 24px 50px -16p
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 2 dic 2026, 11:30 a. m.</p>
+<p class="ver no-print">Versión 2 dic 2026, 4:00 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -1740,7 +1781,12 @@ const P = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
-  table:'<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M10 10v9"/>'
+  table:'<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M10 10v9"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/>',
+  shield:'<path d="M12 3 5 6v6c0 4.2 3 7.4 7 9 4-1.6 7-4.8 7-9V6z"/><path d="m13 8-3 4h4l-3 4"/>',
+  belt:'<circle cx="6.5" cy="12" r="3.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6.5 8.5 18 9.5M6.5 15.5 18 14.5"/>',
+  bearing:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="6" r="1.2"/><circle cx="12" cy="18" r="1.2"/><circle cx="6" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  chart:'<path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -2311,6 +2357,19 @@ function renderFicha(id){
       ${stat('Rebobinados', NF0.format(r.rebob), r.causaTop ? `Causa más frecuente: ${esc(r.causaTop[0].toLowerCase())}` : 'Desde que hay registro')}
     </div>
     ${r.ult ? `<p class="sm" style="margin:12px 0 0">Último servicio: <b style="color:var(--ink)">${esc(r.ult.tipo || 'Intervención')}</b>, ${esc(fmtD(r.ult.fecha))}${parseD(r.ult.fecha) ? `, hace ${pl(Math.max(0, diffDays(parseD(r.ult.fecha), today())),'día','días')}` : ''}.</p>` : ''}`;
+  const kvN = rows => rows.filter(([, x]) => x).length;
+  const R_ARR = [['Tipo de arranque', m.arranque], ['Variador o arrancador', m.variador], ['Tablero o CCM', m.tablero], ['Interruptor o guardamotor', qty(m.breaker,'A')], ['Ajuste del relé térmico', qty(m.termico,'A')], ['Calibre del cable', m.cable], ['Sensores de temperatura', m.sensores], ['Freno', m.freno], ['Encoder', m.encoder]];
+  const R_TRA = [['Transmisión', m.transmision], ['Carga accionada', m.carga], ['Acople', m.acople], ['Bandas', m.bandas], ['Poleas', m.poleas], ['Reductor', m.reductor], ['Tolerancia de alineación', m.alineacion]];
+  const R_MEC = [['Rodamiento lado acople (DE)', m.rodDE], ['Rodamiento lado opuesto (NDE)', m.rodNDE], ['Sellos o retenes', m.sellos], ['Método de lubricación', m.metodoLub], ['Grasa', m.grasa], ['Cantidad por punto', qty(m.grasaG,'g',1)]];
+  const cyAll = cyclesOf(m), cyF = cyAll.filter(x => num(x.freq)), cyBad = cyAll.filter(x => x.c.st === 'bad' || x.c.st === 'warn');
+  const dTxt = (rows) => { const n = kvN(rows); return n ? `${n} de ${rows.length} datos` : 'Sin datos registrados'; };
+  const boxes = [
+    {k:'mtto', t:'Planes de mantenimiento', ic:'cal', body:cyAll.map(cyc).join(''), s: cyBad.length ? `${pl(cyBad.length,'plan vencido o próximo','planes vencidos o próximos')}` : cyF.length ? `${cyF.length} de ${cyAll.length} con frecuencia` : 'Sin frecuencias definidas', w:cyBad.length},
+    {k:'conf', t:'Confiabilidad', ic:'chart', body:confSec, s: hist.length ? `Con ${pl(hist.length,'servicio','servicios')}` : 'Sin servicios registrados'},
+    {k:'arr', t:'Arranque y protección', ic:'shield', body:kv(R_ARR), s:dTxt(R_ARR)},
+    {k:'tra', t:'Transmisión y carga', ic:'belt', body:kv(R_TRA), s:dTxt(R_TRA)},
+    {k:'mec', t:'Rodamientos y lubricación', ic:'bearing', body:kv(R_MEC), s:dTxt(R_MEC)}
+  ];
   const esList = hist.filter(h => h.fechaEntrada || h.fechaSalida).sort((a, b) => String(b.fechaEntrada || b.fechaSalida).localeCompare(String(a.fechaEntrada || a.fechaSalida)));
   const esSec = !esList.length ? `<p class="muted" style="margin:0">Sin entradas ni salidas registradas. Usa “Entrada y salida” para registrar cuándo entró y cuándo salió el motor.</p>`
     : `<ul class="esl">${esList.map(h => { const e = parseD(h.fechaEntrada), sa = parseD(h.fechaSalida); const d = e ? diffDays(e, sa || today()) : null;
@@ -2366,6 +2425,11 @@ function renderFicha(id){
     </div>
     ${url ? `<div class="fh-qr adm">${qrSvg(url)}<div class="row"><button class="ib" data-a="qr-png" data-id="${esc(m.id)}" title="Descargar QR en PNG" aria-label="Descargar QR">${ic('download')}</button><button class="ib" data-a="copy-link" data-id="${esc(m.id)}" title="Copiar enlace de la ficha" aria-label="Copiar enlace">${ic('link')}</button></div></div>` : ''}
   </header>
+  ${sec('s-med s-med-top', 'Última medición', medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
+  <div class="fbx-wrap">
+    <div class="fbx-grid" role="group" aria-label="Información del motor">${boxes.map(b => `<button type="button" class="fbx ${FBX === b.k ? 'on' : ''}" data-a="fbx" data-k="${b.k}" aria-expanded="${FBX === b.k}" aria-controls="fbx-${b.k}"><span class="fbx-ic">${ic(b.ic)}</span><span class="fbx-t"><b>${b.t}</b><small class="${b.w ? 'w' : ''}">${b.s}</small></span><span class="fbx-ch">${ic('chevr')}</span></button>`).join('')}</div>
+    ${boxes.map(b => `<section class="fbx-pan" id="fbx-${b.k}" data-k="${b.k}" ${FBX === b.k ? '' : 'hidden'}><div class="fbx-ph"><span class="fbx-ic">${ic(b.ic)}</span><h2>${b.t}</h2><button type="button" class="ib" data-a="fbx" data-k="${b.k}" aria-label="Cerrar">${ic('x')}</button></div><div class="fbx-b">${b.body}</div></section>`).join('')}
+  </div>
   <div class="fgrid">
     <div class="fcol">
       <section class="sec s-placa"><div class="sec-h"><h2>Placa de datos</h2></div><div class="sec-b">
@@ -2373,17 +2437,11 @@ function renderFicha(id){
           <div class="plate-h"><b>${num(m.fases) === 1 ? 'Motor monofásico' : num(m.fases) === 3 ? 'Motor de inducción trifásico' : 'Motor eléctrico'}</b><span>${esc(m.id)}</span></div>
           <div class="plate-g">${cells.map(([l, x]) => l ? pcell(l, x) : '<div class="pc e"></div>').join('')}</div>
         </div></div></section>
-      ${sec('s-arr', 'Arranque y protección', kv([['Tipo de arranque', m.arranque], ['Variador o arrancador', m.variador], ['Tablero o CCM', m.tablero], ['Interruptor o guardamotor', qty(m.breaker,'A')], ['Ajuste del relé térmico', qty(m.termico,'A')], ['Calibre del cable', m.cable], ['Sensores de temperatura', m.sensores], ['Freno', m.freno], ['Encoder', m.encoder]]))}
-      ${sec('s-tra', 'Transmisión y carga', kv([['Transmisión', m.transmision], ['Carga accionada', m.carga], ['Acople', m.acople], ['Bandas', m.bandas], ['Poleas', m.poleas], ['Reductor', m.reductor], ['Tolerancia de alineación', m.alineacion]]))}
-      ${sec('s-mec', 'Rodamientos y lubricación', kv([['Rodamiento lado acople (DE)', m.rodDE], ['Rodamiento lado opuesto (NDE)', m.rodNDE], ['Sellos o retenes', m.sellos], ['Método de lubricación', m.metodoLub], ['Grasa', m.grasa], ['Cantidad por punto', qty(m.grasaG,'g',1)]]))}
       ${sec('s-ubic', 'Ubicación y operación', (ubicar(m).L ? `<button class="btn btn-sm" style="margin-bottom:12px" data-a="lay-motor" data-id="${esc(m.id)}">${ic('table')} Ver en la taxonomía de ${esc(LID(ubicar(m).L))}${ubicar(m).E ? ', ' + esc(ubicar(m).E.nombre) : ''}</button>` : '') + kv([['País', m.pais], ['Planta', m.planta], ['Línea o máquina', m.linea], ['Equipo que acciona', m.equipo], ['Ubicación técnica SAP', m.ut], ['N.º de equipo SAP', m.equipoSap], ['Responsable', m.responsable], ['Operación', num(m.horasDia) != null ? `${fmtN(m.horasDia,1)} h por día` : ''], ['Fecha de instalación', fmtD(m.instalacion)]]))}
       ${sec('s-rep', 'Repuestos y respaldo', kv([['Motor de respaldo', m.respaldo], ['Código SAP del motor de repuesto', m.matSap], ['Taller o proveedor', m.taller], ['Garantía', garantia]]) + (m.repuestos ? `<h3 class="mg">Repuestos críticos</h3><p class="pre">${esc(m.repuestos)}</p>` : ''))}
       ${docsSec}
     </div>
     <div class="fcol">
-      ${sec('s-mtto', 'Planes de mantenimiento', cyclesOf(m).map(cyc).join(''))}
-      ${sec('s-conf', 'Confiabilidad', confSec)}
-      ${sec('s-med', 'Última medición', medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
       ${meds.length ? sec('s-trend', 'Tendencia', `<div id="trend">${trendHtml(m)}</div>`) : ''}
       ${sec('s-es', 'Entradas y salidas', esSec, `<button class="btn btn-sm" data-a="es-new" data-id="${esc(m.id)}">${ic('plus')} Entrada y salida</button>`)}
       ${sec('s-hist', 'Historial de servicios', histSec, `<button class="btn btn-sm adm" data-a="hist-new" data-id="${esc(m.id)}">${ic('plus')} Servicio</button>`)}
@@ -2392,6 +2450,13 @@ function renderFicha(id){
   </div>
   ${insulSec(m)}`;
   if (anim) $$('.plate.anim .pc').forEach((el, i) => el.style.animationDelay = (i * 30) + 'ms');
+}
+let FBX = '';
+function toggleFbx(k){
+  FBX = FBX === k ? '' : k;
+  $$('.fbx').forEach(b => { const on = b.dataset.k === FBX; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
+  $$('.fbx-pan').forEach(p => { p.hidden = p.dataset.k !== FBX; });
+  const p = FBX && $('#fbx-' + FBX); if (p) { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight) p.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
 }
 /* ---- Franjas de resistencia de aislamiento por criticidad (valores en MΩ) ---- */
 const INSUL = {
@@ -4108,6 +4173,7 @@ document.addEventListener('click', ev => {
     case 'edit': motorModal(id); break;
     case 'del-motor': closeModal(true); deleteMotor(id); break;
     case 'hist-new': histModal(id); break;
+    case 'fbx': toggleFbx(b.dataset.k); break;
     case 'es-new': histModal(id, true); break;
     case 'es-out': esOutModal(id); break;
     case 'med-new': medModal(id); break;
