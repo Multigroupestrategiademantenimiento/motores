@@ -1589,6 +1589,29 @@ body.dark .mh-n td{background:#1E1418;color:#F1E8EA}
 @media (max-width:1000px){.mt-wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.mh-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.mh-sum div:first-child{grid-column:1/-1}.mh-r td.l:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}.mh-t td.l small{max-width:120px}body.dark .mh-r td.l:first-child{background:#1B1215}}
 @media print{.mh-go{display:none}}
+
+/* ===== Mediciones en la ficha (tabla + detalle) ===== */
+.sec-n{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;margin-left:6px;border-radius:999px;background:var(--navy-2);color:#fff;font:700 13px var(--ff);vertical-align:3px}
+.mh-in .mh-r.sel td{background:#FBEFF2}
+.mh-in .mh-r.sel td.l:first-child{box-shadow:inset 4px 0 0 var(--navy-2)}
+.mh-in .mh-r.sel td.mhc-warn{background:var(--warn-soft)}
+.mh-in .mh-r.sel td.mhc-bad{background:var(--bad-soft)}
+.mh-det{margin-top:16px;padding:16px 18px;border:1px solid #ecd6db;border-radius:12px;background:linear-gradient(180deg,#FBF5F6,#fff 120px)}
+.mh-det.flash{animation:fbxIn 220ms var(--ease-out)}
+.md-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.md-k{font-size:12px;font-weight:700;color:var(--navy-2)}
+.md-hd h3{margin:2px 0 0;font:800 24px/1.1 var(--ff-h);color:var(--ink)}
+.md-hd p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.mh-st.big{padding:5px 12px;font-size:13px;flex-shrink:0}
+.md-hd{position:relative;padding-right:40px}.md-x{position:absolute;top:-4px;right:-6px}.md-hd > .mh-st.big{margin-right:4px}
+.mh-tip{font-weight:700;color:var(--navy-2)}
+.mh-in .mh-r:not(.sel) td.l b{text-decoration:underline;text-decoration-color:#e3c3ca;text-underline-offset:3px}
+body.dark .mh-det{background:#1E1418;border-color:#3a2a2f}
+body.dark .md-hd h3{color:#F1E8EA}
+body.dark .mh-in .mh-r.sel td{background:#2A1A1F}
+@media (prefers-reduced-motion:reduce){.mh-det.flash{animation:none}}
+@media (max-width:760px){.mh-det{padding:14px 12px}.mh-det .mets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mh-det .met{padding:9px 10px}.mh-in .mh-r.sel td.l:first-child{background:#FBEFF2}body.dark .mh-in .mh-r.sel td.l:first-child{background:#2A1A1F}}
+@media print{.mh-r:not(.sel) td{background:none}}
 </style>
 <style id="page-style"></style>
 <!-- Impresora Brady M211: SDK web de Brady -->
@@ -1617,7 +1640,7 @@ body.dark .mh-n td{background:#1E1418;color:#F1E8EA}
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 2 dic 2026, 4:30 p. m.</p>
+<p class="ver no-print">Versión 2 dic 2026, 6:00 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2487,7 +2510,7 @@ function renderFicha(id){
     </div>
     ${url ? `<div class="fh-qr adm">${qrSvg(url)}<div class="row"><button class="ib" data-a="qr-png" data-id="${esc(m.id)}" title="Descargar QR en PNG" aria-label="Descargar QR">${ic('download')}</button><button class="ib" data-a="copy-link" data-id="${esc(m.id)}" title="Copiar enlace de la ficha" aria-label="Copiar enlace">${ic('link')}</button></div></div>` : ''}
   </header>
-  ${sec('s-med s-med-top', 'Última medición', meds.length > 1 ? `<div class="mt-wrap"><div class="mt-main">${medSec}</div>${medHistCard(m, meds)}</div>` : medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
+  ${sec('s-med s-med-top', `Mediciones${meds.length ? ` <span class="sec-n">${NF0.format(meds.length)}</span>` : ''}`, meds.length ? medPanel(m, meds) : medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
   <div class="fbx-wrap">
     <div class="fbx-grid" role="group" aria-label="Información del motor">${boxes.map(b => `<button type="button" class="fbx ${FBX === b.k ? 'on' : ''}" data-a="fbx" data-k="${b.k}" aria-expanded="${FBX === b.k}" aria-controls="fbx-${b.k}"><span class="fbx-ic">${ic(b.ic)}</span><span class="fbx-t"><b>${b.t}</b><small class="${b.w ? 'w' : ''}">${b.s}</small></span><span class="fbx-ch">${ic('chevr')}</span></button>`).join('')}</div>
     ${boxes.map(b => `<section class="fbx-pan" id="fbx-${b.k}" data-k="${b.k}" ${FBX === b.k ? '' : 'hidden'}><div class="fbx-ph"><span class="fbx-ic">${ic(b.ic)}</span><h2>${b.t}</h2><button type="button" class="ib" data-a="fbx" data-k="${b.k}" aria-label="Cerrar">${ic('x')}</button></div><div class="fbx-b">${b.body}</div></section>`).join('')}
@@ -2530,50 +2553,54 @@ const MH_COLS = [
   ['megger','Aislam.','Aislamiento a 1 min','MΩ'],['ip','IP','Índice de polarización',''],['dR','Desb. R','Desbalance de resistencia','%'],['r1','R dev.','Resistencia de devanado','Ω'],
   ['rpmMed','rpm','Velocidad medida','rpm'],['ultra','Ultras.','Ultrasonido','dBµV']];
 const MH_ST = {ok:'En rango', warn:'Revisar', bad:'Crítico', info:'Referencia', sin:'Sin evaluar'};
-function medHistCard(m, meds){
-  const pts = meds.slice().reverse().map(md => ({md, v:vibMax(md), r:evalMed(m, md)})).filter(x => x.v != null);
-  const W = 260, H = 64, P = 8, mx = Math.max(...pts.map(p => p.v), 0.1);
-  const t0 = pts.length ? parseD(pts[0].md.fecha).getTime() : 0, t1 = pts.length ? parseD(pts[pts.length - 1].md.fecha).getTime() : 1;
-  const X = t => pts.length < 2 || t1 === t0 ? W / 2 : P + (t - t0) / (t1 - t0) * (W - 2 * P), Y = v => H - P - v / mx * (H - 2 * P);
-  const col = st => st === 'bad' ? 'var(--bad)' : st === 'warn' ? 'var(--warn-c)' : 'var(--ok-c)';
-  const vst = p => { const it = p.r.items.filter(i => VIBK.includes(i.k)).reduce((a, b) => SEV[b.st] > SEV[a ? a.st : 'sin'] ? b : a, null); return it ? it.st : 'info'; };
-  const spark = pts.length >= 2 ? `<svg class="mh-sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--navy-2)" stroke-width="2" stroke-linejoin="round" points="${pts.map(p => `${X(parseD(p.md.fecha).getTime()).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}"/>${pts.map(p => `<circle cx="${X(parseD(p.md.fecha).getTime()).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4" fill="${col(vst(p))}" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>` : '';
-  return `<aside class="mh-card">
-    <div class="mh-h"><span class="mh-ic">${ic('table')}</span><div><b>Historial de mediciones</b><small>${pl(meds.length,'medición','mediciones')}, del ${esc(fmtD(meds[meds.length - 1].fecha))} al ${esc(fmtD(meds[0].fecha))}</small></div></div>
-    ${spark ? `<div class="mh-spw">${spark}<span class="mh-sl">Vibración máxima (mm/s)</span></div>` : ''}
-    <ul class="mh-l">${meds.slice(0, 4).map(md => { const v = vibMax(md), r = evalMed(m, md), st = r.worst ? r.worst.st : 'sin'; return `<li><span>${esc(fmtD(md.fecha))}</span><b>${v != null ? fmtN(v, 2) + ' <small>mm/s</small>' : '—'}</b><em class="mh-st st-${st}">${MH_ST[st] || ''}</em></li>`; }).join('')}</ul>
-    <button type="button" class="btn btn-pri mh-go" data-a="med-hist" data-id="${esc(m.id)}">${ic('table')} Ver historial</button>
-  </aside>`;
+const MSEL = {}, MGRP = ['Vibración','Temperatura','Eléctricas','Aislamiento y devanados','Otros'];
+function medDetail(m, md, meds){
+  const r = evalMed(m, md), vl = vibLimits(m), latest = meds[0] && meds[0].id === md.id;
+  const i = meds.findIndex(x => x.id === md.id), prev = meds[i + 1];
+  const v = vibMax(md), pv = prev ? vibMax(prev) : null, dv = v != null && pv != null ? v - pv : null;
+  const st = r.worst ? r.worst.st : 'sin';
+  return `<div class="md-hd"><div><span class="md-k">${latest ? 'Última medición' : 'Medición seleccionada'}</span><button type="button" class="ib md-x" data-a="med-close" data-id="${esc(m.id)}" aria-label="Cerrar detalle" title="Cerrar">${ic('x')}</button><h3>${esc(fmtD(md.fecha) || 'Sin fecha')}</h3><p>${md.tecnico ? `Tomada por ${esc(md.tecnico)}` : 'Sin técnico registrado'}${dv != null && Math.abs(dv) >= 0.01 ? `. Vibración máxima ${dv > 0 ? 'subió' : 'bajó'} ${fmtN(Math.abs(dv), 2)} mm/s contra el ${esc(fmtD(prev.fecha))}` : ''}.</p></div><span class="mh-st st-${st} big">${MH_ST[st]}</span></div>
+    ${r.items.length ? MGRP.filter(g => r.items.some(it => it.g === g)).map(g => `<h3 class="mg">${g}</h3><div class="mets">${r.items.filter(it => it.g === g).map(it => `<div class="met"><div class="met-l">${esc(it.l)}</div><div class="met-v">${fmtN(it.v, 2)}<small>${it.u}</small></div><div class="met-n s-${it.st}"><i class="dot b-${it.st === 'info' ? 'sin' : it.st}"></i><span>${esc(it.note)}</span></div></div>`).join('')}</div>`).join('') : '<p class="muted">La medición no tiene valores.</p>'}
+    ${md.notas ? `<p class="sm" style="margin:12px 0 0;white-space:pre-line">${esc(md.notas)}</p>` : ''}
+    <p class="ref">Criterios: vibración según ISO 10816 para motor ${vl.g} (alerta desde ${fmtN(vl.z[1])} mm/s, alarma desde ${fmtN(vl.z[2])} mm/s); desbalance de voltaje según NEMA MG-1 (máximo recomendado 1 %); aislamiento e índice de polarización según IEEE 43 (mínimos 5 MΩ e IP 2.0); rodamientos 80/90 °C; carcasa contra ${fmtN(num(m.tempMax) || 80,0)} °C.</p>`;
 }
-function medHistModal(id){
-  const m = state.motores.find(x => x.id === id); if (!m) return;
-  const meds = (IDX.meds[m.id] || []).slice();
+function medPanel(m, meds){
+  const selId = meds.some(x => x.id === MSEL[m.id]) ? MSEL[m.id] : '', selMd = meds.find(x => x.id === selId);
   const rows = meds.map(md => { const r = evalMed(m, md), by = {}; r.items.forEach(it => by[it.k] = it); return {md, r, by}; });
   const cols = MH_COLS.filter(([k]) => rows.some(x => x.by[k]));
   const vibCols = cols.filter(([k]) => VIBK.includes(k)).length, tCols = cols.filter(([k]) => ['env','tDE','tNDE','temp','tBor','tAmb'].includes(k)).length, oCols = cols.length - vibCols - tCols;
-  const fmtC = (it, u) => { const d = u === '%' || u === '°C' || u === 'gE' ? (u === 'gE' ? 2 : 1) : u === 'rpm' || u === 'V' || u === 'MΩ' ? 0 : 2; return fmtN(it.v, d); };
+  const fmtC = (it, u) => fmtN(it.v, u === 'gE' ? 2 : u === '°C' || u === '%' ? 1 : u === 'rpm' || u === 'V' || u === 'MΩ' ? 0 : 2);
   const bad = rows.filter(x => x.r.worst && x.r.worst.st === 'bad').length, warn = rows.filter(x => x.r.worst && x.r.worst.st === 'warn').length;
-  const body = `<div class="mh-sum">
-      <div><b>${NF0.format(meds.length)}</b><span>mediciones</span></div>
+  return `<div class="mh-in" data-m="${esc(m.id)}">
+    <div class="mh-sum">
+      <div><b>${NF0.format(meds.length)}</b><span>${meds.length === 1 ? 'medición' : 'mediciones'}</span></div>
       <div><b>${esc(fmtD(meds[meds.length - 1].fecha))}</b><span>primera</span></div>
       <div><b>${esc(fmtD(meds[0].fecha))}</b><span>última</span></div>
       <div class="${bad ? 'b' : ''}"><b>${NF0.format(bad)}</b><span>en estado crítico</span></div>
       <div class="${warn ? 'w' : ''}"><b>${NF0.format(warn)}</b><span>para revisar</span></div>
     </div>
-    <p class="mh-lg"><span><i class="st-ok"></i>En rango</span><span><i class="st-warn"></i>Revisar (zona C)</span><span><i class="st-bad"></i>Crítico (zona D)</span><span>1 = lado acoplado (DE), 2 = lado libre (NDE). Toca una fila para ver su fuente y notas.</span></p>
+    <p class="mh-lg"><span><i class="st-ok"></i>En rango</span><span><i class="st-warn"></i>Revisar (zona C)</span><span><i class="st-bad"></i>Crítico (zona D)</span><span>1 = lado acoplado (DE), 2 = lado libre (NDE).<b class="mh-tip">Toca una fecha para ver su detalle.</b></span></p>
     <div class="scrollx mh-tw"><table class="mh-t">
       <thead><tr class="mh-g"><th rowspan="2" class="l">Fecha</th>${vibCols ? `<th colspan="${vibCols}">Vibración, velocidad RMS (mm/s)</th>` : ''}${tCols ? `<th colspan="${tCols}">Envolvente y temperatura</th>` : ''}${oCols ? `<th colspan="${oCols}">Otros</th>` : ''}<th rowspan="2" class="l">Estado</th><th rowspan="2" class="adm"></th></tr>
       <tr>${cols.map(([k, h, l, u]) => `<th title="${esc(l)}${u ? ' (' + u + ')' : ''}">${h}${u && u !== h && !VIBK.includes(k) ? `<small>${u}</small>` : ''}</th>`).join('')}</tr></thead>
       <tbody>${rows.map((x, i) => { const prev = rows[i + 1], v = vibMax(x.md), pv = prev ? vibMax(prev.md) : null, dv = v != null && pv != null ? v - pv : null, st = x.r.worst ? x.r.worst.st : 'sin';
-        return `<tr class="mh-r" data-i="${i}" tabindex="0" aria-expanded="false"><td class="l"><b>${esc(fmtD(x.md.fecha))}</b>${x.md.tecnico ? `<small>${esc(x.md.tecnico)}</small>` : ''}</td>${cols.map(([k, , l, u]) => { const it = x.by[k]; return it ? `<td class="mhc-${it.st}" title="${esc(l)}: ${esc(it.note || '')}">${fmtC(it, u)}</td>` : '<td class="e">—</td>'; }).join('')}<td class="l"><span class="mh-st st-${st}">${MH_ST[st]}</span>${dv != null && Math.abs(dv) >= 0.01 ? `<small class="mh-d ${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? 'Subió' : 'Bajó'} ${fmtN(Math.abs(dv), 2)} mm/s</small>` : ''}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(x.md.id)}" aria-label="Borrar medición" title="Borrar">${ic('trash')}</button></td></tr>
-        <tr class="mh-n" hidden><td colspan="${cols.length + 3}">${x.r.worst && x.r.worst.st !== 'ok' && x.r.worst.st !== 'info' ? `<p><b>${esc(x.r.worst.l)}:</b> ${esc(x.r.worst.note)}.</p>` : ''}${x.md.notas ? `<p>${esc(x.md.notas)}</p>` : '<p class="muted">Sin notas.</p>'}</td></tr>`; }).join('')}</tbody>
-    </table></div>`;
-  openModal({title:`Historial de mediciones de ${m.id.replace(/-/g, '\u2011')}`, body, wide:true, foot:`<button type="button" class="btn" data-a="modal-close">Cerrar</button>`, onMount: form => {
-    form.classList.add('mh-md');
-    form.addEventListener('click', ev => { const tr = ev.target.closest('.mh-r'); if (!tr || ev.target.closest('[data-a]')) return; const n = tr.nextElementSibling; n.hidden = !n.hidden; tr.setAttribute('aria-expanded', !n.hidden); tr.classList.toggle('open', !n.hidden); });
-    form.addEventListener('keydown', ev => { const tr = ev.target.closest && ev.target.closest('.mh-r'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); tr.click(); } });
-  }});
+        return `<tr class="mh-r ${x.md.id === selId ? 'sel' : ''}" data-mid="${esc(x.md.id)}" tabindex="0" aria-selected="${x.md.id === selId}"><td class="l"><b>${esc(fmtD(x.md.fecha))}</b>${x.md.tecnico ? `<small>${esc(x.md.tecnico)}</small>` : ''}</td>${cols.map(([k, , l, u]) => { const it = x.by[k]; return it ? `<td class="mhc-${it.st}" title="${esc(l)}: ${esc(it.note || '')}">${fmtC(it, u)}</td>` : '<td class="e">—</td>'; }).join('')}<td class="l"><span class="mh-st st-${st}">${MH_ST[st]}</span>${dv != null && Math.abs(dv) >= 0.01 ? `<small class="mh-d ${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? 'Subió' : 'Bajó'} ${fmtN(Math.abs(dv), 2)} mm/s</small>` : ''}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(x.md.id)}" aria-label="Borrar medición" title="Borrar">${ic('trash')}</button></td></tr>`; }).join('')}</tbody>
+    </table></div>
+    <div class="mh-det" id="mh-det" ${selMd ? '' : 'hidden'}>${selMd ? medDetail(m, selMd, meds) : ''}</div>
+  </div>`;
 }
+function selMed(mid, mdId){
+  if (MSEL[mid] === mdId) mdId = '';
+  MSEL[mid] = mdId;
+  const m = state.motores.find(x => x.id === mid), meds = IDX.meds[mid] || [], md = meds.find(x => x.id === mdId); if (!m || (mdId && !md)) return;
+  $$('.mh-in .mh-r').forEach(tr => { const on = tr.dataset.mid === mdId; tr.classList.toggle('sel', on); tr.setAttribute('aria-selected', on); });
+  const d = $('#mh-det'); if (!d) return;
+  if (!mdId) { d.hidden = true; d.innerHTML = ''; return; }
+  d.hidden = false; d.innerHTML = medDetail(m, md, meds); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+  const r = d.getBoundingClientRect(); if (r.top > innerHeight - 120) d.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+document.addEventListener('click', ev => { const tr = ev.target.closest && ev.target.closest('.mh-in .mh-r'); if (!tr || ev.target.closest('[data-a]')) return; selMed(tr.closest('.mh-in').dataset.m, tr.dataset.mid); });
+document.addEventListener('keydown', ev => { const tr = ev.target.closest && ev.target.closest('.mh-in .mh-r'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); selMed(tr.closest('.mh-in').dataset.m, tr.dataset.mid); } });
 /* ---- Franjas de resistencia de aislamiento por criticidad (valores en MΩ) ---- */
 const INSUL = {
   bt: {t:'Motores de baja tensión (< 1 kV)', u:'MΩ', rows:[
@@ -3392,11 +3419,12 @@ function renderLay(){
   <section class="panel stage-p"><div class="stage">${lineSvg(L, LI, sel && sel.cod)}</div>
     <div class="leg-l"><span class="mob-only">Desliza el dibujo de lado para ver toda la línea.</span>${al ? `<span><i class="lg-bad">2 de 4</i>Motores en alerta de los que tiene el equipo</span>` : ''}<span class="muted">Toca un equipo para ver sus motores.</span></div>
   </section>
-  ${al ? lineAlerts(L, LI) : ''}
   ${aux.length ? `<div class="auxs">${aux.map(e => { const ms = LI.eq[e.cod] || []; const st = worstOf(ms); return `<button class="auxc ${sel && sel.cod === e.cod ? 'on' : ''}" data-a="lay-eq" data-v="${esc(e.cod)}"><span class="ax-c">${esc(e.sap)}</span><span class="ax-n">${esc(e.nombre)}</span>${ms.length ? (nAlert(ms) ? `<span class="ax-p ax-bad">${nAlert(ms)} de ${ms.length} en alerta</span>` : `<span class="ax-p ax-ok">${pl(ms.length,'motor','motores')}</span>`) : '<span class="ax-0">Sin motores</span>'}</button>`; }).join('')}</div>` : ''}
+  ${sel ? '' : (al ? lineAlerts(L, LI) : '')}
   <section class="panel eqp" id="eqp">${sel ? `<div class="eqp-h"><div><span class="eqp-c">${esc(sel.sap)}${sel.aux ? ', sistema auxiliar' : ''}</span><h2>${esc(sel.nombre)}</h2></div><div class="eqp-a"><span class="sm">${pl(selMs.length,'motor','motores')}${selMs.length ? `, ${fmtN(kwSum(selMs),1)} kW` : ''}${nAlert(selMs) ? `, <b class="ink">${nAlert(selMs)} con alerta${nAlert(selMs) === 1 ? '' : 's'}</b>` : ''}</span><button class="btn btn-sm btn-pri" data-a="new-eq" data-id="${esc(sel.cod)}" data-v="${esc(P.id + '|' + L.id)}">${ic('plus')} Agregar motor</button></div></div>
       ${selMs.length ? motorTable(selMs) : `<div class="empty" style="padding:28px 16px"><p>Este equipo no tiene motores registrados. Al crear o editar un motor, pon este número en “N.º de equipo SAP”.</p></div>`}`
     : `<div class="empty" style="padding:28px 16px"><p>Toca un equipo del dibujo para ver sus motores.</p></div>`}</section>
+  ${sel && al ? lineAlerts(L, LI) : ''}
   ${LI.sinEq.length ? `<section class="panel" style="margin-top:16px"><div class="tbl-meta"><span>${pl(LI.sinEq.length,'motor de esta línea tiene','motores de esta línea tienen')} un N.º de equipo SAP que no está en la taxonomía</span></div>${motorTable(LI.sinEq)}</section>` : ''}`;
 }
 
@@ -4085,7 +4113,7 @@ function medModal(id){
       if (showErrs(form, errs)) return;
       const md = cleanMed({...fd, id:uid('M'), motorId:m.id});
       MEDK.forEach(k => { const n = num(md[k]); md[k] = n == null ? '' : String(n); });
-      state.mediciones.push(md);
+      state.mediciones.push(md); MSEL[m.id] = md.id;
       persist(); closeModal();
       const r = evalMed(m, md); toast(r.worst && r.worst.st === 'bad' ? `Medición guardada. Atención, ${r.worst.l}: ${r.worst.note}.` : 'Medición guardada.', r.worst && r.worst.st === 'bad' ? 'bad' : '');
       render();
@@ -4290,7 +4318,7 @@ document.addEventListener('click', ev => {
     case 'del-motor': closeModal(true); deleteMotor(id); break;
     case 'hist-new': histModal(id); break;
     case 'fbx': toggleFbx(b.dataset.k); break;
-    case 'med-hist': medHistModal(id); break;
+    case 'med-close': if (MSEL[id]) selMed(id, MSEL[id]); break;
     case 'es-new': histModal(id, true); break;
     case 'es-out': esOutModal(id); break;
     case 'med-new': medModal(id); break;
