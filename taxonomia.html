@@ -1612,6 +1612,29 @@ body.dark .mh-in .mh-r.sel td{background:#2A1A1F}
 @media (prefers-reduced-motion:reduce){.mh-det.flash{animation:none}}
 @media (max-width:760px){.mh-det{padding:14px 12px}.mh-det .mets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mh-det .met{padding:9px 10px}.mh-in .mh-r.sel td.l:first-child{background:#FBEFF2}body.dark .mh-in .mh-r.sel td.l:first-child{background:#2A1A1F}}
 @media print{.mh-r:not(.sel) td{background:none}}
+
+/* grupos de columnas en la tabla de mediciones: solo tonos vino */
+.mh-t thead tr:not(.mh-g) th.gv{background:#E2C2C9;color:#4a000d}
+.mh-t thead tr:not(.mh-g) th.gt{background:#EFD9DE;color:#5c0716}
+.mh-t thead tr:not(.mh-g) th.go{background:#F8EBEE;color:#6e0014}
+.mh-t tr.mh-g th.gv{background:#5a0010}
+.mh-t tr.mh-g th.gt{background:#86061f}
+.mh-t tr.mh-g th.go{background:#b0263f}
+.mh-t td.gv{background:#FAF0F2}
+.mh-t td.gt{background:#FCF6F7}
+.mh-t td.go{background:#FEFBFB}
+.mh-t thead th.g0{border-left:2px solid #fff}
+.mh-t td.g0{border-left:2px solid #EAD3D8}
+.mh-in .mh-r.sel td.gv,.mh-in .mh-r.sel td.gt,.mh-in .mh-r.sel td.go{background:#F5E1E6}
+.mh-t td.mhc-warn{background:var(--warn-soft)!important}
+.mh-t td.mhc-bad{background:var(--bad-soft)!important}
+body.dark .mh-t thead tr:not(.mh-g) th.gv{background:#4A1824;color:#FFD0D9}
+body.dark .mh-t thead tr:not(.mh-g) th.gt{background:#3A1520;color:#FFD0D9}
+body.dark .mh-t thead tr:not(.mh-g) th.go{background:#2C121A;color:#FFD0D9}
+body.dark .mh-t td.gv{background:#26141A}
+body.dark .mh-t td.gt{background:#211217}
+body.dark .mh-t td.go{background:#1C1014}
+body.dark .mh-t td.g0,body.dark .mh-t thead th.g0{border-left-color:#3a2a2f}
 </style>
 <style id="page-style"></style>
 <!-- Impresora Brady M211: SDK web de Brady -->
@@ -1640,7 +1663,7 @@ body.dark .mh-in .mh-r.sel td{background:#2A1A1F}
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 2 dic 2026, 6:45 p. m.</p>
+<p class="ver no-print">Versión 2 dic 2026, 7:15 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2569,6 +2592,8 @@ function medPanel(m, meds){
   const rows = meds.map(md => { const r = evalMed(m, md), by = {}; r.items.forEach(it => by[it.k] = it); return {md, r, by}; });
   const cols = MH_COLS.filter(([k]) => rows.some(x => x.by[k]));
   const vibCols = cols.filter(([k]) => VIBK.includes(k)).length, tCols = cols.filter(([k]) => ['env','tDE','tNDE','temp','tBor','tAmb'].includes(k)).length, oCols = cols.length - vibCols - tCols;
+  const TK = ['env','tDE','tNDE','temp','tBor','tAmb'], gOf = k => VIBK.includes(k) ? 'gv' : TK.includes(k) ? 'gt' : 'go', firstOf = {}; cols.forEach(([k]) => { const g = gOf(k); if (!(g in firstOf)) firstOf[g] = k; });
+  const gc = k => `${gOf(k)}${firstOf[gOf(k)] === k ? ' g0' : ''}`;
   const fmtC = (it, u) => fmtN(it.v, u === 'gE' ? 2 : u === '°C' || u === '%' ? 1 : u === 'rpm' || u === 'V' || u === 'MΩ' ? 0 : 2);
   const bad = rows.filter(x => x.r.worst && x.r.worst.st === 'bad').length, warn = rows.filter(x => x.r.worst && x.r.worst.st === 'warn').length;
   return `<div class="mh-in" data-m="${esc(m.id)}">
@@ -2581,10 +2606,10 @@ function medPanel(m, meds){
     </div>
     <p class="mh-lg"><span><i class="st-ok"></i>En rango</span><span><i class="st-warn"></i>Revisar (zona C)</span><span><i class="st-bad"></i>Crítico (zona D)</span><span>1 = lado acoplado (DE), 2 = lado libre (NDE).<b class="mh-tip">Toca una fecha para ver su detalle.</b></span></p>
     <div class="scrollx mh-tw"><table class="mh-t">
-      <thead><tr class="mh-g"><th rowspan="2" class="l">Fecha</th>${vibCols ? `<th colspan="${vibCols}">Vibración, velocidad RMS (mm/s)</th>` : ''}${tCols ? `<th colspan="${tCols}">Envolvente y temperatura</th>` : ''}${oCols ? `<th colspan="${oCols}">Otros</th>` : ''}<th rowspan="2" class="l">Estado</th><th rowspan="2" class="adm"></th></tr>
-      <tr>${cols.map(([k, h, l, u]) => `<th title="${esc(l)}${u ? ' (' + u + ')' : ''}">${h}${u && u !== h && !VIBK.includes(k) ? `<small>${u}</small>` : ''}</th>`).join('')}</tr></thead>
+      <thead><tr class="mh-g"><th rowspan="2" class="l">Fecha</th>${vibCols ? `<th colspan="${vibCols}" class="gv g0">Vibración, velocidad RMS (mm/s)</th>` : ''}${tCols ? `<th colspan="${tCols}" class="gt g0">Envolvente y temperatura</th>` : ''}${oCols ? `<th colspan="${oCols}" class="go g0">Otros</th>` : ''}<th rowspan="2" class="l">Estado</th><th rowspan="2" class="adm"></th></tr>
+      <tr>${cols.map(([k, h, l, u]) => `<th class="${gc(k)}" title="${esc(l)}${u ? ' (' + u + ')' : ''}">${h}${u && u !== h && !VIBK.includes(k) ? `<small>${u}</small>` : ''}</th>`).join('')}</tr></thead>
       <tbody>${rows.map((x, i) => { const prev = rows[i + 1], v = vibMax(x.md), pv = prev ? vibMax(prev.md) : null, dv = v != null && pv != null ? v - pv : null, st = x.r.worst ? x.r.worst.st : 'sin';
-        return `<tr class="mh-r ${x.md.id === selId ? 'sel' : ''}" data-mid="${esc(x.md.id)}" tabindex="0" aria-selected="${x.md.id === selId}"><td class="l"><b>${esc(fmtD(x.md.fecha))}</b>${x.md.tecnico ? `<small>${esc(x.md.tecnico)}</small>` : ''}</td>${cols.map(([k, , l, u]) => { const it = x.by[k]; return it ? `<td class="mhc-${it.st}" title="${esc(l)}: ${esc(it.note || '')}">${fmtC(it, u)}</td>` : '<td class="e">—</td>'; }).join('')}<td class="l"><span class="mh-st st-${st}">${MH_ST[st]}</span>${dv != null && Math.abs(dv) >= 0.01 ? `<small class="mh-d ${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? 'Subió' : 'Bajó'} ${fmtN(Math.abs(dv), 2)} mm/s</small>` : ''}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(x.md.id)}" aria-label="Borrar medición" title="Borrar">${ic('trash')}</button></td></tr>`; }).join('')}</tbody>
+        return `<tr class="mh-r ${x.md.id === selId ? 'sel' : ''}" data-mid="${esc(x.md.id)}" tabindex="0" aria-selected="${x.md.id === selId}"><td class="l"><b>${esc(fmtD(x.md.fecha))}</b></td>${cols.map(([k, , l, u]) => { const it = x.by[k]; return it ? `<td class="${gc(k)} mhc-${it.st}" title="${esc(l)}: ${esc(it.note || '')}">${fmtC(it, u)}</td>` : `<td class="${gc(k)} e">—</td>`; }).join('')}<td class="l g0"><span class="mh-st st-${st}">${MH_ST[st]}</span>${dv != null && Math.abs(dv) >= 0.01 ? `<small class="mh-d ${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? 'Subió' : 'Bajó'} ${fmtN(Math.abs(dv), 2)} mm/s</small>` : ''}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(x.md.id)}" aria-label="Borrar medición" title="Borrar">${ic('trash')}</button></td></tr>`; }).join('')}</tbody>
     </table></div>
     <div class="mh-det" id="mh-det" ${selMd ? '' : 'hidden'}>${selMd ? medDetail(m, selMd, meds) : ''}</div>
   </div>`;
