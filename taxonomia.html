@@ -1527,6 +1527,68 @@ body.dark .fbx-ph{border-color:#3a2a2f}
 @media (max-width:1100px){.fbx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.fbx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fbx{min-height:60px;padding:10px 11px;gap:9px}.fbx-ic{width:32px;height:32px}.fbx-ch{display:none}.fbx.on::after{display:none}}
 @media print{.fbx-grid,.fbx-ph .ib{display:none}.fbx-pan[hidden]{display:block!important}.fbx-pan{border-color:var(--line);box-shadow:none;margin-top:10px;break-inside:avoid;animation:none}}
+
+/* ===== Historial de mediciones ===== */
+.mt-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.mt-main{min-width:0}
+.mh-card{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid #ecd6db;border-radius:12px;background:linear-gradient(180deg,#FBF3F5,#fff 70%)}
+.mh-h{display:flex;align-items:center;gap:10px}
+.mh-ic{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:9px;background:var(--navy-2);color:#fff}
+.mh-ic .ic{width:18px;height:18px}
+.mh-h b{display:block;font:700 16px/1.15 var(--ff-h);color:var(--ink)}
+.mh-h small{display:block;font-size:12px;color:var(--muted)}
+.mh-spw{position:relative;padding:6px 4px 2px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.mh-sp{display:block;width:100%;height:64px}
+.mh-sl{display:block;font-size:11px;color:var(--faint);text-align:right;padding:0 4px 2px}
+.mh-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mh-l li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.mh-l li:last-child{border-bottom:0}
+.mh-l b{font:700 15px var(--ff-h);font-variant-numeric:tabular-nums}
+.mh-l b small{font:500 11px var(--ff);color:var(--muted)}
+.mh-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-style:normal;font-weight:700;white-space:nowrap;background:#EEF0F3;color:var(--muted)}
+.mh-st.st-ok{background:var(--ok-soft);color:var(--ok)}
+.mh-st.st-warn{background:var(--warn-soft);color:var(--warn)}
+.mh-st.st-bad{background:var(--bad-soft);color:var(--bad)}
+.mh-go{justify-content:center;width:100%}
+.mh-md.md.wide{width:min(1180px,100%)}
+.mh-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mh-sum div{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#FAFAFB}
+.mh-sum b{display:block;font:700 20px/1.1 var(--ff-h);font-variant-numeric:tabular-nums}
+.mh-sum span{font-size:12px;color:var(--muted)}
+.mh-sum .b{background:var(--bad-soft);border-color:#f3c4cd}.mh-sum .b b{color:var(--bad)}
+.mh-sum .w{background:var(--warn-soft);border-color:#efd9ad}.mh-sum .w b{color:var(--warn)}
+.mh-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:12px;color:var(--muted)}
+.mh-lg span{display:inline-flex;align-items:center;gap:6px}
+.mh-lg i{width:10px;height:10px;border-radius:3px}
+.mh-lg i.st-ok{background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}.mh-lg i.st-warn{background:var(--warn-soft);box-shadow:inset 0 0 0 1px var(--warn)}.mh-lg i.st-bad{background:var(--bad-soft);box-shadow:inset 0 0 0 1px var(--bad)}
+.mh-tw{border:1px solid var(--line);border-radius:10px}
+.mh-t{width:100%;border-collapse:collapse;font-size:13px}
+.mh-t th{padding:8px 8px;background:#F6F1F2;color:var(--muted);font-weight:600;font-size:12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.mh-t th small{display:block;font-weight:400;font-size:10.5px}
+.mh-t tr.mh-g th{background:#2a0008;color:#fff;font-weight:600}
+.mh-t th.l,.mh-t td.l{text-align:left}
+.mh-t td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-t td.l b{display:block;font-weight:700}
+.mh-t td.l small{display:block;font-size:11.5px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.mh-t td.e{color:var(--faint)}
+.mh-t td.mhc-warn{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.mh-t td.mhc-bad{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.mh-t .mh-d{display:block;margin-top:3px;font-size:11px;font-weight:600}
+.mh-d.up{color:var(--bad)}.mh-d.dn{color:var(--ok)}
+.mh-r{cursor:pointer}
+.mh-r:focus-visible{outline:2px solid var(--navy-2);outline-offset:-2px}
+.mh-r.open td{border-bottom-color:transparent}
+.mh-n td{text-align:left;white-space:normal;background:#FBF8F9;font-size:12.5px;color:var(--ink);padding:10px 14px}
+.mh-n p{margin:0 0 4px;overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.mh-r:hover td:not(.mhc-warn):not(.mhc-bad){background:#FBF5F6}}
+body.dark .mh-card{background:linear-gradient(180deg,#24161B,#1B1215 70%);border-color:#3a2a2f}
+body.dark .mh-spw,body.dark .mh-sum div{background:#1B1215;border-color:#3a2a2f}
+body.dark .mh-h b{color:#F1E8EA}
+body.dark .mh-t th{background:#24161B}
+body.dark .mh-n td{background:#1E1418;color:#F1E8EA}
+@media (max-width:1000px){.mt-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.mh-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.mh-sum div:first-child{grid-column:1/-1}.mh-r td.l:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}.mh-t td.l small{max-width:120px}body.dark .mh-r td.l:first-child{background:#1B1215}}
+@media print{.mh-go{display:none}}
 </style>
 <style id="page-style"></style>
 <!-- Impresora Brady M211: SDK web de Brady -->
@@ -1555,7 +1617,7 @@ body.dark .fbx-ph{border-color:#3a2a2f}
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 2 dic 2026, 4:00 p. m.</p>
+<p class="ver no-print">Versión 2 dic 2026, 4:30 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2425,7 +2487,7 @@ function renderFicha(id){
     </div>
     ${url ? `<div class="fh-qr adm">${qrSvg(url)}<div class="row"><button class="ib" data-a="qr-png" data-id="${esc(m.id)}" title="Descargar QR en PNG" aria-label="Descargar QR">${ic('download')}</button><button class="ib" data-a="copy-link" data-id="${esc(m.id)}" title="Copiar enlace de la ficha" aria-label="Copiar enlace">${ic('link')}</button></div></div>` : ''}
   </header>
-  ${sec('s-med s-med-top', 'Última medición', medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
+  ${sec('s-med s-med-top', 'Última medición', meds.length > 1 ? `<div class="mt-wrap"><div class="mt-main">${medSec}</div>${medHistCard(m, meds)}</div>` : medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
   <div class="fbx-wrap">
     <div class="fbx-grid" role="group" aria-label="Información del motor">${boxes.map(b => `<button type="button" class="fbx ${FBX === b.k ? 'on' : ''}" data-a="fbx" data-k="${b.k}" aria-expanded="${FBX === b.k}" aria-controls="fbx-${b.k}"><span class="fbx-ic">${ic(b.ic)}</span><span class="fbx-t"><b>${b.t}</b><small class="${b.w ? 'w' : ''}">${b.s}</small></span><span class="fbx-ch">${ic('chevr')}</span></button>`).join('')}</div>
     ${boxes.map(b => `<section class="fbx-pan" id="fbx-${b.k}" data-k="${b.k}" ${FBX === b.k ? '' : 'hidden'}><div class="fbx-ph"><span class="fbx-ic">${ic(b.ic)}</span><h2>${b.t}</h2><button type="button" class="ib" data-a="fbx" data-k="${b.k}" aria-label="Cerrar">${ic('x')}</button></div><div class="fbx-b">${b.body}</div></section>`).join('')}
@@ -2445,7 +2507,6 @@ function renderFicha(id){
       ${meds.length ? sec('s-trend', 'Tendencia', `<div id="trend">${trendHtml(m)}</div>`) : ''}
       ${sec('s-es', 'Entradas y salidas', esSec, `<button class="btn btn-sm" data-a="es-new" data-id="${esc(m.id)}">${ic('plus')} Entrada y salida</button>`)}
       ${sec('s-hist', 'Historial de servicios', histSec, `<button class="btn btn-sm adm" data-a="hist-new" data-id="${esc(m.id)}">${ic('plus')} Servicio</button>`)}
-      ${medsSec}
     </div>
   </div>
   ${insulSec(m)}`;
@@ -2457,6 +2518,61 @@ function toggleFbx(k){
   $$('.fbx').forEach(b => { const on = b.dataset.k === FBX; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
   $$('.fbx-pan').forEach(p => { p.hidden = p.dataset.k !== FBX; });
   const p = FBX && $('#fbx-' + FBX); if (p) { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight) p.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+}
+
+/* ---- Historial de mediciones (ficha) ---- */
+const MH_COLS = [
+  ['vDEH','1H','DE horizontal','mm/s'],['vDEV','1V','DE vertical','mm/s'],['vDEA','1A','DE axial','mm/s'],
+  ['vNDEH','2H','NDE horizontal','mm/s'],['vNDEV','2V','NDE vertical','mm/s'],['vNDEA','2A','NDE axial','mm/s'],
+  ['env','Env.','Aceleración envolvente','gE'],['tDE','Rod. DE','Temperatura rodamiento DE','°C'],['tNDE','Rod. NDE','Temperatura rodamiento NDE','°C'],
+  ['temp','Carcasa','Temperatura de carcasa','°C'],['tBor','Bornera','Temperatura de bornera','°C'],['tAmb','Ambiente','Temperatura ambiente','°C'],
+  ['vProm','V prom.','Voltaje promedio','V'],['dV','Desb. V','Desbalance de voltaje','%'],['iProm','I prom.','Corriente promedio','A'],['dI','Desb. I','Desbalance de corriente','%'],
+  ['megger','Aislam.','Aislamiento a 1 min','MΩ'],['ip','IP','Índice de polarización',''],['dR','Desb. R','Desbalance de resistencia','%'],['r1','R dev.','Resistencia de devanado','Ω'],
+  ['rpmMed','rpm','Velocidad medida','rpm'],['ultra','Ultras.','Ultrasonido','dBµV']];
+const MH_ST = {ok:'En rango', warn:'Revisar', bad:'Crítico', info:'Referencia', sin:'Sin evaluar'};
+function medHistCard(m, meds){
+  const pts = meds.slice().reverse().map(md => ({md, v:vibMax(md), r:evalMed(m, md)})).filter(x => x.v != null);
+  const W = 260, H = 64, P = 8, mx = Math.max(...pts.map(p => p.v), 0.1);
+  const t0 = pts.length ? parseD(pts[0].md.fecha).getTime() : 0, t1 = pts.length ? parseD(pts[pts.length - 1].md.fecha).getTime() : 1;
+  const X = t => pts.length < 2 || t1 === t0 ? W / 2 : P + (t - t0) / (t1 - t0) * (W - 2 * P), Y = v => H - P - v / mx * (H - 2 * P);
+  const col = st => st === 'bad' ? 'var(--bad)' : st === 'warn' ? 'var(--warn-c)' : 'var(--ok-c)';
+  const vst = p => { const it = p.r.items.filter(i => VIBK.includes(i.k)).reduce((a, b) => SEV[b.st] > SEV[a ? a.st : 'sin'] ? b : a, null); return it ? it.st : 'info'; };
+  const spark = pts.length >= 2 ? `<svg class="mh-sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--navy-2)" stroke-width="2" stroke-linejoin="round" points="${pts.map(p => `${X(parseD(p.md.fecha).getTime()).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}"/>${pts.map(p => `<circle cx="${X(parseD(p.md.fecha).getTime()).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4" fill="${col(vst(p))}" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>` : '';
+  return `<aside class="mh-card">
+    <div class="mh-h"><span class="mh-ic">${ic('table')}</span><div><b>Historial de mediciones</b><small>${pl(meds.length,'medición','mediciones')}, del ${esc(fmtD(meds[meds.length - 1].fecha))} al ${esc(fmtD(meds[0].fecha))}</small></div></div>
+    ${spark ? `<div class="mh-spw">${spark}<span class="mh-sl">Vibración máxima (mm/s)</span></div>` : ''}
+    <ul class="mh-l">${meds.slice(0, 4).map(md => { const v = vibMax(md), r = evalMed(m, md), st = r.worst ? r.worst.st : 'sin'; return `<li><span>${esc(fmtD(md.fecha))}</span><b>${v != null ? fmtN(v, 2) + ' <small>mm/s</small>' : '—'}</b><em class="mh-st st-${st}">${MH_ST[st] || ''}</em></li>`; }).join('')}</ul>
+    <button type="button" class="btn btn-pri mh-go" data-a="med-hist" data-id="${esc(m.id)}">${ic('table')} Ver historial</button>
+  </aside>`;
+}
+function medHistModal(id){
+  const m = state.motores.find(x => x.id === id); if (!m) return;
+  const meds = (IDX.meds[m.id] || []).slice();
+  const rows = meds.map(md => { const r = evalMed(m, md), by = {}; r.items.forEach(it => by[it.k] = it); return {md, r, by}; });
+  const cols = MH_COLS.filter(([k]) => rows.some(x => x.by[k]));
+  const vibCols = cols.filter(([k]) => VIBK.includes(k)).length, tCols = cols.filter(([k]) => ['env','tDE','tNDE','temp','tBor','tAmb'].includes(k)).length, oCols = cols.length - vibCols - tCols;
+  const fmtC = (it, u) => { const d = u === '%' || u === '°C' || u === 'gE' ? (u === 'gE' ? 2 : 1) : u === 'rpm' || u === 'V' || u === 'MΩ' ? 0 : 2; return fmtN(it.v, d); };
+  const bad = rows.filter(x => x.r.worst && x.r.worst.st === 'bad').length, warn = rows.filter(x => x.r.worst && x.r.worst.st === 'warn').length;
+  const body = `<div class="mh-sum">
+      <div><b>${NF0.format(meds.length)}</b><span>mediciones</span></div>
+      <div><b>${esc(fmtD(meds[meds.length - 1].fecha))}</b><span>primera</span></div>
+      <div><b>${esc(fmtD(meds[0].fecha))}</b><span>última</span></div>
+      <div class="${bad ? 'b' : ''}"><b>${NF0.format(bad)}</b><span>en estado crítico</span></div>
+      <div class="${warn ? 'w' : ''}"><b>${NF0.format(warn)}</b><span>para revisar</span></div>
+    </div>
+    <p class="mh-lg"><span><i class="st-ok"></i>En rango</span><span><i class="st-warn"></i>Revisar (zona C)</span><span><i class="st-bad"></i>Crítico (zona D)</span><span>1 = lado acoplado (DE), 2 = lado libre (NDE). Toca una fila para ver su fuente y notas.</span></p>
+    <div class="scrollx mh-tw"><table class="mh-t">
+      <thead><tr class="mh-g"><th rowspan="2" class="l">Fecha</th>${vibCols ? `<th colspan="${vibCols}">Vibración, velocidad RMS (mm/s)</th>` : ''}${tCols ? `<th colspan="${tCols}">Envolvente y temperatura</th>` : ''}${oCols ? `<th colspan="${oCols}">Otros</th>` : ''}<th rowspan="2" class="l">Estado</th><th rowspan="2" class="adm"></th></tr>
+      <tr>${cols.map(([k, h, l, u]) => `<th title="${esc(l)}${u ? ' (' + u + ')' : ''}">${h}${u && u !== h && !VIBK.includes(k) ? `<small>${u}</small>` : ''}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map((x, i) => { const prev = rows[i + 1], v = vibMax(x.md), pv = prev ? vibMax(prev.md) : null, dv = v != null && pv != null ? v - pv : null, st = x.r.worst ? x.r.worst.st : 'sin';
+        return `<tr class="mh-r" data-i="${i}" tabindex="0" aria-expanded="false"><td class="l"><b>${esc(fmtD(x.md.fecha))}</b>${x.md.tecnico ? `<small>${esc(x.md.tecnico)}</small>` : ''}</td>${cols.map(([k, , l, u]) => { const it = x.by[k]; return it ? `<td class="mhc-${it.st}" title="${esc(l)}: ${esc(it.note || '')}">${fmtC(it, u)}</td>` : '<td class="e">—</td>'; }).join('')}<td class="l"><span class="mh-st st-${st}">${MH_ST[st]}</span>${dv != null && Math.abs(dv) >= 0.01 ? `<small class="mh-d ${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? 'Subió' : 'Bajó'} ${fmtN(Math.abs(dv), 2)} mm/s</small>` : ''}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(x.md.id)}" aria-label="Borrar medición" title="Borrar">${ic('trash')}</button></td></tr>
+        <tr class="mh-n" hidden><td colspan="${cols.length + 3}">${x.r.worst && x.r.worst.st !== 'ok' && x.r.worst.st !== 'info' ? `<p><b>${esc(x.r.worst.l)}:</b> ${esc(x.r.worst.note)}.</p>` : ''}${x.md.notas ? `<p>${esc(x.md.notas)}</p>` : '<p class="muted">Sin notas.</p>'}</td></tr>`; }).join('')}</tbody>
+    </table></div>`;
+  openModal({title:`Historial de mediciones de ${m.id.replace(/-/g, '\u2011')}`, body, wide:true, foot:`<button type="button" class="btn" data-a="modal-close">Cerrar</button>`, onMount: form => {
+    form.classList.add('mh-md');
+    form.addEventListener('click', ev => { const tr = ev.target.closest('.mh-r'); if (!tr || ev.target.closest('[data-a]')) return; const n = tr.nextElementSibling; n.hidden = !n.hidden; tr.setAttribute('aria-expanded', !n.hidden); tr.classList.toggle('open', !n.hidden); });
+    form.addEventListener('keydown', ev => { const tr = ev.target.closest && ev.target.closest('.mh-r'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); tr.click(); } });
+  }});
 }
 /* ---- Franjas de resistencia de aislamiento por criticidad (valores en MΩ) ---- */
 const INSUL = {
@@ -4174,6 +4290,7 @@ document.addEventListener('click', ev => {
     case 'del-motor': closeModal(true); deleteMotor(id); break;
     case 'hist-new': histModal(id); break;
     case 'fbx': toggleFbx(b.dataset.k); break;
+    case 'med-hist': medHistModal(id); break;
     case 'es-new': histModal(id, true); break;
     case 'es-out': esOutModal(id); break;
     case 'med-new': medModal(id); break;
