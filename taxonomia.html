@@ -1736,7 +1736,7 @@ body.has-dock #bradyHelp{bottom:144px}
 .ins-h td.c-bad{color:#C8102E;font-weight:800}
 .ins-fig{margin:0 0 16px;position:relative}
 .ins-fig .ins-svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 6px 22px rgba(0,0,0,.14)}
-.ins-fig:not(.on){opacity:.85}
+.ins-fig.no{opacity:.5;filter:grayscale(.6)}
 .ins-fig figcaption{position:absolute;top:-10px;right:18px;background:#C8102E;color:#fff;font:700 12px Arial,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .ins-live{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 body.dark .ins-logo{background:#1B1215;border-color:#3a2a2f}body.dark .ins-logo span{color:#F1E8EA}
@@ -1826,6 +1826,17 @@ body.dark .pts-g{background:#231A1E;border-color:#3a2a2f}body.dark .pts-g h3,bod
 body.dark .cd{background:#1B1215}body.dark .cd.out{background:#160F12}body.dark .cd:hover{background:#231A1E}body.dark .cd-n,body.dark .cal-mes,body.dark .cal-k b,body.dark .cal-sh{color:#F1E8EA}
 body.dark .cal-g{background:#3a2a2f}body.dark .cal-f select{background:#1B1215;color:#F1E8EA;border-color:#3a2a2f}body.dark .cal-t td{border-color:#3a2a2f}
 body.dark .cs-m,body.dark .cs-m b{color:#F1E8EA}body.dark .cs-d{background:#2A2024;color:#F1E8EA}body.dark .p-ms,body.dark .p-m{background:#1B1215;border-color:#3a2a2f}
+.ins-apl{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#E2F5EA;border:2px solid #1E8E5A;color:#0F4F31}
+.ins-apl > span{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#1E8E5A;color:#fff;font:800 16px Arial,sans-serif}
+.ins-apl b{display:block;font:800 15.5px var(--ff-h);letter-spacing:.2px}
+.ins-apl small{display:block;font-size:12.5px;color:#2B5A43}
+.ins-cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:center;margin:0 0 12px;padding:12px;border-radius:12px;border:1px solid #E3E6EB;background:#fff;border-left:6px solid #0B1F3A}
+.ins-bar{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:#EEF0F3;margin:8px 0 16px}
+.ins-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#1E8E5A}
+.ins-bar i.st-warn{background:#D99A2B}.ins-bar i.st-bad{background:#C8102E}.ins-bar i.st-sin,.ins-bar i.st-info{background:#8D99AA}
+.ins-bar span{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #12161D;font-size:11px;font-weight:700;color:#12161D;padding:16px 0 0 4px;white-space:nowrap}
+body.dark .ins-apl{background:#123324;color:#CFF1DE}body.dark .ins-apl small{color:#A8D9BF}
+body.dark .ins-cur{background:#1B1215;border-color:#3a2a2f}body.dark .ins-bar{background:#2A2024}body.dark .ins-bar span{color:#F1E8EA;border-color:#F1E8EA}
 </style>
 <style id="page-style"></style>
 </head>
@@ -1852,7 +1863,7 @@ body.dark .cs-m,body.dark .cs-m b{color:#F1E8EA}body.dark .cs-d{background:#2A20
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 8 dic 2026, 11:45 a. m.</p>
+<p class="ver no-print">Versión 8 dic 2026, 12:15 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -3078,7 +3089,7 @@ const VIB_LOGO = `<button type="button" class="ins-logo" data-a="vib-ref" data-i
 function insulClass(m){ const v = voltNom(m); return v == null ? null : v > 1000 ? 'mt' : 'bt'; }
 function insulRow(m){ const cls = insulClass(m), crit = ['A','B','C'].includes(m.criticidad) ? m.criticidad : ''; return cls && crit ? INSUL[cls].rows.find(r => r.c === crit) : null; }
 function insulBand(r, row){ if (r == null || !row) return null; return r < row.lo ? {st:'bad', l:'Crítico'} : r <= row.hi ? {st:'warn', l:'Alerta'} : {st:'ok', l:'Normal'}; }
-function insulTests(m){ return (IDX.meds[m.id] || []).filter(x => num(x.megger) != null).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); }
+function insulTests(m){ return (IDX.meds[m.id] || []).filter(x => num(x.megger) != null || (num(x.i1) != null && !VIBK.some(k => num(x[k]) != null))).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); }
 function voltPrueba(m){ const v = voltNom(m); if (v == null) return ''; return v < 1000 ? 500 : v <= 2500 ? 1000 : v <= 5000 ? 2500 : v <= 12000 ? 5000 : 10000; }
 const fmtR = r => r >= 1000 ? `${fmtN(r / 1000, r >= 10000 ? 0 : 1)} GΩ` : `${fmtN(r, r < 10 ? 1 : 0)} MΩ`;
 /* Posición en la barra: cada franja ocupa un tercio fijo, escala logarítmica dentro de cada una */
@@ -3089,7 +3100,7 @@ function insulPos(r, row){
 }
 const INS_COL = {A:'#C8102E', B:'#D99A2B', C:'#0B1F3A'};
 /* Infografía (SVG) de las franjas; se ve como imagen, no como tabla de datos */
-function insulSvg(cls, crit, last){
+function insulSvg(cls, crit, last, aplica, volt){
   const T = INSUL[cls], W = 900, top = 74, rowH = 112, H = top + T.rows.length * rowH + 40, bx = 236, bw = 430;
   const g = T.rows.map((r, i) => {
     const y = top + i * rowH, on = r.c === crit, col = INS_COL[r.c];
@@ -3115,23 +3126,25 @@ function insulSvg(cls, crit, last){
     <rect x="0" y="0" width="${W}" height="${H}" rx="18" fill="#fff"/>
     <rect x="0" y="0" width="${W}" height="52" rx="18" fill="#2a0008"/><rect x="0" y="34" width="${W}" height="18" fill="#2a0008"/>
     <text x="24" y="33" font-size="19" font-weight="800" fill="#fff">${esc(T.t)}</text>
-    <text x="${W - 24}" y="33" text-anchor="end" font-size="12.5" fill="#F3C9D1">Resistencia a 1 min · IEEE 43</text>
+    ${aplica === true ? `<rect x="${W - 300}" y="12" width="284" height="30" rx="15" fill="#1E8E5A" stroke="#fff" stroke-width="2"/><text x="${W - 158}" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">✔ APLICA A ESTE MOTOR${volt ? ` · ${esc(volt)} V` : ''}</text>`
+      : aplica === false ? `<rect x="${W - 230}" y="13" width="214" height="28" rx="14" fill="#5C4A50"/><text x="${W - 123}" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#E9DDE0">No aplica a este motor</text>`
+      : `<text x="${W - 24}" y="33" text-anchor="end" font-size="12.5" fill="#F3C9D1">Resistencia a 1 min · IEEE 43</text>`}
     ${g}
-    <text x="24" y="${H - 14}" font-size="11.5" fill="#6B7280">PI: índice de polarización = lectura a 10 min ÷ lectura a 1 min.${cls === 'mt' ? '  1 GΩ = 1,000 MΩ.' : ''}</text>
+    <text x="24" y="${H - 14}" font-size="11.5" fill="#6B7280">Resistencia a 1 min (IEEE 43). PI: índice de polarización = lectura a 10 min ÷ lectura a 1 min.${cls === 'mt' ? '  1 GΩ = 1,000 MΩ.' : ''}</text>
   </svg>`;
 }
 function insulRefModal(id){
   const m = state.motores.find(x => x.id === id); if (!m) return;
-  const cls = insulClass(m), crit = ['A','B','C'].includes(m.criticidad) ? m.criticidad : '', last = insulTests(m)[0];
+  const cls = insulClass(m), crit = ['A','B','C'].includes(m.criticidad) ? m.criticidad : '', last = insulTests(m).find(t => num(t.megger) != null);
   const orden = cls === 'mt' ? ['mt','bt'] : ['bt','mt'];
   openModal({ title:'Franjas de resistencia de aislamiento', wide:true,
-    body:`<p class="ins-r" style="margin-top:0">${cls ? `${esc(m.id)} es de <b>${cls === 'bt' ? 'baja' : 'media'} tensión</b> (${esc(m.voltaje)} V)${crit ? `, criticidad <b>${crit}</b>: su fila está resaltada${last ? ' y la flecha marca su última prueba' : ''}.` : '. Asigna su criticidad con “Editar” para resaltar su fila.'}` : 'Este motor no tiene tensión registrada; agrégala con “Editar” para saber qué franjas le aplican.'}</p>
-      ${orden.map(k => `<figure class="ins-fig ${k === cls ? 'on' : ''}">${k === cls ? '<figcaption>Aplica a este motor</figcaption>' : ''}${insulSvg(k, k === cls ? crit : '', k === cls && last ? num(last.megger) : null)}</figure>`).join('')}`,
+    body:`${cls ? `<div class="ins-apl ${cls}"><span>✔</span><div><b>A ${esc(m.id)} le aplica: ${cls === 'bt' ? 'BAJA TENSIÓN (< 1 kV)' : 'MEDIA TENSIÓN (> 1 kV)'}</b><small>Tensión registrada: ${esc(m.voltaje)} V</small></div></div>` : ''}<p class="ins-r" style="margin-top:0">${cls ? `${esc(m.id)} es de <b>${cls === 'bt' ? 'baja' : 'media'} tensión</b> (${esc(m.voltaje)} V)${crit ? `, criticidad <b>${crit}</b>: su fila está resaltada${last ? ' y la flecha marca su última prueba' : ''}.` : '. Asigna su criticidad con “Editar” para resaltar su fila.'}` : 'Este motor no tiene tensión registrada; agrégala con “Editar” para saber qué franjas le aplican.'}</p>
+      ${orden.map(k => `<figure class="ins-fig ${k === cls ? 'on' : cls ? 'no' : ''}">${insulSvg(k, k === cls ? crit : '', k === cls && last ? num(last.megger) : null, cls ? k === cls : null, k === cls ? m.voltaje : '')}</figure>`).join('')}`,
     foot:`<button type="button" class="btn" data-a="ins-png" data-v="${cls || 'bt'}" data-id="${esc(m.id)}">${ic('download')} Descargar imagen</button><button type="button" class="btn btn-pri" data-a="modal-close">Cerrar</button>` });
 }
 function insulPng(id, cls){
-  const m = state.motores.find(x => x.id === id); const crit = m && ['A','B','C'].includes(m.criticidad) ? m.criticidad : '', last = m ? insulTests(m)[0] : null;
-  const svg = insulSvg(cls, crit, last && insulClass(m) === cls ? num(last.megger) : null).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  const m = state.motores.find(x => x.id === id); const crit = m && ['A','B','C'].includes(m.criticidad) ? m.criticidad : '', last = m ? insulTests(m).find(t => num(t.megger) != null) : null;
+  const svg = insulSvg(cls, crit, last && insulClass(m) === cls ? num(last.megger) : null, m && insulClass(m) ? insulClass(m) === cls : null, m && insulClass(m) === cls ? m.voltaje : '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
   const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/), W = +vb[1], H = +vb[2], img = new Image();
   img.onload = () => { const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2; const x = c.getContext('2d'); x.scale(2, 2); x.drawImage(img, 0, 0); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Franjas_aislamiento_${cls === 'mt' ? 'media' : 'baja'}_tension.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }); };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -3139,7 +3152,7 @@ function insulPng(id, cls){
 function insulModal(id){
   const m = state.motores.find(x => x.id === id); if (!m) return;
   const row = insulRow(m), vp = voltPrueba(m), cls = insulClass(m);
-  openModal({ title:`Prueba de aislamiento en ${m.id}`,
+  openModal({ title:`Prueba de aislamiento y corriente en ${m.id}`,
     body:`<div class="fg">
       <div class="f" data-f="fecha"><label for="i_fecha">Fecha <span class="req">*</span></label><input id="i_fecha" name="fecha" type="date" value="${iso(today())}"><p class="ferr" hidden></p></div>
       <div class="f"><label for="i_tec">Técnico</label><input id="i_tec" name="tecnico" autocomplete="off" list="dl_tec3"></div>
@@ -3147,6 +3160,8 @@ function insulModal(id){
       <div class="f" data-f="megger10"><label for="i_m10">Resistencia a 10 min (MΩ)</label><input id="i_m10" name="megger10" inputmode="decimal" autocomplete="off" placeholder="Para calcular el PI"><p class="ferr" hidden></p></div>
       <div class="f" data-f="vPrueba"><label for="i_vp">Tensión de prueba (V)</label><input id="i_vp" name="vPrueba" inputmode="decimal" autocomplete="off" value="${vp}"><p class="ferr" hidden></p></div>
       <div class="f" data-f="tAmb"><label for="i_ta">Temperatura ambiente (°C)</label><input id="i_ta" name="tAmb" inputmode="decimal" autocomplete="off"><p class="ferr" hidden></p></div>
+      <div class="f" data-f="inom"><label for="i_in">Corriente nominal (A)</label><input id="i_in" name="inom" inputmode="decimal" autocomplete="off" value="${esc(m.corriente || '')}" placeholder="Dato de placa"><p class="ferr" hidden></p></div>
+      <div class="f" data-f="i1"><label for="i_ir">Corriente real medida (A)</label><input id="i_ir" name="i1" inputmode="decimal" autocomplete="off" placeholder="Con el motor trabajando"><p class="ferr" hidden></p></div>
       <div class="f wide"><label for="i_n">Observaciones</label><textarea id="i_n" name="notas" rows="2" placeholder="Fase probada, condición del devanado, humedad…"></textarea></div>
     </div>
     <div class="ins-live" id="i_live" aria-live="polite"></div>
@@ -3155,28 +3170,32 @@ function insulModal(id){
     foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar prueba</button>`,
     onMount: form => {
       const live = () => { const r1 = num($('#i_m1', form).value), r10 = num($('#i_m10', form).value), b = insulBand(r1, row), pi = r1 && r10 != null ? r10 / r1 : null;
-        $('#i_live', form).innerHTML = [b ? `<span class="chip c-${b.st}"><i></i>Franja ${b.l}: ${esc(fmtR(r1))}</span>` : '', pi != null ? `<span class="chip c-${row && pi < row.piMin ? 'bad' : 'ok'}"><i></i>PI ${fmtN(pi, 2)}${row ? (pi < row.piMin ? ` (mínimo ${row.pi})` : ' cumple') : ''}</span>` : ''].join(''); };
+        const In = num($('#i_in', form).value), Ir = num($('#i_ir', form).value), ce = In && Ir != null ? EV.corr(Ir, {...m, corriente:In}) : null;
+        $('#i_live', form).innerHTML = [b ? `<span class="chip c-${b.st}"><i></i>Franja ${b.l}: ${esc(fmtR(r1))}</span>` : '', pi != null ? `<span class="chip c-${row && pi < row.piMin ? 'bad' : 'ok'}"><i></i>PI ${fmtN(pi, 2)}${row ? (pi < row.piMin ? ` (mínimo ${row.pi})` : ' cumple') : ''}</span>` : '', ce ? `<span class="chip c-${ce.st}"><i></i>Corriente: ${esc(ce.note)}</span>` : ''].join(''); };
       form.addEventListener('input', live);
     },
     onSubmit: form => {
       const fd = Object.fromEntries(new FormData(form)); const errs = {};
       if (!normDate(fd.fecha)) errs.fecha = 'Indica la fecha.';
       numErrs(fd, MDF, errs);
-      if (!errs.megger && num(fd.megger) == null) errs.megger = 'Escribe la resistencia a 1 minuto.';
+      if (fd.inom && num(fd.inom) == null) errs.inom = 'Escribe un número.';
+      if (!errs.megger && !errs.i1 && num(fd.megger) == null && num(fd.i1) == null) errs.megger = 'Escribe la resistencia a 1 minuto o la corriente real.';
       if (showErrs(form, errs)) return;
+      const inN = num(fd.inom); if (inN != null && inN !== num(m.corriente)) { m.corriente = String(inN); }
+      delete fd.inom;
       const md = cleanMed({...fd, id:uid('M'), motorId:m.id});
       MEDK.forEach(k => { const n = num(md[k]); md[k] = n == null ? '' : String(n); });
       state.mediciones.push(md);
       persist(); closeModal();
-      const b = insulBand(num(md.megger), row);
-      toast(b && b.st === 'bad' ? `Prueba guardada. Atención: ${fmtR(num(md.megger))} está en franja crítica.` : 'Prueba de aislamiento guardada.', b && b.st === 'bad' ? 'bad' : '');
+      const b = insulBand(num(md.megger), row), ce = num(md.i1) != null && num(m.corriente) ? EV.corr(num(md.i1), m) : null;
+      toast(b && b.st === 'bad' ? `Prueba guardada. Atención: ${fmtR(num(md.megger))} está en franja crítica.` : ce && ce.st === 'bad' ? `Prueba guardada. Atención, corriente: ${ce.note}.` : 'Prueba guardada.', (b && b.st === 'bad') || (ce && ce.st === 'bad') ? 'bad' : '');
       render();
     }
   });
 }
 function insulSec(m){
   const cls = insulClass(m), crit = ['A','B','C'].includes(m.criticidad) ? m.criticidad : '', row = insulRow(m);
-  const tests = insulTests(m), last = tests[0];
+  const tests = insulTests(m), last = tests.find(t => num(t.megger) != null);
   let resumen;
   if (!cls) resumen = 'Este motor no tiene tensión registrada; agrégala con “Editar” para saber qué franjas le aplican.';
   else {
@@ -3187,23 +3206,30 @@ function insulSec(m){
   const b = last && row ? insulBand(num(last.megger), row) : null;
   const pi = t => { const r1 = num(t.megger), r10 = num(t.megger10); return r1 && r10 != null ? r10 / r1 : null; };
   const lastPi = last ? pi(last) : null;
-  const card = last ? `<div class="ins-last ${b ? 'st-' + b.st : ''}">
+  const curr = tests.find(t => num(t.i1) != null), In = num(m.corriente), ce = curr && In ? EV.corr(num(curr.i1), m) : null;
+  const apl = cls ? `<div class="ins-apl ${cls}"><span>✔</span><div><b>Aplica a este motor: ${cls === 'bt' ? 'BAJA TENSIÓN (< 1 kV)' : 'MEDIA TENSIÓN (> 1 kV)'}</b><small>${esc(m.voltaje)} V${crit ? ` · criticidad ${crit}` : ' · sin criticidad asignada'}${row ? ` · Normal ${esc(row.ok)}, Alerta ${esc(row.al)}, Crítico ${esc(row.cr)}` : ''}</small></div></div>` : '';
+  const corrBox = `<div class="ins-cur">
+      <div class="ins-k"><span>Corriente nominal</span><b>${In ? fmtN(In, In < 10 ? 1 : 0) + ' A' : '—'}</b><small class="muted">${In ? 'Dato de placa' : 'Agrégala en la prueba o en Editar'}</small></div>
+      <div class="ins-k"><span>Corriente real${curr ? ` (${esc(fmtD(curr.fecha))})` : ''}</span><b>${curr ? fmtN(num(curr.i1), 1) + ' A' : '—'}</b></div>
+      <div class="ins-k"><span>Carga</span>${ce ? `<em class="mh-st st-${ce.st} big">${esc(ce.s)}</em>` : '<b>—</b>'}</div>
+      ${In && curr ? `<div class="ins-bar" title="${esc(ce ? ce.note : '')}"><i style="width:${Math.min(100, num(curr.i1) / In / 1.25 * 100).toFixed(1)}%" class="st-${ce ? ce.st : 'sin'}"></i><span style="left:${(100 / 1.25).toFixed(1)}%">100 %</span></div>` : ''}
+    </div>`;
+  const card = (last && num(last.megger) != null) || !last ? (last ? `<div class="ins-last ${b ? 'st-' + b.st : ''}">
       <div class="ins-k"><span>Última prueba</span><b>${esc(fmtD(last.fecha))}</b></div>
       <div class="ins-k big"><span>A 1 minuto</span><b>${esc(fmtR(num(last.megger)))}</b></div>
       ${num(last.megger10) != null ? `<div class="ins-k"><span>A 10 minutos</span><b>${esc(fmtR(num(last.megger10)))}</b></div>` : ''}
       <div class="ins-k"><span>Índice de polarización</span><b>${lastPi != null ? fmtN(lastPi, 2) : '—'}</b>${lastPi != null && row ? `<small class="${lastPi < row.piMin ? 'bad' : 'ok'}">${lastPi < row.piMin ? 'Bajo el mínimo ' + esc(row.pi) : 'Cumple'}</small>` : ''}</div>
       <div class="ins-k"><span>Franja</span>${b ? `<em class="mh-st st-${b.st} big">${b.l}</em>` : '<b>—</b>'}</div>
-    </div>
-` : '';
-  const list = tests.length ? `<div class="scrollx"><table class="ins-h"><thead><tr><th>Fecha</th><th>1 min</th><th>10 min</th><th>PI</th><th>Tensión de prueba</th><th>Franja</th><th>Técnico</th><th class="adm"></th></tr></thead><tbody>
-      ${tests.slice(0, 12).map(t => { const bb = insulBand(num(t.megger), row), p = pi(t); return `<tr><td><b>${esc(fmtD(t.fecha))}</b></td><td>${esc(fmtR(num(t.megger)))}</td><td>${num(t.megger10) != null ? esc(fmtR(num(t.megger10))) : '—'}</td><td class="${p != null && row && p < row.piMin ? 'c-bad' : ''}">${p != null ? fmtN(p, 2) : '—'}</td><td>${num(t.vPrueba) != null ? fmtN(num(t.vPrueba), 0) + ' V' : '—'}</td><td>${bb ? `<span class="mh-st st-${bb.st}">${bb.l}</span>` : '—'}</td><td>${esc(t.tecnico || '')}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(t.id)}" aria-label="Borrar prueba" title="Borrar">${ic('trash')}</button></td></tr>`; }).join('')}
+    </div>` : '') : '';
+  const list = tests.length ? `<div class="scrollx"><table class="ins-h"><thead><tr><th>Fecha</th><th>1 min</th><th>10 min</th><th>PI</th><th>Tensión de prueba</th><th>Franja</th><th>Corriente real</th><th>Carga</th><th>Técnico</th><th class="adm"></th></tr></thead><tbody>
+      ${tests.slice(0, 12).map(t => { const bb = insulBand(num(t.megger), row), p = pi(t); return `<tr><td><b>${esc(fmtD(t.fecha))}</b></td><td>${num(t.megger) != null ? esc(fmtR(num(t.megger))) : '—'}</td><td>${num(t.megger10) != null ? esc(fmtR(num(t.megger10))) : '—'}</td><td class="${p != null && row && p < row.piMin ? 'c-bad' : ''}">${p != null ? fmtN(p, 2) : '—'}</td><td>${num(t.vPrueba) != null ? fmtN(num(t.vPrueba), 0) + ' V' : '—'}</td><td>${bb ? `<span class="mh-st st-${bb.st}">${bb.l}</span>` : '—'}</td><td>${num(t.i1) != null ? fmtN(num(t.i1), 1) + ' A' : '—'}</td><td>${num(t.i1) != null && In ? (() => { const c = EV.corr(num(t.i1), m); return `<span class="mh-st st-${c.st}">${esc(c.s.replace(' de la nominal', ''))}</span>`; })() : '—'}</td><td>${esc(t.tecnico || '')}</td><td class="adm"><button type="button" class="ib" data-a="med-del" data-id="${esc(t.id)}" aria-label="Borrar prueba" title="Borrar">${ic('trash')}</button></td></tr>`; }).join('')}
     </tbody></table></div>` : `<div class="empty" style="padding:22px 16px"><p>Sin pruebas de aislamiento. Usa <b>“Prueba de aislamiento”</b> para registrar la resistencia a 1 y 10 minutos.</p></div>`;
-  return `<section class="sec s-ins"><div class="sec-h"><h2>Resistencia de aislamiento${tests.length ? ` <span class="sec-n">${NF0.format(tests.length)}</span>` : ''}</h2>
-      <div class="ins-acts"><button type="button" class="btn btn-sm btn-pri" data-a="ins-new" data-id="${esc(m.id)}">${ic('plus')} Prueba de aislamiento</button>
+  return `<section class="sec s-ins"><div class="sec-h"><h2>Resistencia de aislamiento y corriente${tests.length ? ` <span class="sec-n">${NF0.format(tests.length)}</span>` : ''}</h2>
+      <div class="ins-acts"><button type="button" class="btn btn-sm btn-pri" data-a="ins-new" data-id="${esc(m.id)}">${ic('plus')} Prueba de aislamiento y corriente</button>
       <button type="button" class="ins-logo" data-a="ins-ref" data-id="${esc(m.id)}" title="Ver franjas de referencia" aria-label="Ver franjas de referencia de aislamiento">
         <svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="8" fill="#fff" stroke="#2a0008" stroke-width="2"/><rect x="1" y="1" width="62" height="11" rx="8" fill="#2a0008"/><rect x="1" y="7" width="62" height="5" fill="#2a0008"/><circle cx="10" cy="20" r="4" fill="#C8102E"/><circle cx="10" cy="28" r="4" fill="#D99A2B"/><circle cx="10" cy="36" r="4" fill="#0B1F3A"/><rect x="18" y="17" width="12" height="6" rx="2" fill="#C8102E"/><rect x="31" y="17" width="12" height="6" fill="#E3A63A"/><rect x="44" y="17" width="14" height="6" rx="2" fill="#1E8E5A"/><rect x="18" y="25" width="12" height="6" rx="2" fill="#C8102E"/><rect x="31" y="25" width="12" height="6" fill="#E3A63A"/><rect x="44" y="25" width="14" height="6" rx="2" fill="#1E8E5A"/><rect x="18" y="33" width="12" height="6" rx="2" fill="#C8102E"/><rect x="31" y="33" width="12" height="6" fill="#E3A63A"/><rect x="44" y="33" width="14" height="6" rx="2" fill="#1E8E5A"/></svg>
-        <span>Franjas</span></button></div></div>
-    <div class="sec-b"><p class="ins-r">${resumen}</p>${card}${list}</div></section>`;
+        <span>Franjas${cls ? ` · ${cls === 'bt' ? 'BT' : 'MT'}` : ''}</span></button></div></div>
+    <div class="sec-b">${apl}<p class="ins-r">${resumen}</p>${card}${corrBox}${list}</div></section>`;
 }
 function driveImg(u){ const mm = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); return mm ? `https://drive.google.com/thumbnail?id=${mm[1]}&sz=w1200` : u; }
 
