@@ -1636,11 +1636,85 @@ body.dark .mh-t td.gt{background:#211217}
 body.dark .mh-t td.go{background:#1C1014}
 body.dark .mh-t td.g0,body.dark .mh-t thead th.g0{border-left-color:#3a2a2f}
 </style>
+<style id="mejoras-8dic">
+/* --- Tabla de mediciones: alto contraste por grupo --- */
+.mh-tw{border:1px solid #C9CED6;border-radius:10px;overflow:hidden}
+.mh-t{font-size:14px}
+.mh-t tr.mh-g th{background:#1B1F27!important;color:#fff;font-size:12.5px;letter-spacing:.2px;padding:10px 8px}
+.mh-t tr.mh-g th.gv{background:#0B1F3A!important}
+.mh-t tr.mh-g th.gt{background:#C8102E!important}
+.mh-t tr.mh-g th.go{background:#4A4F57!important}
+.mh-t thead tr:not(.mh-g) th{background:#fff!important;color:#12161D!important;font-weight:800;font-size:12.5px;padding:9px 8px;border-bottom:2px solid #12161D}
+.mh-t thead tr:not(.mh-g) th small{color:#4A4F57;font-weight:600}
+.mh-t thead tr:not(.mh-g) th.gv{box-shadow:inset 0 4px 0 #0B1F3A;color:#0B1F3A!important}
+.mh-t thead tr:not(.mh-g) th.gt{box-shadow:inset 0 4px 0 #C8102E;color:#8E0B21!important}
+.mh-t thead tr:not(.mh-g) th.go{box-shadow:inset 0 4px 0 #4A4F57;color:#2B2F36!important}
+.mh-t td{color:#12161D;font-weight:600;border-bottom:1px solid #E3E6EB}
+.mh-t td.gv,.mh-t td.gt,.mh-t td.go,.mh-r:not(.sel) td{background:#fff}
+.mh-t tbody tr:nth-child(even of .mh-r) td:not(.mhc-warn):not(.mhc-bad){background:#F4F6F9}
+.mh-t td.e{color:#A3A9B3;font-weight:400}
+.mh-t thead th.g0{border-left:2px solid #fff}
+.mh-t td.g0{border-left:2px solid #C9CED6}
+.mh-t td.gv.g0{border-left-color:#9FB0C8}
+.mh-t td.gt.g0{border-left-color:#E8A3AF}
+.mh-t td.mhc-warn{background:#FFE7B8!important;color:#6B4300!important;font-weight:800;box-shadow:inset 0 0 0 1px #E3B04B}
+.mh-t td.mhc-bad{background:#FFD3DA!important;color:#A0001C!important;font-weight:800;box-shadow:inset 0 0 0 1px #E06A7E}
+.mh-in .mh-r.sel td:not(.mhc-warn):not(.mhc-bad){background:#E6EEF8!important}
+.mh-in .mh-r.sel td.l:first-child{box-shadow:inset 4px 0 0 #0B1F3A;background:#E6EEF8!important}
+.mh-r:hover td:not(.mhc-warn):not(.mhc-bad){background:#EEF2F7!important}
+.mh-t td.l b{color:#0B1F3A}
+body.dark .mh-t thead tr:not(.mh-g) th{background:#1B1215!important;color:#F1E8EA!important;border-bottom-color:#F1E8EA}
+body.dark .mh-t thead tr:not(.mh-g) th.gv{color:#9EC2FF!important}
+body.dark .mh-t thead tr:not(.mh-g) th.gt{color:#FF9AAA!important}
+body.dark .mh-t td,body.dark .mh-t td.gv,body.dark .mh-t td.gt,body.dark .mh-t td.go{background:#1B1215;color:#F1E8EA}
+body.dark .mh-t tbody tr:nth-child(even of .mh-r) td:not(.mhc-warn):not(.mhc-bad){background:#231A1E}
+body.dark .mh-t td.l b{color:#F1E8EA}
+body.dark .mh-in .mh-r.sel td:not(.mhc-warn):not(.mhc-bad),body.dark .mh-r:hover td:not(.mhc-warn):not(.mhc-bad){background:#2A2430!important}
+
+/* --- Buscador (lupa) --- */
+.srch-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px 14px;background:rgba(18,22,29,.55)}
+.srch-ov[hidden]{display:none}
+.srch-bx{width:min(1040px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;animation:srchIn 160ms ease-out}
+@keyframes srchIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.srch-bx{animation:none}}
+.srch-hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:#2a0008;color:#fff}
+.srch-hd .ic{width:20px;height:20px;flex-shrink:0}
+.srch-q{flex:1 1 260px;min-width:0;height:42px;padding:0 12px;border-radius:9px;border:0;font:600 16px Arial,sans-serif;color:#12161D}
+.srch-f{height:42px;padding:0 10px;border-radius:9px;border:0;font:600 14px Arial,sans-serif;color:#12161D;max-width:240px}
+.srch-x{width:40px;height:40px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.srch-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid #E3E6EB;background:#FAFAFB}
+.srch-chips button{border:1px solid #C9CED6;background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px Arial,sans-serif;color:#2B2F36;cursor:pointer}
+.srch-chips button[aria-pressed="true"]{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
+.srch-meta{padding:8px 16px;font-size:13px;color:#4A4F57;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.srch-meta b{color:#12161D}
+.srch-res{overflow:auto;padding:0 16px 16px}
+.srch-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.srch-t th{position:sticky;top:0;background:#2a0008;color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;white-space:nowrap}
+.srch-t td{padding:9px 10px;border-bottom:1px solid #E3E6EB;vertical-align:top}
+.srch-t tr{cursor:pointer}
+.srch-t tbody tr:hover td{background:#F4F6F9}
+.srch-t td.srch-id{font-weight:800;color:#C8102E;white-space:nowrap}
+.srch-t mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 2px}
+.srch-t .hit{font-size:12.5px;color:#4A4F57}
+.srch-t .hit b{color:#0B1F3A}
+.srch-empty{padding:28px 10px;text-align:center;color:#4A4F57}
+.srch-help{font-size:12px;color:#6B7280;padding:0 16px 10px}
+body.dark .srch-bx{background:#1B1215;color:#F1E8EA}
+body.dark .srch-chips{background:#231A1E;border-color:#3a2a2f}
+body.dark .srch-t td{border-color:#3a2a2f}
+body.dark .srch-t tbody tr:hover td{background:#2A2430}
+body.dark .srch-meta,body.dark .srch-meta b,body.dark .srch-t .hit,body.dark .srch-t .hit b{color:#F1E8EA}
+
+/* --- Ayuda de la impresora --- */
+#bradyHelp{position:fixed;left:12px;bottom:60px;z-index:9999;width:min(380px,calc(100vw - 24px));background:#fff;border:1px solid #E3B04B;border-left:5px solid #C8102E;border-radius:12px;padding:12px 14px 12px 14px;box-shadow:0 8px 26px rgba(0,0,0,.2);font:13.5px/1.45 Arial,sans-serif;color:#12161D}
+#bradyHelp[hidden]{display:none}
+#bradyHelp .ttl{display:block;margin:0 18px 4px 0;font-size:14px;font-weight:700}
+#bradyHelp ol{margin:6px 0 0;padding-left:18px}
+#bradyHelp button.cl{position:absolute;top:6px;right:6px;border:0;background:none;font-size:18px;cursor:pointer;color:#4A4F57}
+body.has-dock #bradyHelp{bottom:144px}
+@media print{#bradyHelp{display:none!important}}
+</style>
 <style id="page-style"></style>
-<!-- Impresora Brady M211: SDK web de Brady -->
-<script type="importmap">
-{ "imports": { "brady-web-sdk": "https://cdn.jsdelivr.net/npm/@bradycorporation/brady-web-sdk@3.3.3/dist/bundle.js" } }
-</script>
 </head>
 <body>
 <header class="top">
@@ -1657,13 +1731,14 @@ body.dark .mh-t td.g0,body.dark .mh-t thead th.g0{border-left-color:#3a2a2f}
     </nav>
     <div class="tools">
       <button class="sync" id="sync" data-st="local" type="button"><i></i><span>Modo local</span></button>
+      <button class="thbtn" id="srchbtn" type="button" aria-label="Buscar motores" title="Buscar motores (Ctrl + K)"></button>
       <button class="thbtn" id="thbtn" data-a="theme" type="button" aria-label="Cambiar a modo oscuro"></button>
       <button class="lockbtn" id="lockbtn" data-a="lock" type="button"></button>
     </div>
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 2 dic 2026, 7:15 p. m.</p>
+<p class="ver no-print">Versión 8 dic 2026, 9:30 a. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2379,24 +2454,20 @@ function plantsHtml(plants){
 let TR = 'vib';
 const TRENDS = {
   vib: {l:'Vibración máxima', u:'mm/s', val: md => vibMax(md), th: m => { const z = vibLimits(m).z; return [{v:z[1], st:'warn', l:'Zona C'}, {v:z[2], st:'bad', l:'Zona D'}]; }, ev: (v, m) => EV.vib(v, m)},
-  temp: {l:'Temperatura de carcasa', u:'°C', val: md => num(md.temp), th: m => { const L = num(m.tempMax) || 80; return [{v:L * .9, st:'warn', l:'90 % del límite'}, {v:L, st:'bad', l:'Límite'}]; }, ev: (v, m) => EV.temp(v, m)},
-  rod: {l:'Temperatura de rodamientos', u:'°C', val: md => { const x = [num(md.tDE), num(md.tNDE)].filter(v => v != null); return x.length ? Math.max(...x) : null; }, th: () => [{v:80, st:'warn', l:'80 °C'}, {v:90, st:'bad', l:'90 °C'}], ev: v => EV.rod(v)},
-  corr: {l:'Corriente promedio', u:'A', val: md => { const x = ['i1','i2','i3'].map(k => num(md[k])).filter(v => v != null); return x.length ? x.reduce((s,v) => s + v, 0) / x.length : null; }, th: m => { const In = num(m.corriente); if (!In) return []; return [{v:In, st:'warn', l:'Nominal'}, {v:In * (num(m.fs) || 1), st:'bad', l:'Factor de servicio'}].filter((t,i,a) => i === 0 || t.v !== a[0].v); }, ev: (v, m) => EV.corr(v, m)},
-  meg: {l:'Aislamiento a 1 min', u:'MΩ', log:true, val: md => num(md.megger), th: () => [{v:100, st:'warn', l:'100 MΩ'}, {v:5, st:'bad', l:'Mínimo 5 MΩ'}], ev: v => EV.meg(v)}
+  rod: {l:'Temperatura de rodamientos', u:'°C', val: md => { const x = [num(md.tDE), num(md.tNDE)].filter(v => v != null); return x.length ? Math.max(...x) : null; }, th: () => [{v:80, st:'warn', l:'80 °C'}, {v:90, st:'bad', l:'90 °C'}], ev: v => EV.rod(v)}
 };
 function trendHtml(m){
   const meds = [...(IDX.meds[m.id] || [])].reverse();
-  const T = TRENDS[TR];
+  const T = TRENDS[TR] || TRENDS[TR = 'vib'];
   const pts = meds.map(md => ({d: parseD(md.fecha), v: T.val(md), md})).filter(p => p.d && p.v != null);
   const tabs = `<div class="seg seg-sm no-print" role="group" aria-label="Variable">${Object.entries(TRENDS).map(([k,t]) => `<button type="button" data-a="trend" data-v="${k}" aria-pressed="${TR === k}">${t.l.replace('Temperatura de ','Temp. ').replace(' promedio','').replace(' a 1 min','')}</button>`).join('')}</div>`;
-  if (pts.length < 2) return `${tabs}<p class="muted" style="margin:14px 0 0">${pts.length ? 'Hay una sola medición de esta variable.' : 'No hay mediciones de esta variable.'} La tendencia aparece desde la segunda medición.</p>`;
   const W = 640, H = 210, L = 46, R = 92, Tp = 14, B = 30;
   const th = T.th(m);
   const f = T.log ? (v => Math.log10(Math.max(v, 0.1))) : (v => v);
   const vals = [...pts.map(p => p.v), ...th.map(t => t.v)].map(f);
   let lo = T.log ? Math.min(...vals) : 0, hi = Math.max(...vals);
   if (T.log) { lo = Math.floor(lo); hi = Math.ceil(hi + .05); } else hi = hi * 1.12 || 1;
-  const x0 = pts[0].d.getTime(), x1 = pts[pts.length - 1].d.getTime();
+  const n = pts.length, x0 = n ? pts[0].d.getTime() : 0, x1 = n ? pts[n - 1].d.getTime() : 0;
   const X = t => L + (x1 === x0 ? (W - L - R) / 2 : (t - x0) / (x1 - x0) * (W - L - R));
   const Y = v => Tp + (1 - (f(v) - lo) / (hi - lo || 1)) * (H - Tp - B);
   const ticks = T.log ? Array.from({length: hi - lo + 1}, (_, i) => Math.pow(10, lo + i)) : [0, hi / 2, hi].map(v => v);
@@ -2409,11 +2480,13 @@ function trendHtml(m){
     ${th.map(t => `<line x1="${L}" x2="${W - R}" y1="${Y(t.v).toFixed(1)}" y2="${Y(t.v).toFixed(1)}" stroke="${col(t.st)}" stroke-dasharray="5 4" stroke-width="1.4"/><text x="${W - R + 6}" y="${(Y(t.v) + 4).toFixed(1)}" class="tl" fill="${col(t.st)}">${esc(t.l)}</text>`).join('')}
     <path d="${line}" fill="none" stroke="#6e0014" stroke-width="2" stroke-linejoin="round"/>
     ${pts.map(p => { const r = T.ev(p.v, m); return `<circle cx="${X(p.d.getTime()).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5" fill="${col(r.st)}" stroke="#fff" stroke-width="1.5"><title>${esc(fmtD(p.md.fecha))}: ${esc(fmtN(p.v))} ${esc(T.u)}, ${esc(r.note)}</title></circle>`; }).join('')}
-    <text x="${L}" y="${H - 8}" class="tl">${esc(fmtD(pts[0].md.fecha))}</text>
+    ${!n ? `<text x="${((L + W - R) / 2).toFixed(1)}" y="${((Tp + H - B) / 2).toFixed(1)}" class="tl" text-anchor="middle" style="font-size:13px">Sin mediciones de esta variable</text>`
+      : n === 1 ? `<text x="${X(x0).toFixed(1)}" y="${H - 8}" class="tl" text-anchor="middle">${esc(fmtD(pts[0].md.fecha))}</text>`
+      : `<text x="${L}" y="${H - 8}" class="tl">${esc(fmtD(pts[0].md.fecha))}</text>
     ${mid && X(mid.d.getTime()) - L > 80 && (W - R) - X(mid.d.getTime()) > 80 ? `<text x="${X(mid.d.getTime()).toFixed(1)}" y="${H - 8}" class="tl" text-anchor="middle">${esc(fmtD(mid.md.fecha))}</text>` : ''}
-    <text x="${W - R}" y="${H - 8}" class="tl" text-anchor="end">${esc(fmtD(pts[pts.length - 1].md.fecha))}</text>
+    <text x="${W - R}" y="${H - 8}" class="tl" text-anchor="end">${esc(fmtD(pts[n - 1].md.fecha))}</text>`}
   </svg>
-  <p class="sm" style="margin:6px 0 0">${esc(T.l)} en ${esc(T.u)}${T.log ? ' (escala logarítmica)' : ''}, ${pl(pts.length,'medición','mediciones')}. Pasa el cursor sobre un punto para ver el detalle.</p>`;
+  <p class="sm" style="margin:6px 0 0">${esc(T.l)} en ${esc(T.u)}${T.log ? ' (escala logarítmica)' : ''}, ${n ? pl(n,'medición','mediciones') : 'sin mediciones todavía'}.${n ? ' Pasa el cursor sobre un punto para ver el detalle.' : ''}${n === 1 ? ' La línea de tendencia se dibuja desde la segunda medición.' : ''}</p>`;
 }
 function renderFicha(id){
   const v = $('#view');
@@ -2534,10 +2607,6 @@ function renderFicha(id){
     ${url ? `<div class="fh-qr adm">${qrSvg(url)}<div class="row"><button class="ib" data-a="qr-png" data-id="${esc(m.id)}" title="Descargar QR en PNG" aria-label="Descargar QR">${ic('download')}</button><button class="ib" data-a="copy-link" data-id="${esc(m.id)}" title="Copiar enlace de la ficha" aria-label="Copiar enlace">${ic('link')}</button></div></div>` : ''}
   </header>
   ${sec('s-med s-med-top', `Mediciones${meds.length ? ` <span class="sec-n">${NF0.format(meds.length)}</span>` : ''}`, meds.length ? medPanel(m, meds) : medSec, `<button class="btn btn-sm adm" data-a="med-new" data-id="${esc(m.id)}">${ic('plus')} Medición</button>`)}
-  <div class="fbx-wrap">
-    <div class="fbx-grid" role="group" aria-label="Información del motor">${boxes.map(b => `<button type="button" class="fbx ${FBX === b.k ? 'on' : ''}" data-a="fbx" data-k="${b.k}" aria-expanded="${FBX === b.k}" aria-controls="fbx-${b.k}"><span class="fbx-ic">${ic(b.ic)}</span><span class="fbx-t"><b>${b.t}</b><small class="${b.w ? 'w' : ''}">${b.s}</small></span><span class="fbx-ch">${ic('chevr')}</span></button>`).join('')}</div>
-    ${boxes.map(b => `<section class="fbx-pan" id="fbx-${b.k}" data-k="${b.k}" ${FBX === b.k ? '' : 'hidden'}><div class="fbx-ph"><span class="fbx-ic">${ic(b.ic)}</span><h2>${b.t}</h2><button type="button" class="ib" data-a="fbx" data-k="${b.k}" aria-label="Cerrar">${ic('x')}</button></div><div class="fbx-b">${b.body}</div></section>`).join('')}
-  </div>
   <div class="fgrid">
     <div class="fcol">
       <section class="sec s-placa"><div class="sec-h"><h2>Placa de datos</h2></div><div class="sec-b">
@@ -2545,12 +2614,9 @@ function renderFicha(id){
           <div class="plate-h"><b>${num(m.fases) === 1 ? 'Motor monofásico' : num(m.fases) === 3 ? 'Motor de inducción trifásico' : 'Motor eléctrico'}</b><span>${esc(m.id)}</span></div>
           <div class="plate-g">${cells.map(([l, x]) => l ? pcell(l, x) : '<div class="pc e"></div>').join('')}</div>
         </div></div></section>
-      ${sec('s-ubic', 'Ubicación y operación', (ubicar(m).L ? `<button class="btn btn-sm" style="margin-bottom:12px" data-a="lay-motor" data-id="${esc(m.id)}">${ic('table')} Ver en la taxonomía de ${esc(LID(ubicar(m).L))}${ubicar(m).E ? ', ' + esc(ubicar(m).E.nombre) : ''}</button>` : '') + kv([['País', m.pais], ['Planta', m.planta], ['Línea o máquina', m.linea], ['Equipo que acciona', m.equipo], ['Ubicación técnica SAP', m.ut], ['N.º de equipo SAP', m.equipoSap], ['Responsable', m.responsable], ['Operación', num(m.horasDia) != null ? `${fmtN(m.horasDia,1)} h por día` : ''], ['Fecha de instalación', fmtD(m.instalacion)]]))}
-      ${sec('s-rep', 'Repuestos y respaldo', kv([['Motor de respaldo', m.respaldo], ['Código SAP del motor de repuesto', m.matSap], ['Taller o proveedor', m.taller], ['Garantía', garantia]]) + (m.repuestos ? `<h3 class="mg">Repuestos críticos</h3><p class="pre">${esc(m.repuestos)}</p>` : ''))}
-      ${docsSec}
     </div>
     <div class="fcol">
-      ${meds.length ? sec('s-trend', 'Tendencia', `<div id="trend">${trendHtml(m)}</div>`) : ''}
+      ${sec('s-trend', 'Tendencia', `<div id="trend">${trendHtml(m)}</div>`)}
       ${sec('s-es', 'Entradas y salidas', esSec, `<button class="btn btn-sm" data-a="es-new" data-id="${esc(m.id)}">${ic('plus')} Entrada y salida</button>`)}
       ${sec('s-hist', 'Historial de servicios', histSec, `<button class="btn btn-sm adm" data-a="hist-new" data-id="${esc(m.id)}">${ic('plus')} Servicio</button>`)}
     </div>
@@ -3449,8 +3515,7 @@ function renderLay(){
   <section class="panel eqp" id="eqp">${sel ? `<div class="eqp-h"><div><span class="eqp-c">${esc(sel.sap)}${sel.aux ? ', sistema auxiliar' : ''}</span><h2>${esc(sel.nombre)}</h2></div><div class="eqp-a"><span class="sm">${pl(selMs.length,'motor','motores')}${selMs.length ? `, ${fmtN(kwSum(selMs),1)} kW` : ''}${nAlert(selMs) ? `, <b class="ink">${nAlert(selMs)} con alerta${nAlert(selMs) === 1 ? '' : 's'}</b>` : ''}</span><button class="btn btn-sm btn-pri" data-a="new-eq" data-id="${esc(sel.cod)}" data-v="${esc(P.id + '|' + L.id)}">${ic('plus')} Agregar motor</button></div></div>
       ${selMs.length ? motorTable(selMs) : `<div class="empty" style="padding:28px 16px"><p>Este equipo no tiene motores registrados. Al crear o editar un motor, pon este número en “N.º de equipo SAP”.</p></div>`}`
     : `<div class="empty" style="padding:28px 16px"><p>Toca un equipo del dibujo para ver sus motores.</p></div>`}</section>
-  ${sel && al ? lineAlerts(L, LI) : ''}
-  ${LI.sinEq.length ? `<section class="panel" style="margin-top:16px"><div class="tbl-meta"><span>${pl(LI.sinEq.length,'motor de esta línea tiene','motores de esta línea tienen')} un N.º de equipo SAP que no está en la taxonomía</span></div>${motorTable(LI.sinEq)}</section>` : ''}`;
+  ${!sel && LI.sinEq.length ? `<section class="panel" style="margin-top:16px"><div class="tbl-meta"><span>${pl(LI.sinEq.length,'motor de esta línea tiene','motores de esta línea tienen')} un N.º de equipo SAP que no está en la taxonomía</span></div>${motorTable(LI.sinEq)}</section>` : ''}`;
 }
 
 /* ============ Panel de dirección ============ */
@@ -4371,7 +4436,7 @@ document.addEventListener('click', ev => {
     case 'more': shown += 60; renderTable(); break;
     case 'sort': { const k = b.dataset.k; if (sortK === k) sortDir *= -1; else { sortK = k; sortDir = 1; } renderTable(); break; }
     case 'fjump': { const t = document.getElementById(val); t && t.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); break; }
-    case 'trend': { TR = val; const m = state.motores.find(x => x.id === R.id); if (m && $('#trend')) $('#trend').innerHTML = trendHtml(m); break; }
+    case 'trend': { TR = TRENDS[val] ? val : 'vib'; const m = state.motores.find(x => x.id === R.id); if (m && $('#trend')) $('#trend').innerHTML = trendHtml(m); break; }
     case 'size': E.size = val; renderEtq(); break;
     case 'mode': E.mode = val; renderEtq(); break;
     case 'etq-all': etqFiltered().forEach(m => E.sel.add(m.id)); renderEtqList(); renderEtqPreview(); break;
@@ -4478,42 +4543,190 @@ function sampleData(){ return {motores: BASE_MOTORES.map(cleanMotor), historial:
   if (API()) loadRemote();
 })();
 </script>
-<!-- ===== Impresión Brady M211 por Bluetooth (Android + Chrome) · agregado SSO Multigroup ===== -->
+<!-- ===== Buscador de motores (lupa) ===== -->
+<div class="srch-ov no-print" id="srchOv" hidden role="dialog" aria-modal="true" aria-labelledby="srchTitle">
+  <div class="srch-bx">
+    <div class="srch-hd"><span id="srchIc"></span><h2 id="srchTitle" style="position:absolute;left:-9999px">Buscar motores</h2>
+      <input class="srch-q" id="srchQ" type="search" placeholder="Ej.: 460, WEG, 6205, ventilador, EM-1061, &gt; 50" autocomplete="off" aria-label="Qué buscar">
+      <select class="srch-f" id="srchF" aria-label="Buscar en"></select>
+      <button class="srch-x" id="srchX" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="srch-chips" id="srchChips" role="group" aria-label="Buscar en"></div>
+    <div class="srch-meta" id="srchMeta"></div>
+    <p class="srch-help">Escribe un dato y elige dónde buscar. En datos numéricos puedes usar &gt; o &lt; (ej.: Potencia kW &gt; 50, Tensión = 460). Toca un motor para abrir su ficha.</p>
+    <div class="srch-res" id="srchRes"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const ov = document.getElementById('srchOv'), q = document.getElementById('srchQ'), fsel = document.getElementById('srchF'),
+        res = document.getElementById('srchRes'), meta = document.getElementById('srchMeta'), chips = document.getElementById('srchChips');
+  const btn = document.getElementById('srchbtn');
+  try { btn.innerHTML = ic('search'); document.getElementById('srchIc').innerHTML = ic('search'); } catch(e){ btn.textContent = '🔍'; }
+  const NUMK = new Set(MF.filter(f => f.t === 'num').map(f => f.k).concat(['kw','voltaje','corriente','rpm','hz','breaker','termico']));
+  const CAMPOS = MF.filter(f => f.k !== 'id');
+  const RAPIDOS = [['','Todos los datos'],['voltaje','Tensión (V)'],['kw','Potencia (kW)'],['hp','Potencia (HP)'],['rpm','Velocidad (rpm)'],['corriente','Corriente (A)'],['marca','Marca'],['planta','Planta'],['linea','Línea'],['equipo','Equipo'],['estado','Estado']];
+  fsel.innerHTML = `<option value="">Todos los datos</option>` + CAMPOS.map(f => `<option value="${esc(f.k)}">${esc(f.l)}</option>`).join('');
+  chips.innerHTML = RAPIDOS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === '' ? 'true' : 'false'}">${esc(l)}</button>`).join('');
+  const norm = v => String(v == null ? '' : v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const firstNum = v => { const x = String(v || '').replace(',', '.').match(/-?\d+(?:\.\d+)?/); return x ? parseFloat(x[0]) : null; };
+  const allNums = v => (String(v || '').replace(/,/g, '.').match(/-?\d+(?:\.\d+)?/g) || []).map(parseFloat);
+  const lbl = k => (MF.find(f => f.k === k) || {l:k}).l;
+  const hl = (txt, needle) => { const t = String(txt); if (!needle) return esc(t); const i = norm(t).indexOf(needle); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + needle.length)) + '</mark>' + esc(t.slice(i + needle.length)); };
+  function match(m, campo, raw){
+    const cmp = raw.match(/^\s*(>=|<=|>|<|=)\s*(-?\d+(?:[.,]\d+)?)\s*$/);
+    const keys = campo ? [campo] : CAMPOS.map(f => f.k).concat('id');
+    const hits = [];
+    for (const k of keys){
+      const v = m[k]; if (v == null || v === '') continue;
+      if (cmp){
+        if (!campo && !NUMK.has(k)) continue;
+        const n = parseFloat(cmp[2].replace(',', '.')), nums = allNums(v); if (!nums.length) continue;
+        const ok = nums.some(x => cmp[1] === '>' ? x > n : cmp[1] === '<' ? x < n : cmp[1] === '>=' ? x >= n : cmp[1] === '<=' ? x <= n : Math.abs(x - n) < 1e-9);
+        if (ok) hits.push({k, v, needle:''});
+      } else {
+        const nq = norm(raw), nv = norm(v);
+        if (/^-?\d+(?:[.,]\d+)?$/.test(raw.trim()) && NUMK.has(k)) { const n = parseFloat(raw.replace(',', '.')); if (allNums(v).some(x => Math.abs(x - n) < 1e-9) || nv.includes(nq)) hits.push({k, v, needle:nq}); }
+        else if (nv.includes(nq)) hits.push({k, v, needle:nq});
+      }
+    }
+    return hits;
+  }
+  let timer = 0;
+  function buscar(){
+    const raw = q.value.trim(), campo = fsel.value;
+    $$('#srchChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === campo ? 'true' : 'false'));
+    const lista = (state.motores || []);
+    if (!raw){
+      meta.innerHTML = `<span>${lista.length.toLocaleString('es-GT')} motores en total. Escribe algo para buscar${campo ? ` en <b>${esc(lbl(campo))}</b>` : ''}.</span>`;
+      res.innerHTML = ''; return;
+    }
+    const out = [];
+    for (const m of lista){ const h = match(m, campo, raw); if (h.length) out.push({m, h}); }
+    out.sort((a, b) => String(a.m.id).localeCompare(String(b.m.id), 'es', {numeric:true}));
+    meta.innerHTML = `<span><b>${out.length.toLocaleString('es-GT')}</b> ${out.length === 1 ? 'motor encontrado' : 'motores encontrados'} con “${esc(raw)}”${campo ? ` en <b>${esc(lbl(campo))}</b>` : ' en cualquier dato'}.</span>`;
+    if (!out.length){ res.innerHTML = `<div class="srch-empty">No hay motores con ese dato. Prueba con otra palabra o elige “Todos los datos”.</div>`; return; }
+    const MAX = 300, vis = out.slice(0, MAX);
+    res.innerHTML = `<table class="srch-t"><thead><tr><th>Código</th><th>Motor</th><th>Planta y línea</th><th>Equipo</th><th>Tensión</th><th>Potencia</th><th>rpm</th><th>Coincide en</th></tr></thead><tbody>${vis.map(({m, h}) => `<tr data-id="${esc(m.id)}" tabindex="0">
+      <td class="srch-id">${esc(m.id)}</td><td>${esc(m.nombre || '')}</td><td>${esc([m.planta, m.linea].filter(Boolean).join(', '))}</td><td>${esc(m.equipo || '')}${m.equipoSap ? `<div class="hit">${esc(m.equipoSap)}</div>` : ''}</td>
+      <td>${m.voltaje ? esc(m.voltaje) + ' V' : '—'}</td><td>${m.kw ? esc(m.kw) + ' kW' : m.hp ? esc(m.hp) + ' HP' : '—'}</td><td>${m.rpm ? esc(m.rpm) : '—'}</td>
+      <td class="hit">${h.slice(0, 3).map(x => `<div><b>${esc(x.k === 'id' ? 'Código' : lbl(x.k))}:</b> ${hl(x.v, x.needle)}</div>`).join('')}</td></tr>`).join('')}</tbody></table>${out.length > MAX ? `<p class="srch-help" style="padding:10px 0 0">Se muestran los primeros ${MAX}. Escribe algo más específico para afinar.</p>` : ''}`;
+  }
+  function abrir(){ ov.hidden = false; document.body.style.overflow = 'hidden'; buscar(); setTimeout(() => { q.focus(); q.select(); }, 30); }
+  function cerrar(){ ov.hidden = true; document.body.style.overflow = ''; btn.focus(); }
+  function abrirMotor(id){ cerrar(); go({view:'ficha', id}); window.scrollTo(0, 0); }
+  btn.addEventListener('click', abrir);
+  document.getElementById('srchX').addEventListener('click', cerrar);
+  ov.addEventListener('click', ev => { if (ev.target === ov) cerrar(); });
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(buscar, 120); });
+  fsel.addEventListener('change', buscar);
+  chips.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; fsel.value = b.dataset.k; buscar(); q.focus(); });
+  res.addEventListener('click', ev => { const tr = ev.target.closest('tr[data-id]'); if (tr) abrirMotor(tr.dataset.id); });
+  res.addEventListener('keydown', ev => { const tr = ev.target.closest('tr[data-id]'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); abrirMotor(tr.dataset.id); } });
+  document.addEventListener('keydown', ev => {
+    if (!ov.hidden && ev.key === 'Escape') { ev.preventDefault(); cerrar(); }
+    else if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')) { ev.preventDefault(); ov.hidden ? abrir() : cerrar(); }
+  });
+})();
+</script>
+<!-- ===== Fin buscador ===== -->
+<!-- ===== Impresión Brady M211 por Bluetooth (Android + Chrome/Edge) · SSO Multigroup ===== -->
 <style>
 #bradyChip{position:fixed;left:12px;bottom:12px;z-index:9999;display:none;align-items:center;gap:8px;background:#fff;border:1px solid #D9D9D9;border-radius:22px;padding:8px 14px;font:600 13px Arial,sans-serif;color:#343434;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 #bradyChip i{width:10px;height:10px;border-radius:50%;background:#BDBDBD;display:inline-block}
 #bradyChip.ok i{background:#1E8E3E}
-#bradyChip button{border:0;background:#EA0029;color:#fff;border-radius:14px;padding:5px 10px;font:700 12px Arial,sans-serif}
+#bradyChip.err i{background:#C8102E}
+#bradyChip.cargando i{background:#E3B04B}
+#bradyChip button{border:0;background:#EA0029;color:#fff;border-radius:14px;padding:5px 10px;font:700 12px Arial,sans-serif;cursor:pointer}
+#bradyChip button:disabled{opacity:.5;cursor:wait}
 @media print{#bradyChip{display:none!important}}
 body.has-dock #bradyChip{bottom:96px}
 </style>
-<div id="bradyChip" class="no-print"><i></i><span id="bradyTx">M211 sin conectar</span><button type="button" id="bradyBtn">Conectar</button></div>
+<div id="bradyChip" class="no-print"><i></i><span id="bradyTx">M211: cargando…</span><button type="button" id="bradyBtn" disabled>Conectar</button></div>
+<div id="bradyHelp" class="no-print" hidden role="alert"><button type="button" class="cl" aria-label="Cerrar ayuda">×</button><div id="bradyHelpTx"></div></div>
 <script type="module">
-import BradySdk from "brady-web-sdk";
-
 /* Android también en tablets con "modo computadora" (el navegador se presenta como Linux con pantalla táctil) */
 const UA = navigator.userAgent;
 const ES_ANDROID = /Android/i.test(UA) || (navigator.userAgentData && navigator.userAgentData.platform === "Android") || (/Linux/i.test(UA) && !/CrOS/i.test(UA) && navigator.maxTouchPoints > 1);
-const USAR_BRADY = "bluetooth" in navigator;   // cualquier equipo con Bluetooth web (Chrome/Edge)
+const ES_IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/i.test(UA) && navigator.maxTouchPoints > 1);
+const TIENE_BT = "bluetooth" in navigator;
+const EN_MARCO = (() => { try { return window.top !== window.self; } catch(e){ return true; } })();
 const chip = document.getElementById("bradyChip"), tx = document.getElementById("bradyTx"), bt = document.getElementById("bradyBtn");
-const sdk = new BradySdk(estado, false);
+const help = document.getElementById("bradyHelp"), helpTx = document.getElementById("bradyHelpTx");
+help.querySelector(".cl").onclick = () => { help.hidden = true; };
+const FUENTES_SDK = [
+  "https://cdn.jsdelivr.net/npm/@bradycorporation/brady-web-sdk@3.3.3/dist/bundle.js",
+  "https://unpkg.com/@bradycorporation/brady-web-sdk@3.3.3/dist/bundle.js"
+];
+let sdk = null, sdkErr = "";
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+const conectada = () => { try { return !!(sdk && sdk.isConnected()); } catch(e){ return false; } };
 
+function ayuda(titulo, pasos){
+  helpTx.innerHTML = `<span class="ttl">${titulo}</span>${pasos && pasos.length ? `<ol>${pasos.map(p => `<li>${p}</li>`).join("")}</ol>` : ""}`;
+  help.hidden = false;
+}
 function estado(){
-  const c = sdk.isConnected();
-  chip.classList.toggle("ok", c);
+  const c = conectada();
+  chip.classList.toggle("ok", c); chip.classList.remove("cargando");
   tx.textContent = c ? (sdk.printerName || "M211") + (sdk.batteryLevelPercentage != null ? " · " + sdk.batteryLevelPercentage + "%" : "") : "M211 sin conectar";
   bt.textContent = c ? "Desconectar" : "Conectar";
+  if (c) { help.hidden = true; chip.classList.remove("err"); }
 }
-const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+/* 1) Cargar el programa de Brady (con respaldo si un servidor está bloqueado) */
+async function cargarSdk(){
+  for (const url of FUENTES_SDK){
+    try { const mod = await import(url); const Sdk = mod.default || mod.BradySdk; if (Sdk) return new Sdk(estado, false); }
+    catch(e){ sdkErr = String(e && e.message || e); console.warn("[M211] No cargó", url, e); }
+  }
+  return null;
+}
+
+/* 2) Traducir el motivo que reporta el SDK */
+function motivo(){
+  let e = ""; try { e = String(sdk.getConnectionErrorMessage() || ""); } catch(_){}
+  console.warn("[M211]", e || "sin detalle");
+  if (/owned by another device/i.test(e)) return ["La M211 está vinculada a otro equipo o al link anterior", ["Con la M211 encendida, <b>mantén presionado el botón de encendido 5 segundos</b> para liberarla.", "Cierra Brady Express Labels y las pestañas del link anterior.", "Toca <b>Conectar</b> otra vez y elige la M211."]];
+  if (/paired in your operating system|remove\/forget/i.test(e)) return ["La M211 está emparejada en la configuración Bluetooth del equipo", ["Abre Configuración → Bluetooth del teléfono o de Windows.", "Busca la M211 y elige <b>Olvidar / Quitar dispositivo</b>.", "Vuelve aquí y toca <b>Conectar</b>. La M211 solo debe conectarse desde la página."]];
+  if (/NotAllowedError|SecurityError|permission|not allowed/i.test(e)) return ["El navegador tiene bloqueado el Bluetooth para esta página", ["Toca el <b>candado</b> a la izquierda de la dirección.", "Entra a <b>Permisos</b> (o Configuración del sitio) → <b>Dispositivos Bluetooth</b> y ponlo en <b>Preguntar</b>.", "Recarga la página y toca <b>Conectar</b>."]];
+  if (/cancel/i.test(e)) return ["No se eligió ninguna impresora", ["Si la lista salió <b>vacía</b>: la M211 está conectada a otro teléfono, a Brady Express Labels o a otra pestaña. Ciérralos, apaga y enciende la M211.", ES_ANDROID ? "En Android activa también la <b>Ubicación</b> y el permiso de <b>Dispositivos cercanos</b> de Chrome." : "Acerca la M211 al equipo (menos de 2 m).", "Toca <b>Conectar</b> y elige la M211 en la lista."]];
+  if (/NetworkError|GATT|disconnected/i.test(e)) return ["Se cortó la conexión con la M211", ["Acerca la impresora al equipo y revisa la batería.", "Apágala y enciéndela.", "Toca <b>Conectar</b> otra vez."]];
+  return ["No se pudo conectar la M211", ["Enciende la M211 y revisa que tenga batería.", "Cierra Brady Express Labels y otras pestañas que la usen.", "Mantén el botón de encendido 5 segundos para liberarla y vuelve a tocar <b>Conectar</b>." + (e ? `<br><small style="color:#6B7280">Detalle: ${e.replace(/[<>&]/g, "")}</small>` : "")]];
+}
+
+/* 3) Revisiones antes de abrir la lista de Bluetooth */
 async function conectar(){
-  if (sdk.isConnected()) return true;
-  const ok = await sdk.showDiscoveredBleDevices();      // debe ocurrir dentro del toque del usuario
-  estado();
-  if (!ok){ toast("No se pudo conectar la M211. Apáguela y enciéndala, cierre Brady Express Labels y cualquier otra pestaña del dashboard que la tenga conectada (incluido el link anterior), y vuelva a tocar Conectar.", "bad"); return false; }
+  if (conectada()) return true;
+  help.hidden = true;
+  if (!TIENE_BT){
+    ayuda(ES_IOS ? "El iPhone/iPad no permite imprimir por Bluetooth desde una página web" : "Este navegador no permite Bluetooth", ES_IOS ? ["Usa una tablet o teléfono <b>Android con Chrome</b>, o una computadora con <b>Chrome o Edge</b>."] : ["Abre el dashboard en <b>Chrome</b> o <b>Edge</b>."]);
+    return false;
+  }
+  if (EN_MARCO && !(document.featurePolicy && document.featurePolicy.allowsFeature && document.featurePolicy.allowsFeature("bluetooth"))){
+    ayuda("El Bluetooth no funciona dentro del portal", ["Se abrirá el dashboard en una pestaña nueva.", "Ahí toca <b>Conectar</b>."]);
+    window.open(location.href, "_blank", "noopener");
+    return false;
+  }
+  if (!sdk){
+    ayuda("No se pudo cargar el programa de Brady", ["Revisa la conexión a internet y recarga la página.", "Si estás en la red de la empresa, puede estar bloqueado <b>cdn.jsdelivr.net</b> y <b>unpkg.com</b>: prueba con datos móviles o pide a TI que los habiliten."]);
+    return false;
+  }
+  let disp = true; try { disp = await navigator.bluetooth.getAvailability(); } catch(e){}
+  if (!disp){
+    ayuda("El Bluetooth del equipo está apagado o no disponible", ES_ANDROID ? ["Enciende el <b>Bluetooth</b> y la <b>Ubicación</b> del teléfono o tablet.", "En Ajustes → Apps → Chrome → Permisos, permite <b>Dispositivos cercanos</b>.", "Recarga la página y toca <b>Conectar</b>."] : ["Enciende el Bluetooth de la computadora (Configuración → Bluetooth).", "Recarga la página y toca <b>Conectar</b>."]);
+    chip.classList.add("err"); return false;
+  }
+  bt.disabled = true; tx.textContent = "Buscando M211…";
+  let ok = false;
+  try { ok = await sdk.showDiscoveredBleDevices(); } catch(e){ console.warn("[M211]", e); }
+  bt.disabled = false; estado();
+  if (!ok){ const [t, p] = motivo(); ayuda(t, p); chip.classList.add("err"); return false; }
   for (let i = 0; i < 30 && !(sdk.supplyName && sdk.supplyWidth != null); i++) await esperar(250);
+  toast("✔ M211 conectada.", "ok");
   return true;
 }
-bt.onclick = async () => { if (sdk.isConnected()){ await sdk.disconnect(); estado(); } else { await conectar(); } };
+bt.onclick = async () => { if (conectada()){ try { await sdk.disconnect(); } catch(e){} estado(); } else { await conectar(); } };
 
 /* ---- Dibujo de la etiqueta en blanco y negro (formato Multi adaptado a cinta M211) ---- */
 function textos(m){
@@ -4555,13 +4768,14 @@ async function imprimirBrady(lista){
   estado();
 }
 
-if (USAR_BRADY){
-  chip.style.display = "flex";
-  /* Android/tablet: siempre a la M211. Computadora: a la M211 si está conectada; si no, impresión normal (hoja). */
+/* 4) Arranque: el botón aparece siempre en equipos con Bluetooth web; en Android también si falta, para explicar */
+if (TIENE_BT || ES_ANDROID){
+  chip.style.display = "flex"; chip.classList.add("cargando");
   const normalOne = window.printOne, normalLabels = window.printLabels;
-  const aBrady = () => ES_ANDROID || sdk.isConnected();
+  const aBrady = () => ES_ANDROID || conectada();
   window.printOne = id => { if (!aBrady()) return normalOne(id); const m = state.motores.find(x => x.id === id); if (m) imprimirBrady([m]); };
   window.printLabels = () => { if (!aBrady()) return normalLabels(); imprimirBrady(sorted(state.motores.filter(m => E.sel.has(m.id)))); };
+  cargarSdk().then(x => { sdk = x; bt.disabled = false; if (!sdk){ chip.classList.add("err"); tx.textContent = "M211: no cargó"; } else estado(); });
 }
 </script>
 <!-- ===== Fin impresión Brady M211 ===== -->
