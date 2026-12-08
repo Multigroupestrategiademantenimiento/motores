@@ -1684,7 +1684,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    ============================================================ */
 const CONFIG = {
   SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbxaw99BNhKubK_nlbApRLr9qt2e6vBzW4s_4J8vBNOamQ9UfqH0MZtQn6VR2omD_kQ/exec',
-  QR_BASE_URL: 'https://daniaperalta-source.github.io/motores/',
+  QR_BASE_URL: 'https://multigroupestrategiademantenimiento.github.io/motores/',
   PIN: '3405',
   SOLO_LAYOUT: true
 };
@@ -3824,7 +3824,7 @@ function renderEtq(){
   const base = qrBase();
   const ok = baseUsable();
   const sample = state.motores[0] ? motorUrl(state.motores[0].id) : '';
-  const msg = !base ? 'Publica esta página en GitHub Pages y pega aquí su dirección (por ejemplo https://daniaperalta-source.github.io/motores/). Sin ella los QR no pueden abrir la ficha en los teléfonos.'
+  const msg = !base ? 'Publica esta página en GitHub Pages y pega aquí su dirección (por ejemplo https://multigroupestrategiademantenimiento.github.io/motores/). Sin ella los QR no pueden abrir la ficha en los teléfonos.'
     : !ok ? 'Esa dirección no abrirá en los teléfonos. Debe empezar con https://.'
     : `Cada QR abrirá, por ejemplo: <span class="code">${esc(sample)}</span>`;
   const plants = uniq(state.motores.map(m => m.planta));
@@ -3834,7 +3834,7 @@ function renderEtq(){
   <div class="page-h"><div><h1>Etiquetas QR</h1><p class="sub">Selecciona los motores, elige el tamaño y manda a imprimir. Cada QR abre la ficha del motor en el teléfono, sin contraseña y solo para consulta.</p></div></div>
   <section class="panel etq-cfg">
     <div class="f"><label for="qrbase">Dirección pública de esta página</label>
-      <div class="row"><input id="qrbase" value="${esc(base)}" placeholder="https://daniaperalta-source.github.io/motores/" inputmode="url" autocomplete="off"><button class="btn" data-a="qrbase-test" ${ok && state.motores.length ? '' : 'disabled'}>Probar</button></div>
+      <div class="row"><input id="qrbase" value="${esc(base)}" placeholder="https://multigroupestrategiademantenimiento.github.io/motores/" inputmode="url" autocomplete="off"><button class="btn" data-a="qrbase-test" ${ok && state.motores.length ? '' : 'disabled'}>Probar</button></div>
       <p class="help ${ok ? '' : 'warn'}">${msg}</p></div>
     <div class="f"><label>Tamaño</label><div class="seg" role="group" aria-label="Tamaño">${Object.entries(SIZES).map(([k,s]) => `<button type="button" data-a="size" data-v="${k}" aria-pressed="${E.size === k}">${s.l} ${s.d[0]}×${s.d[1]} mm</button>`).join('')}</div></div>
     <div class="f"><label>Impresión</label><div class="seg" role="group" aria-label="Impresión"><button type="button" data-a="mode" data-v="hoja" aria-pressed="${E.mode === 'hoja'}">Hoja carta</button><button type="button" data-a="mode" data-v="rollo" aria-pressed="${E.mode === 'rollo'}">Impresora de etiquetas</button></div>
@@ -4509,7 +4509,7 @@ async function conectar(){
   if (sdk.isConnected()) return true;
   const ok = await sdk.showDiscoveredBleDevices();      // debe ocurrir dentro del toque del usuario
   estado();
-  if (!ok){ toast("No se pudo conectar la M211. Enciéndala y cierre Brady Express Labels.", "bad"); return false; }
+  if (!ok){ toast("No se pudo conectar la M211. Apáguela y enciéndala, cierre Brady Express Labels y cualquier otra pestaña del dashboard que la tenga conectada (incluido el link anterior), y vuelva a tocar Conectar.", "bad"); return false; }
   for (let i = 0; i < 30 && !(sdk.supplyName && sdk.supplyWidth != null); i++) await esperar(250);
   return true;
 }
