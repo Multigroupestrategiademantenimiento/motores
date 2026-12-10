@@ -325,6 +325,100 @@ input[readonly]{background:var(--bg-2);color:var(--muted)}
 .lx3{font-size:7.8pt}
 .lx4{font-size:6.3pt}
 #print-area{display:none}
+
+/* ===== Evidencia ===== */
+.ev-lb{font-size:12.5px;font-weight:500}
+.ev-drop{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px dashed #C9CDD5;border-radius:10px;background:#FAFBFC;cursor:pointer;transition:border-color 140ms ease,background 140ms ease}
+.ev-drop:hover,.ev-drop.over{border-color:var(--navy);background:#F1F3F8}
+.ev-drop:focus-within{outline:2px solid var(--navy);outline-offset:2px}
+.ev-drop.full{opacity:.5;pointer-events:none}
+.ev-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ev-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy);flex-shrink:0}
+.ev-ic svg{width:20px;height:20px}
+.ev-drop b{display:block;font-size:14px;color:var(--navy)}
+.ev-drop small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ev-ls{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ev-ls:empty{display:none}
+.ev-ls li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;animation:pzin 180ms ease-out}
+.ev-ls img,.ev-fi{width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.ev-fi{display:grid;place-items:center;background:#F6E7EA;color:#8a0f25}.ev-fi svg{width:18px;height:18px}
+.ev-n{min-width:0;flex:1}.ev-n b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev-n small{font-size:11.5px;color:var(--muted)}
+.ev-ls .ib{width:32px;height:32px;color:var(--muted)}.ev-ls .ib svg{width:15px;height:15px}
+.ev-lk{display:inline-flex;flex-wrap:wrap;gap:4px 10px;margin-left:6px}
+.ev-lk a{display:inline-flex;align-items:center;gap:4px;max-width:220px}
+.ev-lk a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-lk svg{width:14px;height:14px;flex-shrink:0}
+body.dark .ev-drop{background:#1f1418;border-color:#4a3a40}body.dark .ev-ls li{background:#1f1418}body.dark .ev-ic{background:#2a1a1f}
+@media (prefers-reduced-motion:reduce){.ev-ls li{animation:none}}
+/* ===== Pase de salida (MAN-FO-06) ===== */
+.pz-tg{margin-top:2px;padding:10px 12px;border-radius:8px;background:#F6F3F4;border:1px solid var(--line)}
+.pz-tg .ck{margin:0}
+.pz{border-left:4px solid var(--red,#C8102E);padding-left:14px}
+.pz-it{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.pz-ih,.pz-ir{display:grid;grid-template-columns:88px minmax(0,1fr) 36px;gap:8px;align-items:center}
+.pz-rows{display:flex;flex-direction:column;gap:6px}
+.pz-del{width:36px;height:36px;color:var(--muted)}
+.pz-del svg{width:16px;height:16px}
+.pz-del:hover{color:var(--bad)}
+.pz-ir.new{animation:pzin 180ms ease-out}
+@keyframes pzin{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.pz-ir.new{animation:none}}
+.pz-add-w{display:flex;align-items:center;gap:12px;margin-top:4px}
+.pz-add{gap:6px}.pz-add svg{width:15px;height:15px}
+.pp-many .pp-r2{margin:14px 0}.pp-many .pp-vh td{height:34px}.pp-many .pp-it{margin-top:14px}.pp-many .pp-it td{height:22px;padding:2px 6px}.pp-many .pp-ob{margin-top:16px;min-height:34px}.pp-many .pp-fi{margin-top:44px}.pp-many .pp-ft{margin-top:12px}
+.pz-ih span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pz-it.err .pz-ir:first-child input[data-k=d]{border-color:var(--bad)}
+.pz-btn{gap:6px}
+.pz-btn svg,.pz-lnk svg{width:15px;height:15px}
+.pz-lnk{display:inline-flex;align-items:center;gap:4px;border:0;background:#F6E7EA;color:#8a0f25;font:600 12px var(--ff-b,inherit);padding:2px 9px;border-radius:999px;cursor:pointer;transition:background 140ms ease}
+.pz-lnk:hover{background:#EFD3D9}
+.pz-lnk:active{transform:scale(.97)}
+.pz-trk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 12px;border-radius:8px;background:#FAFBFC;border:1px solid var(--line)}
+body.dark .pz-trk{background:#1f1418}
+.pz-pl{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px}
+.pz-pl.out{background:#FDF1DC;color:#8a5a00}
+.pz-pl.in{background:#E3F4EA;color:#17633f}
+.pz-hint{grid-column:span 2;align-self:end;margin:0 0 10px}
+@media (max-width:700px){.pz-hint{grid-column:1/-1}}
+body.dark .pz-pl.out{background:#3a2c12;color:#f3c46b}
+body.dark .pz-pl.in{background:#163526;color:#8fdcb1}
+.pz-prev{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px}
+.pz-prev .pp{min-width:720px}
+body.dark .pz-tg{background:#2a1a1f}
+#pase-print{display:none}
+.pp{font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif;color:#000;background:#fff;font-size:12.5px;line-height:1.25}
+.pp table{border-collapse:collapse;width:100%}
+.pp td,.pp th{border:1px solid #000;padding:5px 6px;vertical-align:middle}
+.pp-hd td{border-width:2px;font-family:Arial,Helvetica,sans-serif}
+.pp-logo{text-align:center;padding:6px 10px}.pp-logo img{width:78%;max-width:210px;height:auto;display:inline-block}
+.pp-tt{text-align:center;font-weight:700;font-size:14px}
+.pp-c{text-align:center;font-size:13.5px;padding:3px 6px}
+.pp-r2{display:flex;justify-content:space-between;align-items:center;margin:22px 0 22px}
+.pp-dt{width:35.5%!important}.pp-dt th,.pp-dt td{text-align:center;padding:3px 6px}.pp-dt th{font-weight:700}
+.pp-dt tr:first-child th:nth-child(1){width:28%}.pp-dt tr:first-child th:nth-child(3){width:21%}
+.pp-no{display:flex;align-items:center;gap:22px;margin-right:9.5%}
+.pp-no span{color:#E00000;font:700 14px Arial,sans-serif}
+.pp-no b{display:flex;align-items:center;justify-content:center;min-width:72px;height:50px;border:2px solid #000;font-weight:400;font-size:14px;padding:0 8px}
+.pp-vh td{height:44px;vertical-align:top;padding-top:6px}
+.pp-vh tr.pp-lo td{height:auto;vertical-align:middle;padding:4px 6px}
+.pp-it{margin-top:24px}
+.pp-it th{font-weight:700;text-align:left}.pp-it th+th{text-align:center}
+.pp-it td{height:27px;text-align:center}
+.pp-ob{border:1px solid #000;margin-top:30px;min-height:42px;padding:6px 4px}
+.pp-fi{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8%;margin-top:70px}
+.pp-fi div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pp-fi span{min-height:16px;font-size:12px}
+.pp-fi i{display:block;width:100%;border-top:2px solid #000;margin:3px 0 6px}
+.pp-fi small{font-size:10.5px}
+.pp-ft{margin:26px 0 0;font-size:9.5px;color:#777;text-align:right}
+@page pase{size:landscape;margin:12mm}
+@media print{
+  body.print-pase{background:#fff!important}
+  body.print-pase::before,body.print-pase::after{display:none!important}
+  body.print-pase > *:not(#pase-print){display:none!important}
+  body.print-pase > #pase-print{display:block!important;page:pase}
+  #pase-print .pp{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 /* ===== bento ===== */
 .bn{--bn-bg:#F5F1F2;--bn-track:#EFE7E9;margin:-8px -14px 22px;padding:22px 14px 8px;border-radius:28px;background:var(--bn-bg)}
 .bn-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 6px 22px}
@@ -1873,7 +1967,7 @@ body.dark .ins-cur{background:#1B1215;border-color:#3a2a2f}body.dark .ins-bar{ba
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<p class="ver no-print">Versión 8 dic 2026, 12:45 p. m.</p>
+<p class="ver no-print">Versión 10 dic 2026, 4:30 p. m.</p>
 <div id="dockwrap"></div>
 <div id="print-area" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2002,8 +2096,13 @@ const HF = [
   {k:'tipo', l:'Tipo'}, {k:'descripcion', l:'Descripción'}, {k:'causa', l:'Causa de la falla'},
   {k:'repuestosUsados', l:'Repuestos utilizados'}, {k:'tecnico', l:'Técnico'}, {k:'proveedor', l:'Proveedor o taller'},
   {k:'paroH', l:'Horas de paro', t:'num'}, {k:'costo', l:'Costo (Q)', t:'num'},
-  {k:'ot', l:'Orden de trabajo'}, {k:'aviso', l:'Aviso SAP'}, {k:'evidencia', l:'Evidencia (enlace)'},
-  {k:'fechaEntrada', l:'Fecha de entrada', t:'date', al:['ENTRADA','FECHA ENTRADA']}, {k:'fechaSalida', l:'Fecha de salida', t:'date', al:['SALIDA','FECHA SALIDA']}
+  {k:'ot', l:'Orden de trabajo'}, {k:'aviso', l:'Aviso SAP'}, {k:'evidencia', l:'Evidencia (archivos)', al:['Evidencia (enlace)','EVIDENCIA']},
+  {k:'fechaEntrada', l:'Fecha de entrada', t:'date', al:['ENTRADA','FECHA ENTRADA']}, {k:'fechaSalida', l:'Fecha de salida', t:'date', al:['SALIDA','FECHA SALIDA']},
+  {k:'paseNo', l:'Pase de salida No.', t:'num'}, {k:'paseFecha', l:'Fecha del pase', t:'date'}, {k:'paseHora', l:'Hora de salida'},
+  {k:'paseVehiculo', l:'Tipo de vehículo'}, {k:'pasePlacas', l:'Placas'}, {k:'pasePiloto', l:'Nombre del piloto'},
+  {k:'paseDireccion', l:'Dirección del proveedor'}, {k:'paseSolicitante', l:'Solicitante'}, {k:'paseProposito', l:'Propósito'},
+  {k:'paseRetorno', l:'Retorno estimado', t:'date'}, {k:'paseEntrada', l:'Fecha de entrada a planta', t:'date'}, {k:'paseAutoriza', l:'Autoriza'},
+  {k:'paseItems', l:'Artículos del pase (cantidad | descripción)'}, {k:'paseObs', l:'Observaciones del pase'}
 ];
 const MDF = [
   {k:'id', l:'ID'}, {k:'motorId', l:'Código del motor'}, {k:'fecha', l:'Fecha', t:'date'}, {k:'tecnico', l:'Técnico'},
@@ -2687,23 +2786,23 @@ function renderFicha(id){
     {k:'tra', t:'Transmisión y carga', ic:'belt', body:kv(R_TRA), s:dTxt(R_TRA)},
     {k:'mec', t:'Rodamientos y lubricación', ic:'bearing', body:kv(R_MEC), s:dTxt(R_MEC)}
   ];
-  const esList = hist.filter(h => h.fechaEntrada || h.fechaSalida).sort((a, b) => String(b.fechaEntrada || b.fechaSalida).localeCompare(String(a.fechaEntrada || a.fechaSalida)));
+  const esList = hist.filter(h => h.fechaEntrada || h.fechaSalida || h.paseNo).sort((a, b) => String(b.fechaEntrada || b.fechaSalida || b.paseFecha).localeCompare(String(a.fechaEntrada || a.fechaSalida || a.paseFecha)));
   const esSec = !esList.length ? `<p class="muted" style="margin:0">Sin entradas ni salidas registradas. Usa “Entrada y salida” para registrar cuándo entró y cuándo salió el motor.</p>`
     : `<ul class="esl">${esList.map(h => { const e = parseD(h.fechaEntrada), sa = parseD(h.fechaSalida); const d = e ? diffDays(e, sa || today()) : null;
       return `<li class="${sa ? '' : 'open'}">
         <div class="es-dt"><span><small>Entrada</small><b>${esc(fmtD(h.fechaEntrada) || '—')}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span><small>Salida</small><b>${sa ? esc(fmtD(h.fechaSalida)) : 'Pendiente'}</b></span></div>
-        <div class="es-m"><span class="tag ${TIPOS_FALLA.includes(h.tipo) ? 'tag-f' : ''}">${esc(h.tipo || 'Intervención')}</span>${h.proveedor ? `<span class="sm">${esc(h.proveedor)}</span>` : ''}</div>
-        <div class="es-r">${d != null ? `<span class="es-d ${sa ? '' : 'w'}">${sa ? pl(Math.max(0, d),'día','días') : `Lleva ${pl(Math.max(0, d),'día','días')}`}</span>` : ''}${sa ? '' : `<button class="btn btn-sm" data-a="es-out" data-id="${esc(h.id)}">Registrar salida</button>`}</div>
+        <div class="es-m"><span class="tag ${TIPOS_FALLA.includes(h.tipo) ? 'tag-f' : ''}">${esc(h.tipo || 'Intervención')}</span>${h.proveedor ? `<span class="sm">${esc(h.proveedor)}</span>` : ''}${h.paseNo ? `<button type="button" class="pz-lnk" data-a="pase-ver" data-id="${esc(h.id)}" title="Ver e imprimir el pase de salida">${ic('print')} Pase ${esc(h.paseNo)}</button>` : ''}</div>
+        <div class="es-r">${d != null ? `<span class="es-d ${sa ? '' : 'w'}">${sa ? pl(Math.max(0, d),'día','días') : `Lleva ${pl(Math.max(0, d),'día','días')}`}</span>` : ''}${sa ? '' : `<button class="btn btn-sm" data-a="es-out" data-id="${esc(h.id)}">Registrar salida</button>`}</div>${paseTrack(h)}
       </li>`; }).join('')}</ul>`;
   const hlist = hist.slice(0, F._histAll === m.id ? 999 : 8);
   const histSec = !hist.length ? `<p class="muted" style="margin:0">Sin servicios registrados.</p>` : `<ul class="hl">${hlist.map(h => `<li>
       <div class="hl-d">${esc(fmtD(h.fecha) || 'Sin fecha')}</div>
-      <div style="min-width:0"><div class="hl-t"><span class="tag ${TIPOS_FALLA.includes(h.tipo) ? 'tag-f' : ''}">${esc(h.tipo || 'Intervención')}</span>${h.ot ? `<span class="sm">OT ${esc(h.ot)}</span>` : ''}${h.aviso ? `<span class="sm">Aviso ${esc(h.aviso)}</span>` : ''}</div>
+      <div style="min-width:0"><div class="hl-t"><span class="tag ${TIPOS_FALLA.includes(h.tipo) ? 'tag-f' : ''}">${esc(h.tipo || 'Intervención')}</span>${h.ot ? `<span class="sm">OT ${esc(h.ot)}</span>` : ''}${h.aviso ? `<span class="sm">Aviso ${esc(h.aviso)}</span>` : ''}${h.paseNo ? `<button type="button" class="pz-lnk" data-a="pase-ver" data-id="${esc(h.id)}">${ic('print')} Pase de salida ${esc(h.paseNo)}</button>` : ''}</div>
       <div class="hl-x">${esc(h.descripcion)}</div>
       ${h.fechaEntrada || h.fechaSalida ? `<div class="hl-k"><span>Entrada:</span> ${esc(fmtD(h.fechaEntrada) || '—')}, <span>salida:</span> ${esc(fmtD(h.fechaSalida) || 'pendiente')}</div>` : ''}
       ${h.causa ? `<div class="hl-k"><span>Causa:</span> ${esc(h.causa)}</div>` : ''}
       ${h.repuestosUsados ? `<div class="hl-k"><span>Repuestos:</span> ${esc(h.repuestosUsados)}</div>` : ''}
-      <div class="sm">${[h.tecnico, h.proveedor, num(h.paroH) != null ? `${fmtN(h.paroH,1)} h de paro` : '', num(h.costo) != null ? `Q ${fmtN(h.costo,2)}` : ''].filter(Boolean).map(esc).join(', ')}${safeUrl(h.evidencia) ? ` <a class="lnk" href="${esc(safeUrl(h.evidencia))}" target="_blank" rel="noopener">Ver evidencia</a>` : ''}</div></div>
+      <div class="sm">${[h.tecnico, h.proveedor, num(h.paroH) != null ? `${fmtN(h.paroH,1)} h de paro` : '', num(h.costo) != null ? `Q ${fmtN(h.costo,2)}` : ''].filter(Boolean).map(esc).join(', ')}${evLinks(h)}</div></div>
       <button class="ib adm" data-a="hist-del" data-id="${esc(h.id)}" aria-label="Borrar servicio" title="Borrar">${ic('trash')}</button></li>`).join('')}</ul>
       ${hist.length > hlist.length ? `<button class="linkbtn" style="margin-top:12px" data-a="hist-all" data-id="${esc(m.id)}">Ver los ${NF0.format(hist.length)} servicios</button>` : ''}`;
   const pickIt = (items, keys) => { const c = items.filter(it => keys.includes(it.k)); return c.length ? c.reduce((a, b) => b.v > a.v ? b : a) : null; };
@@ -4694,7 +4793,9 @@ function histModal(id, focusES){
     <fieldset id="h_es"><legend>Entrada y salida</legend><p class="sm muted" style="margin:0 0 10px">Opcional. Si todavía no tiene fecha de salida, déjala vacía y regístrala después desde la ficha.</p><div class="fg">
       ${inp('fechaEntrada','Fecha de entrada',{type:'date'})}
       ${inp('fechaSalida','Fecha de salida',{type:'date'})}
+      ${paseToggle(!!focusES)}
     </div></fieldset>
+    ${paseFs(m, {on:!!focusES})}
     <fieldset id="h_falla"><legend>Falla</legend><div class="fg">
       <div class="f"><label for="h_causa">Causa de la falla</label><select id="h_causa" name="causa">${CAUSAS.map(c => `<option value="${esc(c)}">${c || 'Sin definir'}</option>`).join('')}</select></div>
       ${inp('paroH','Horas de paro',{num:1, ph:'4.5'})}
@@ -4707,7 +4808,7 @@ function histModal(id, focusES){
       <div class="f" id="h_paro_w2"></div>
       ${inp('ot','Orden de trabajo',{num:1})}
       ${inp('aviso','Aviso SAP',{num:1})}
-      ${inp('evidencia','Evidencia (enlace)',{wide:1, ph:'https://drive.google.com/…'})}
+      ${evField()}
     </div></fieldset>${tecList('dl_tec')}`,
     foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar servicio</button>`,
     onMount: form => {
@@ -4721,18 +4822,23 @@ function histModal(id, focusES){
       };
       $('#h_paro_w2', form).remove();
       form.tipo.addEventListener('change', upd); upd();
+      paseMount(form, m); evMount(form);
       if (focusES) setTimeout(() => { $('#h_es', form).scrollIntoView({block:'center'}); form.fechaEntrada.focus(); }, 120);
     },
-    onSubmit: form => {
+    onSubmit: async form => {
+      if (form.dataset.busy) return;
       const fd = Object.fromEntries(new FormData(form)); const errs = {};
       if (!normDate(fd.fecha)) errs.fecha = 'Indica la fecha.';
       if (!String(fd.descripcion || '').trim()) errs.descripcion = 'Describe brevemente lo que se hizo.';
       if (fd.fechaSalida && !fd.fechaEntrada) errs.fechaEntrada = 'Indica también la fecha de entrada.';
       if (fd.fechaEntrada && fd.fechaSalida && fd.fechaSalida < fd.fechaEntrada) errs.fechaSalida = 'La salida no puede ser antes de la entrada.';
       numErrs(fd, HF, errs);
+      const pz = paseRead(form, fd, errs);
       if (showErrs(form, errs)) return;
+      const ev = await evUpload(form, m.id); if (ev == null) return;
+      fd.evidencia = ev;
       if (!TIPOS_FALLA.includes(fd.tipo)) fd.causa = '';
-      const h = cleanHist({...fd, id:uid('H'), motorId:m.id});
+      const h = cleanHist({...fd, ...(pz || {}), id:uid('H'), motorId:m.id});
       ['paroH','costo'].forEach(k => { const n = num(h[k]); h[k] = n == null ? '' : String(n); });
       state.historial.push(h);
       if (fd.cuenta) {
@@ -4740,24 +4846,310 @@ function histModal(id, focusES){
         if (h.tipo === 'Lubricación' && (!m.ultimaLub || h.fecha >= m.ultimaLub)) m.ultimaLub = h.fecha;
       }
       if (fd.estado) m.estado = fd.estado;
-      persist(); closeModal(); toast('Servicio registrado.'); render();
+      persist(); closeModal(); render();
+      if (pz) { toast(`Servicio y pase de salida No. ${h.paseNo} guardados.`); pasePreview(h.id); } else toast('Servicio registrado.');
     }
   });
 }
 function esOutModal(hid){
   const h = state.historial.find(x => x.id === hid); if (!h) return;
+  const mo = state.motores.find(x => x.id === h.motorId);
   openModal({
-    title:'Registrar fecha de salida',
-    body:`<p class="sm" style="margin:0 0 12px">${esc(h.motorId)}, ${esc(h.tipo || 'servicio')}. Entrada: <b>${esc(fmtD(h.fechaEntrada) || 'sin fecha')}</b>.</p><div class="f" data-f="fechaSalida"><label for="es_out">Fecha de salida</label><input id="es_out" name="fechaSalida" type="date" value="${iso(today())}"><p class="ferr" hidden></p></div>`,
+    title:'Registrar fecha de salida', wide:true,
+    body:`<p class="sm" style="margin:0 0 12px">${esc(h.motorId)}, ${esc(h.tipo || 'servicio')}. Entrada: <b>${esc(fmtD(h.fechaEntrada) || 'sin fecha')}</b>.</p><div class="fg"><div class="f" data-f="fechaSalida"><label for="es_out">Fecha de salida</label><input id="es_out" name="fechaSalida" type="date" value="${iso(today())}"><p class="ferr" hidden></p></div>
+      ${h.paseNo ? `<p class="sm muted f wide" style="margin:0">Este registro ya tiene el pase de salida No. <b>${esc(h.paseNo)}</b>. Márcalo solo si necesitas corregirlo.</p>` : ''}${paseToggle(!h.paseNo)}</div>
+      ${paseFs(mo || {id:h.motorId}, {on:!h.paseNo, h})}`,
     foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar salida</button>`,
-    onMount: form => setTimeout(() => form.fechaSalida.focus(), 80),
+    onMount: form => { paseMount(form, mo || {id:h.motorId}, h); setTimeout(() => form.fechaSalida.focus(), 80); },
     onSubmit: form => {
       const v = normDate(form.fechaSalida.value);
       if (!v) { showErrs(form, {fechaSalida:'Indica la fecha de salida.'}); return; }
       if (h.fechaEntrada && v < h.fechaEntrada) { showErrs(form, {fechaSalida:'La salida no puede ser antes de la entrada.'}); return; }
-      h.fechaSalida = v; persist(); closeModal(); toast('Fecha de salida guardada.'); render();
+      const fd = Object.fromEntries(new FormData(form)), errs = {};
+      const pz = paseRead(form, fd, errs, h.id);
+      if (showErrs(form, errs)) return;
+      h.fechaSalida = v; if (pz) Object.assign(h, pz);
+      persist(); closeModal(); render();
+      if (pz) { toast(`Salida y pase de salida No. ${h.paseNo} guardados.`); pasePreview(h.id); } else toast('Fecha de salida guardada.');
     }
   });
+}
+/* ---- Evidencia: fotos y archivos que se suben a Google Drive ---- */
+const EV_MAX = 5, EV_MB = 15;
+const evOf = h => String(h.evidencia || '').split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => { const k = l.lastIndexOf(' | '); const u = safeUrl(k < 0 ? l : l.slice(k + 3)); return u ? {n: k < 0 ? `Evidencia ${i + 1}` : l.slice(0, k).trim(), u} : null; }).filter(Boolean);
+const evLinks = h => { const ev = evOf(h); return ev.length ? `<span class="ev-lk">${ev.map(x => `<a class="lnk" href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.n)}">${ic('file')}<span>${esc(x.n)}</span></a>`).join('')}</span>` : ''; };
+const evSize = b => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+const evField = () => `<div class="f wide" data-f="evidencia"><span class="ev-lb">Evidencia</span>
+  <label class="ev-drop"><input type="file" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"><span class="ev-ic">${ic('upload')}</span><span><b>Subir fotos o archivos</b><small>Fotos, PDF, Word o Excel. Hasta ${EV_MAX} archivos de ${EV_MB} MB. En el celular puedes tomar la foto aquí mismo.</small></span></label>
+  <ul class="ev-ls"></ul><p class="ferr" hidden></p></div>`;
+function evMount(form){
+  const w = $('[data-f="evidencia"]', form); if (!w) return;
+  const inp = $('input[type=file]', w), ls = $('.ev-ls', w), drop = $('.ev-drop', w);
+  form._ev = [];
+  const draw = () => {
+    ls.innerHTML = form._ev.map((f, i) => `<li>${/^image\//.test(f.type) ? `<img src="${f._src || (f._src = URL.createObjectURL(f))}" alt="">` : `<span class="ev-fi">${ic('file')}</span>`}<span class="ev-n"><b>${esc(f.name)}</b><small>${evSize(f.size)}</small></span><button type="button" class="ib" data-i="${i}" aria-label="Quitar ${esc(f.name)}" title="Quitar">${ic('x')}</button></li>`).join('');
+    drop.classList.toggle('full', form._ev.length >= EV_MAX);
+  };
+  const addFiles = list => {
+    const bad = [];
+    [...list].forEach(f => {
+      if (form._ev.length >= EV_MAX) { bad.push(`Máximo ${EV_MAX} archivos.`); return; }
+      if (f.size > EV_MB * 1048576 && !/^image\//.test(f.type)) { bad.push(`${f.name} pesa más de ${EV_MB} MB.`); return; }
+      if (form._ev.some(x => x.name === f.name && x.size === f.size)) return;
+      form._ev.push(f);
+    });
+    draw(); form.dataset.dirty = '1';
+    showErrs(form, bad.length ? {evidencia: [...new Set(bad)].join(' ')} : {});
+  };
+  inp.addEventListener('change', () => { addFiles(inp.files); inp.value = ''; });
+  ls.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (!b) return; const f = form._ev.splice(+b.dataset.i, 1)[0]; if (f && f._src) URL.revokeObjectURL(f._src); draw(); });
+  ['dragenter','dragover'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); if (ev.dataTransfer && ev.dataTransfer.files.length) addFiles(ev.dataTransfer.files); });
+}
+async function evPrep(f){
+  /* las fotos se reducen a 1600 px para que suban rápido desde el celular */
+  if (!/^image\/(jpeg|png|webp)$/i.test(f.type) || f.size < 400e3 || !window.createImageBitmap) return f;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+    if (b && b.size < f.size) return new File([b], f.name.replace(/\.[^.]+$/, '') + '.jpg', {type:'image/jpeg'});
+  } catch(e){}
+  return f;
+}
+const evB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(b); });
+async function evSend(f, motorId){
+  const p = await evPrep(f);
+  if (p.size > EV_MB * 1048576) throw new Error(`${f.name} pesa más de ${EV_MB} MB.`);
+  const r = await fetch(API(), {method:'POST', body: JSON.stringify({pin: CONFIG.PIN, action:'uploadFile', motorId, name: p.name, mime: p.type || 'application/octet-stream', data: await evB64(p)})});
+  const j = await r.json();
+  if (!j || !j.ok) throw new Error(j && /acci[oó]n no reconocida/i.test(j.error || '') ? 'Falta actualizar el Apps Script para poder subir archivos.' : (j && j.error) || 'No se pudo subir el archivo.');
+  return {n: f.name, u: j.url};
+}
+async function evUpload(form, motorId){
+  const files = form._ev || []; if (!files.length) return '';
+  if (!API()) { showErrs(form, {evidencia:'Para subir archivos el dashboard tiene que estar conectado a Google Sheets.'}); return null; }
+  const btn = $('.md-f .btn-pri', form.closest('.ov') || document), lbl = btn ? btn.innerHTML : '';
+  form.dataset.busy = '1'; if (btn) btn.disabled = true;
+  try {
+    for (let i = 0; i < files.length; i++) {
+      if (files[i]._up) continue;
+      if (btn) btn.textContent = `Subiendo ${i + 1} de ${files.length}…`;
+      files[i]._up = await evSend(files[i], motorId);
+    }
+  } catch(e) {
+    console.warn('Evidencia', e);
+    showErrs(form, {evidencia: /fetch|network|load/i.test(e.message) ? 'No se pudo subir: revisa la conexión a internet e intenta de nuevo.' : e.message});
+    return null;
+  } finally { delete form.dataset.busy; if (btn) { btn.disabled = false; btn.innerHTML = lbl; } }
+  return files.map(f => `${f._up.n.replace(/\|/g, '/')} | ${f._up.u}`).join('\n');
+}
+/* ---- Pase de salida (formato MAN-FO-06, área de mantenimiento) ---- */
+const PASE_BASE = 974; /* último pase hecho a mano; el primero del dashboard será el 975 */
+const PASE_PROP = ['Reparación','Rebobinado','Mantenimiento','Diagnóstico','Garantía','Préstamo','Devolución','Otro'];
+const PASE_VEH = ['Particular','Pick-up','Camión','Panel','Motocicleta','Vehículo del proveedor','Vehículo de la empresa'];
+const PASE_MES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const PASE_LOGO = 'data:image/png;base64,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';
+const paseNext = () => Math.max(PASE_BASE, ...state.historial.map(h => num(h.paseNo) || 0)) + 1;
+const paseLast = k => { for (let i = state.historial.length - 1; i >= 0; i--) { const v = state.historial[i][k]; if (v) return v; } return ''; };
+const paseItemsOf = h => String(h.paseItems || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf('|'); return i < 0 ? {c:'', d:l} : {c:l.slice(0, i).trim(), d:l.slice(i + 1).trim()}; });
+function paseDesc(m){
+  const hp = hpOf(m), hpT = hp != null ? `${Math.round(hp * 10) / 10}HP` : '';
+  return [m.nombre || 'MOTOR ELÉCTRICO', m.marca && !/^(sin placa|n\/?a|n\/?d|-+)$/i.test(m.marca.trim()) ? `MARCA ${m.marca}` : '', hpT, m.serie ? `SERIE ${m.serie}` : '', m.linea || m.equipo || '', m.id ? `(${m.id})` : ''].filter(Boolean).join(' ').replace(/\s+/g, ' ').toUpperCase();
+}
+const paseObsAuto = (aviso, ot) => [aviso ? `AVISO SAP ${aviso}` : '', ot ? `OT ${ot}` : ''].filter(Boolean).join(', ');
+const paseToggle = on => `<div class="f wide pz-tg"><label class="ck"><input type="checkbox" name="paseOn" ${on ? 'checked' : ''}><span><b>Generar pase de salida</b> listo para imprimir (formato MAN-FO-06)</span></label></div>`;
+function paseFs(m, {on, h = {}}){
+  const has = !!h.paseNo;
+  const val = k => esc(h[k] || '');
+  const dl = (id, k, base = []) => `<datalist id="${id}">${uniq([...base, ...state.historial.map(x => x[k])]).map(t => `<option value="${esc(t)}">`).join('')}</datalist>`;
+  const f = (k, l, o = {}) => `<div class="f ${o.wide ? 'wide' : ''}" data-f="${k}"><label for="pz_${k}">${l}${o.req ? ' <span class="req">*</span>' : ''}</label>${o.sel ? `<select id="pz_${k}" name="${k}">${o.sel.map(x => `<option ${x === o.val ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="pz_${k}" name="${k}" rows="2" placeholder="${esc(o.ph || '')}">${esc(o.val || '')}</textarea>` : `<input id="pz_${k}" name="${k}" ${o.type ? `type="${o.type}"` : ''} value="${esc(o.val || '')}" placeholder="${esc(o.ph || '')}" ${o.num ? 'inputmode="numeric"' : ''} ${o.list ? `list="${o.list}"` : ''} autocomplete="off">`}<p class="ferr" hidden></p></div>`;
+  let items = paseItemsOf(h); if (!items.length) items = [{c:'1', d:paseDesc(m)}];
+  while (items.length < 4) items.push({c:'', d:''});
+  items = items.slice(0, PASE_MAX);
+  const prop = h.paseProposito || 'Reparación';
+  return `<fieldset class="pz" id="h_pase" ${on ? '' : 'disabled hidden'}><legend>Pase de salida</legend>
+    <p class="sm muted" style="margin:0 0 12px">Ya trae los datos del motor. Completa lo que falte; al guardar queda registrado en el historial y listo para imprimir.</p>
+    <div class="fg">
+      ${f('paseNo', 'No. de pase', {req:1, num:1, val: has ? h.paseNo : String(paseNext())})}
+      ${f('paseFecha', 'Fecha del pase', {req:1, type:'date', val: h.paseFecha || iso(today())})}
+      ${f('paseHora', 'Hora de salida', {type:'time', val: h.paseHora})}
+      ${f('paseVehiculo', 'Tipo de vehículo', {list:'dl_pzveh', val: h.paseVehiculo, ph:'Particular'})}
+      ${f('pasePlacas', 'Placas', {list:'dl_pzpla', val: h.pasePlacas, ph:'P 488 LLT'})}
+      ${f('pasePiloto', 'Nombre del piloto', {list:'dl_pzpil', val: h.pasePiloto})}
+      ${f('paseProv', 'Proveedor o taller', {list:'dl_pzprov', val: h.proveedor, ph:'Taller WJ'})}
+      ${f('paseDireccion', 'Dirección', {list:'dl_pzdir', val: h.paseDireccion, ph:'Ciudad Guatemala'})}
+      ${f('paseSolicitante', 'Solicitante', {list:'dl_pzsol', val: has ? h.paseSolicitante : paseLast('paseSolicitante')})}
+      ${f('paseProposito', 'Propósito', {sel: PASE_PROP.includes(prop) ? PASE_PROP : [prop, ...PASE_PROP], val: prop})}
+      ${f('paseRetorno', 'Retorno estimado', {type:'date', val: h.paseRetorno})}
+      ${f('paseAutoriza', 'Autoriza (nombre)', {list:'dl_pzaut', val: has ? h.paseAutoriza : paseLast('paseAutoriza')})}
+      ${f('paseEntrada', 'Fecha de entrada a planta', {type:'date', val: h.paseEntrada})}
+      <p class="sm muted pz-hint">Déjala vacía al sacar el motor; regístrala cuando regrese a la planta.</p>
+    </div>
+    <div class="f pz-it" data-f="pd1"><div class="pz-ih"><span>Cantidad</span><span>Descripción</span><span></span></div>
+      <div class="pz-rows">${items.map((it, i) => paseRow(it, i)).join('')}</div>
+      <p class="ferr" hidden></p>
+      <div class="pz-add-w"><button type="button" class="btn btn-sm pz-add">${ic('plus')} Agregar línea</button><span class="sm muted pz-cnt"></span></div></div>
+    <div class="fg" style="margin-top:12px">${f('paseObs', 'Observaciones', {wide:1, area:1, val: h.paseObs || paseObsAuto(h.aviso, h.ot), ph:'Avisos SAP, OT o cualquier nota para portería'})}</div>
+    ${dl('dl_pzveh', 'paseVehiculo', PASE_VEH)}${dl('dl_pzpla', 'pasePlacas')}${dl('dl_pzpil', 'pasePiloto')}${dl('dl_pzprov', 'proveedor')}${dl('dl_pzdir', 'paseDireccion')}${dl('dl_pzsol', 'paseSolicitante')}${dl('dl_pzaut', 'paseAutoriza')}
+  </fieldset>`;
+}
+const PASE_MAX = 10;
+const paseRow = (it, i) => `<div class="pz-ir"><input data-k="c" value="${esc(it.c)}" inputmode="numeric" aria-label="Cantidad, línea ${i + 1}" autocomplete="off"><input data-k="d" value="${esc(it.d)}" aria-label="Descripción, línea ${i + 1}" placeholder="${i ? 'Otro artículo que sale (opcional)' : 'Qué sale de la planta'}" autocomplete="off"><button type="button" class="ib pz-del" aria-label="Quitar línea ${i + 1}" title="Quitar línea">${ic('x')}</button></div>`;
+function paseMount(form, m, h = {}){
+  const fs = $('#h_pase', form), tg = form.paseOn; if (!fs || !tg) return;
+  /* líneas de cantidad y descripción: agregar y quitar */
+  const rows = $('.pz-rows', fs), add = $('.pz-add', fs), cnt = $('.pz-cnt', fs);
+  const relabel = () => {
+    const rs = $$('.pz-ir', rows);
+    rs.forEach((r, i) => { r.children[0].setAttribute('aria-label', `Cantidad, línea ${i + 1}`); r.children[1].setAttribute('aria-label', `Descripción, línea ${i + 1}`); r.children[2].setAttribute('aria-label', `Quitar línea ${i + 1}`); });
+    add.disabled = rs.length >= PASE_MAX;
+    cnt.textContent = rs.length >= PASE_MAX ? `Máximo ${PASE_MAX} líneas para que el pase quepa en una hoja.` : '';
+  };
+  add.addEventListener('click', () => {
+    if ($$('.pz-ir', rows).length >= PASE_MAX) return;
+    rows.insertAdjacentHTML('beforeend', paseRow({c:'1', d:''}, $$('.pz-ir', rows).length));
+    const r = rows.lastElementChild; r.classList.add('new'); relabel(); r.children[1].focus();
+  });
+  rows.addEventListener('click', ev => {
+    const b = ev.target.closest('.pz-del'); if (!b) return;
+    const r = b.closest('.pz-ir');
+    if ($$('.pz-ir', rows).length > 1) r.remove(); else { r.children[0].value = ''; r.children[1].value = ''; }
+    relabel(); form.dataset.dirty = '1';
+  });
+  relabel();
+  tg.addEventListener('change', () => { fs.hidden = fs.disabled = !tg.checked; if (tg.checked) setTimeout(() => fs.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}), 40); });
+  const pv = form.paseProv, dir = form.paseDireccion, obs = form.paseObs;
+  /* el proveedor es el mismo dato del servicio: se mantienen iguales */
+  if (form.proveedor && form.proveedor !== pv) {
+    form.proveedor.addEventListener('input', () => { pv.value = form.proveedor.value; });
+    pv.addEventListener('input', () => { form.proveedor.value = pv.value; });
+  }
+  /* dirección: la última usada con ese proveedor */
+  let dirAuto = !dir.value;
+  dir.addEventListener('input', () => { dirAuto = !dir.value; });
+  pv.addEventListener('change', () => {
+    if (!dirAuto) return;
+    const k = norm(pv.value); let d = '';
+    for (let i = state.historial.length - 1; i >= 0; i--) { const x = state.historial[i]; if (x.paseDireccion && norm(x.proveedor) === k) { d = x.paseDireccion; break; } }
+    dir.value = d;
+  });
+  /* observaciones: avisos SAP y OT del servicio, mientras no las escriban a mano */
+  if (form.aviso || form.ot) {
+    let obsAuto = true;
+    obs.addEventListener('input', () => { obsAuto = !obs.value; });
+    const upd = () => { if (obsAuto) obs.value = paseObsAuto(form.aviso ? form.aviso.value.trim() : h.aviso, form.ot ? form.ot.value.trim() : h.ot); };
+    form.aviso && form.aviso.addEventListener('input', upd); form.ot && form.ot.addEventListener('input', upd);
+  }
+}
+function paseRead(form, fd, errs, selfId){
+  if (!fd.paseOn) return null;
+  const items = $$('#h_pase .pz-ir', form).map(r => ({c:r.children[0].value.trim(), d:r.children[1].value.trim().replace(/[|\n]/g, '/')})).filter(x => x.d);
+  if (!items.length) errs.pd1 = 'Escribe al menos un artículo que sale.';
+  const n = num(fd.paseNo);
+  if (n == null || n <= 0 || n % 1) errs.paseNo = 'Escribe el número del pase.';
+  else if (state.historial.some(x => x.id !== selfId && num(x.paseNo) === n)) errs.paseNo = `El pase ${n} ya existe. El siguiente libre es el ${paseNext()}.`;
+  if (!normDate(fd.paseFecha)) errs.paseFecha = 'Indica la fecha del pase.';
+  if (fd.paseRetorno && fd.paseFecha && fd.paseRetorno < fd.paseFecha) errs.paseRetorno = 'El retorno no puede ser antes de la salida.';
+  if (fd.paseEntrada && fd.paseFecha && fd.paseEntrada < fd.paseFecha) errs.paseEntrada = 'La entrada a planta no puede ser antes de la salida.';
+  const t = k => String(fd[k] || '').trim();
+  return {paseNo: n != null ? String(n) : '', paseFecha: normDate(fd.paseFecha), paseHora: t('paseHora'), paseVehiculo: t('paseVehiculo'), pasePlacas: t('pasePlacas').toUpperCase(),
+    pasePiloto: t('pasePiloto'), paseDireccion: t('paseDireccion'), paseSolicitante: t('paseSolicitante'), paseProposito: t('paseProposito'),
+    paseRetorno: normDate(fd.paseRetorno), paseEntrada: normDate(fd.paseEntrada), paseAutoriza: t('paseAutoriza'), paseItems: items.map(x => `${x.c} | ${x.d}`).join('\n'), paseObs: t('paseObs'), proveedor: t('paseProv')};
+}
+function paseHtml(h){
+  const m = state.motores.find(x => x.id === h.motorId) || {};
+  const d = parseD(h.paseFecha), u = v => esc(String(v || '').toUpperCase());
+  const items = paseItemsOf(h); while (items.length < 4) items.push({c:'', d:''});
+  const many = items.length > 4;
+  const hora = (() => { const x = /^(\d{1,2}):(\d{2})/.exec(h.paseHora || ''); if (!x) return esc(h.paseHora || ''); const hh = +x[1]; return `${hh % 12 || 12}:${x[2]} ${hh < 12 ? 'A. M.' : 'P. M.'}`; })();
+  const ubic = [m.planta, m.linea].filter(Boolean).join(' / ');
+  return `<div class="pp ${many ? 'pp-many' : ''}">
+    <table class="pp-hd"><colgroup><col style="width:27.6%"><col style="width:46.2%"><col style="width:8%"><col></colgroup>
+      <tr><td rowspan="3" class="pp-logo"><img src="${PASE_LOGO}" alt="MULTI, líder en acero"></td><td rowspan="3" class="pp-tt">PASE DE SALIDA - ÁREA DE MANTENIMIENTO</td><td colspan="2" class="pp-c">Código: <b>MAN-FO-06</b></td></tr>
+      <tr><td colspan="2" class="pp-c">Versión: 1</td></tr>
+      <tr><td class="pp-c">MF</td><td class="pp-c">${esc(m.pais || 'Guatemala')}</td></tr>
+    </table>
+    <div class="pp-r2">
+      <table class="pp-dt"><tr><th>DIA</th><th>MES</th><th>AÑO</th></tr><tr><td>${d ? d.getDate() : ''}</td><td>${d ? PASE_MES[d.getMonth()] : ''}</td><td>${d ? d.getFullYear() : ''}</td></tr></table>
+      <div class="pp-no"><span>No.</span><b>${esc(h.paseNo || '')}</b></div>
+    </div>
+    <table class="pp-vh"><colgroup><col style="width:36%"><col style="width:18.5%"><col></colgroup>
+      <tr><td><b>TIPO DE VEHICULO:</b> ${u(h.paseVehiculo)}</td><td><b>PLACAS:</b> ${u(h.pasePlacas)}</td><td><b>NOMBRE PILOTO:</b> ${u(h.pasePiloto)}</td></tr>
+      <tr><td colspan="2"><b>PROVEEDOR:</b> ${u(h.proveedor)}</td><td><b>SOLICITANTE:</b> ${u(h.paseSolicitante)}</td></tr>
+      <tr class="pp-lo"><td colspan="2"><b>DIRECCION:</b> ${u(h.paseDireccion)}</td><td><b>PROPÓSITO:</b> ${u(h.paseProposito)}</td></tr>
+      <tr class="pp-lo"><td><b>HORA DE SALIDA:</b> ${hora}</td><td><b>RETORNO ESTIMADO:</b> ${esc(h.paseRetorno ? fmtD(h.paseRetorno).toUpperCase() : '')}</td><td><b>ENTRADA A PLANTA:</b> ${esc(h.paseEntrada ? fmtD(h.paseEntrada).toUpperCase() : '')}</td></tr>
+    </table>
+    <table class="pp-it"><colgroup><col style="width:10%"><col></colgroup>
+      <tr><th>CANTIDAD</th><th>DESCRIPCION</th></tr>
+      ${items.map(it => `<tr><td>${esc(it.c)}</td><td>${u(it.d)}</td></tr>`).join('')}
+    </table>
+    <div class="pp-ob">OBSERVACIONES:&nbsp; ${u(h.paseObs)}</div>
+    <div class="pp-fi">
+      <div><span>${u(h.pasePiloto)}</span><i></i><small>NOMBRE Y FIRMA DE PILOTO</small></div>
+      <div><span>${u(h.paseAutoriza)}</span><i></i><small>AUTORIZACIÓN&nbsp; NOMBRE Y FIRMA</small></div>
+      <div><span></span><i></i><small>NOMBRE Y FIRMA DE RECIBIDO AUDITORÍA</small></div>
+    </div>
+    <p class="pp-ft">Motor ${esc(h.motorId)}${ubic ? ` · ${esc(ubic)}` : ''}${m.equipoSap ? ` · Equipo SAP ${esc(m.equipoSap)}` : ''} · Registrado en Motores eléctricos, Confiabilidad Multiperfiles</p>
+  </div>`;
+}
+function pasePreview(hid){
+  const h = state.historial.find(x => x.id === hid); if (!h || !h.paseNo) return;
+  openModal({
+    title:`Pase de salida No. ${h.paseNo}`, wide:true,
+    body:`<p class="sm muted" style="margin:0 0 12px">Quedó guardado con el servicio de ${esc(h.motorId)}. Revisa y toca Imprimir; las firmas se hacen a mano.</p><div class="pz-prev">${paseHtml(h)}</div>`,
+    foot:`<button type="button" class="btn" data-a="pase-edit" data-id="${esc(h.id)}">${ic('edit')} Corregir</button><button type="button" class="btn" data-a="modal-close">Cerrar</button><button type="submit" class="btn btn-pri">${ic('print')} Imprimir</button>`,
+    onSubmit: () => printPase(h)
+  });
+}
+function paseEditModal(hid){
+  const h = state.historial.find(x => x.id === hid); if (!h) return;
+  const m = state.motores.find(x => x.id === h.motorId) || {id:h.motorId};
+  openModal({
+    title:`Corregir pase de salida No. ${h.paseNo}`, wide:true,
+    body:`<input type="hidden" name="paseOn" value="1">${paseFs(m, {on:true, h})}`,
+    foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar pase</button>`,
+    onMount: form => paseMount(form, m, h),
+    onSubmit: form => {
+      const fd = Object.fromEntries(new FormData(form)), errs = {};
+      const pz = paseRead(form, fd, errs, h.id);
+      if (showErrs(form, errs)) return;
+      Object.assign(h, pz); persist(); render(); toast(`Pase de salida No. ${h.paseNo} actualizado.`); pasePreview(h.id);
+    }
+  });
+}
+function paseTrack(h){
+  if (!h.paseNo || !h.paseFecha) return '';
+  const out = parseD(h.paseFecha), back = parseD(h.paseEntrada); if (!out) return '';
+  const d = Math.max(0, diffDays(out, back || today()));
+  if (back) return `<div class="pz-trk"><span class="pz-pl in">Salió de planta ${esc(fmtD(h.paseFecha))}, entró ${esc(fmtD(h.paseEntrada))} (${pl(d,'día','días')} fuera)</span></div>`;
+  return `<div class="pz-trk"><span class="pz-pl out">Fuera de planta desde ${esc(fmtD(h.paseFecha))}, lleva ${pl(d,'día','días')}</span><button type="button" class="btn btn-sm" data-a="pase-in" data-id="${esc(h.id)}">Registrar entrada a planta</button></div>`;
+}
+function paseInModal(hid){
+  const h = state.historial.find(x => x.id === hid); if (!h) return;
+  openModal({
+    title:'Registrar entrada a planta',
+    body:`<p class="sm" style="margin:0 0 12px">${esc(h.motorId)}, pase de salida No. <b>${esc(h.paseNo)}</b>. Salió de planta: <b>${esc(fmtD(h.paseFecha) || 'sin fecha')}</b>${h.proveedor ? ` hacia ${esc(h.proveedor)}` : ''}.</p><div class="f" data-f="paseEntrada"><label for="pz_in">Fecha de entrada a planta</label><input id="pz_in" name="paseEntrada" type="date" value="${iso(today())}"><p class="ferr" hidden></p></div>`,
+    foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar entrada</button>`,
+    onMount: form => setTimeout(() => form.paseEntrada.focus(), 80),
+    onSubmit: form => {
+      const v = normDate(form.paseEntrada.value);
+      if (!v) { showErrs(form, {paseEntrada:'Indica la fecha de entrada a planta.'}); return; }
+      if (h.paseFecha && v < h.paseFecha) { showErrs(form, {paseEntrada:'La entrada no puede ser antes de la salida.'}); return; }
+      h.paseEntrada = v; persist(); closeModal(); toast(`Entrada a planta guardada (pase ${h.paseNo}).`); render();
+    }
+  });
+}
+function printPase(h){
+  let el = $('#pase-print'); if (!el) { el = document.createElement('div'); el.id = 'pase-print'; document.body.appendChild(el); }
+  el.innerHTML = paseHtml(h);
+  document.body.classList.add('print-pase');
+  const done = () => { document.body.classList.remove('print-pase'); window.removeEventListener('afterprint', done); window.removeEventListener('focus', done); };
+  window.addEventListener('afterprint', done);
+  const img = el.querySelector('img');
+  (img && img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => { window.print(); setTimeout(() => window.addEventListener('focus', done), 300); });
 }
 /* ---- Medición ---- */
 const MEDK = MDF.filter(f => f.t === 'num').map(f => f.k);
@@ -5005,6 +5397,9 @@ document.addEventListener('click', ev => {
     case 'med-close': if (MSEL[id]) selMed(id, MSEL[id]); break;
     case 'es-new': histModal(id, true); break;
     case 'es-out': esOutModal(id); break;
+    case 'pase-ver': pasePreview(id); break;
+    case 'pase-edit': paseEditModal(id); break;
+    case 'pase-in': paseInModal(id); break;
     case 'med-new': medModal(id); break;
     case 'ins-new': insulModal(id); break;
     case 'ins-ref': insulRefModal(id); break;
