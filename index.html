@@ -408,9 +408,34 @@ body.dark .pz-tg{background:#2a1a1f}
 .pp-fi{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8%;margin-top:52px}
 .pp-fi div{display:flex;flex-direction:column;align-items:center;text-align:center}
 .pp-fi span{min-height:16px;font-size:12px}
+.pp-sg{display:flex;align-items:flex-end;justify-content:center;width:100%;height:0}
+.pp-fi.has-sig{margin-top:12px}.pp-fi.has-sig .pp-sg{height:50px;margin-bottom:2px}
+.pp-fi.has-sig span{order:3;margin-top:1px}.pp-fi.has-sig i{order:2;margin:0 0 3px}.pp-fi.has-sig small{order:4}
+.pp-sg img{max-height:50px;max-width:92%;object-fit:contain}
+.pp-many .pp-fi.has-sig{margin-top:6px}.pp-many .pp-fi.has-sig .pp-sg{height:40px}.pp-many .pp-sg img{max-height:40px}
 .pp-fi i{display:block;width:100%;border-top:2px solid #000;margin:3px 0 6px}
 .pp-fi small{font-size:10.5px}
 .pp-ft{margin:14px 0 0;font-size:9.5px;color:#777;text-align:right}
+/* ===== Firmas ===== */
+.pz-sub{font:600 17px var(--ff-h);color:var(--navy);margin:18px 0 4px}
+.sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.sg-grid{grid-template-columns:1fr}}
+.sg{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sg-t{font:700 13px var(--ff-h);letter-spacing:.5px;text-transform:uppercase;color:var(--navy-2)}
+.sg-empty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg-opt{display:flex;align-items:center;gap:8px;padding:10px;border:1.5px dashed #C9CDD5;border-radius:8px;background:#FAFBFC;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:border-color 140ms ease,background 140ms ease,transform 120ms ease-out}
+.sg-opt:hover{border-color:var(--navy);background:#F1F3F8}
+.sg-opt:active{transform:scale(.97)}
+.sg-opt svg{width:18px;height:18px;color:var(--navy);flex-shrink:0}
+.sg-opt b{display:block;font-size:13px}.sg-opt small{display:block;font-size:11.5px;color:var(--muted)}
+.sg-img{height:86px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;padding:6px 6px 0;box-shadow:inset 0 -2px 0 #12161D}
+.sg-img img{max-height:72px;max-width:94%;object-fit:contain;margin-bottom:4px}
+.sg-pad{display:block;width:100%;height:150px;border:1.5px solid var(--navy);border-radius:8px;background:#fff linear-gradient(to bottom,transparent calc(100% - 36px),#C9CDD5 calc(100% - 36px),#C9CDD5 calc(100% - 35px),transparent calc(100% - 35px));touch-action:none;cursor:crosshair}
+.sg-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.sg-acts .sm{margin-right:auto}
+.sg-acts svg{width:14px;height:14px}
+.sg-del{color:var(--bad)}
+body.dark .sg{background:#1f1418}body.dark .sg-opt{background:transparent;color:inherit}
 @page pase{size:landscape;margin:10mm}
 @media print{
   body.print-pase{background:#fff!important}
@@ -2105,7 +2130,8 @@ const HF = [
   {k:'paseNo', l:'Pase de salida No.', t:'num'}, {k:'paseFecha', l:'Fecha del pase', t:'date'}, {k:'paseHora', l:'Hora de salida'},
   {k:'paseVehiculo', l:'Tipo de vehículo'}, {k:'pasePlacas', l:'Placas'}, {k:'pasePiloto', l:'Nombre del piloto'},
   {k:'paseDireccion', l:'Dirección del proveedor'}, {k:'paseSolicitante', l:'Solicitante'}, {k:'paseProposito', l:'Propósito'},
-  {k:'paseRetorno', l:'Retorno estimado', t:'date'}, {k:'paseEntrada', l:'Fecha de entrada a planta', t:'date'}, {k:'paseAutoriza', l:'Autoriza'},
+  {k:'paseRetorno', l:'Retorno estimado', t:'date'}, {k:'paseEntrada', l:'Fecha de entrada a planta', t:'date'}, {k:'paseAutoriza', l:'Autoriza'}, {k:'paseRecibe', l:'Recibe (auditoría)'},
+  {k:'paseFirmaPiloto', l:'Firma del piloto', sig:1}, {k:'paseFirmaAutoriza', l:'Firma de autorización', sig:1}, {k:'paseFirmaRecibe', l:'Firma de recibido', sig:1},
   {k:'paseItems', l:'Artículos del pase (cantidad | descripción)'}, {k:'paseObs', l:'Observaciones del pase'}
 ];
 const MDF = [
@@ -4969,6 +4995,94 @@ function paseDesc(m){
 }
 const paseObsAuto = (aviso, ot) => [aviso ? `AVISO SAP ${aviso}` : '', ot ? `OT ${ot}` : ''].filter(Boolean).join(', ');
 const paseToggle = on => `<div class="f wide pz-tg"><label class="ck"><input type="checkbox" name="paseOn" ${on ? 'checked' : ''}><span><b>Generar pase de salida</b> listo para imprimir (formato MAN-FO-06)</span></label></div>`;
+/* ---- Firmas digitales del pase: dibujar aquí mismo o subir una imagen ---- */
+const sigSrc = v => { v = String(v || '').trim(); return v.length < 48000 && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : ''; };
+const sigCard = (k, rol, nk, nl, nv, dl, h) => `<div class="sg" data-sig="${k}"><div class="sg-t">${rol}</div>
+  <div class="f" data-f="${nk}"><label for="pz_${nk}">${nl}</label><input id="pz_${nk}" name="${nk}" value="${esc(nv || '')}" list="${dl}" autocomplete="off"><p class="ferr" hidden></p></div>
+  <input type="hidden" name="${k}" value="${esc(sigSrc(h[k]))}"><div class="sg-box"></div><p class="ferr sg-err" hidden></p></div>`;
+function sigProcess(src, foto){
+  const w = src.width, hh = src.height, cx = src.getContext('2d'), d = cx.getImageData(0, 0, w, hh), a = d.data;
+  let thr = 0;
+  if (foto) { /* umbral automático (Otsu) para separar la tinta del papel */
+    const hist = new Array(256).fill(0); let n = 0;
+    for (let i = 0; i < a.length; i += 4) { hist[Math.round(.299 * a[i] + .587 * a[i + 1] + .114 * a[i + 2])]++; n++; }
+    let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+    let sB = 0, wB = 0, best = 0;
+    for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > best) { best = v; thr = t; } }
+    thr = Math.min(thr, 200);
+  }
+  let x0 = w, y0 = hh, x1 = -1, y1 = -1, ink = 0;
+  for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    const on = foto ? (.299 * a[i] + .587 * a[i + 1] + .114 * a[i + 2]) < thr : a[i + 3] > 40;
+    if (on) { a[i] = 13; a[i + 1] = 21; a[i + 2] = 48; a[i + 3] = 255; ink++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } else a[i + 3] = 0;
+  }
+  if (x1 < 0) throw new Error(foto ? 'No se encontró la firma en la imagen.' : 'Firma antes de tocar Listo.');
+  if (foto && ink / (w * hh) > .45) throw new Error('No se distingue la firma. Usa una foto de la firma sobre papel blanco.');
+  cx.putImageData(d, 0, 0);
+  const p = 4; x0 = Math.max(0, x0 - p); y0 = Math.max(0, y0 - p); x1 = Math.min(w - 1, x1 + p); y1 = Math.min(hh - 1, y1 + p);
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+  for (const [MW, MH] of [[360, 112], [280, 88], [220, 70]]) {
+    const k = Math.min(1, MW / cw, MH / ch), o = document.createElement('canvas');
+    o.width = Math.max(1, Math.round(cw * k)); o.height = Math.max(1, Math.round(ch * k));
+    o.getContext('2d').drawImage(src, x0, y0, cw, ch, 0, 0, o.width, o.height);
+    const url = o.toDataURL('image/png'); if (url.length < 26000) return url;
+  }
+  throw new Error('La firma quedó muy pesada. Intenta con otra imagen.');
+}
+function sigFromFile(f){
+  return new Promise((ok, no) => {
+    if (!/^image\//.test(f.type)) { no(new Error('Sube una imagen (foto, PNG o JPG).')); return; }
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { try {
+      const k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height);
+      ok(sigProcess(c, true)); } catch(e){ no(e); } finally { URL.revokeObjectURL(u); } };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error('No se pudo abrir la imagen. Prueba con una foto JPG o PNG.')); };
+    im.src = u;
+  });
+}
+function sigMount(root){
+  $$('.sg', root).forEach(card => {
+    const hid = $('input[type=hidden]', card), box = $('.sg-box', card), err = $('.sg-err', card);
+    const say = t => { err.textContent = t || ''; err.hidden = !t; };
+    const dirty = () => { const f = card.closest('form'); if (f) f.dataset.dirty = '1'; };
+    let cv = null, cx = null, inked = false;
+    const view = () => {
+      cv = null; const v = hid.value;
+      box.innerHTML = v
+        ? `<div class="sg-img"><img src="${v}" alt="Firma"></div><div class="sg-acts"><button type="button" class="btn btn-sm" data-sg="draw">${ic('edit')} Volver a firmar</button><button type="button" class="btn btn-sm" data-sg="up">${ic('upload')} Subir otra</button><button type="button" class="btn btn-sm sg-del" data-sg="del">Quitar</button></div>`
+        : `<div class="sg-empty"><button type="button" class="sg-opt" data-sg="draw">${ic('edit')}<span><b>Firmar aquí</b><small>Con el dedo o el mouse</small></span></button><button type="button" class="sg-opt" data-sg="up">${ic('upload')}<span><b>Subir firma</b><small>Foto o imagen</small></span></button></div>`;
+    };
+    const pad = () => {
+      box.innerHTML = `<canvas class="sg-pad" aria-label="Área para firmar"></canvas><div class="sg-acts"><span class="sm muted">Firma sobre la línea</span><button type="button" class="btn btn-sm" data-sg="clear">Borrar</button><button type="button" class="btn btn-sm" data-sg="cancel">Cancelar</button><button type="button" class="btn btn-sm btn-pri" data-sg="ok">Listo</button></div>`;
+      cv = $('canvas', box); const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1)), r = cv.getBoundingClientRect();
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      cx = cv.getContext('2d'); cx.scale(dpr, dpr); cx.lineCap = cx.lineJoin = 'round'; cx.lineWidth = 2.4; cx.strokeStyle = cx.fillStyle = '#0d1530'; inked = false;
+      let down = false, last = null;
+      const pt = e => { const b = cv.getBoundingClientRect(); return {x: e.clientX - b.left, y: e.clientY - b.top}; };
+      cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(x){} down = true; last = pt(e); cx.beginPath(); cx.arc(last.x, last.y, 1.1, 0, 6.3); cx.fill(); inked = true; say(''); });
+      cv.addEventListener('pointermove', e => { if (!down) return; e.preventDefault(); (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => { const q = pt(ev); cx.beginPath(); cx.moveTo(last.x, last.y); cx.lineTo(q.x, q.y); cx.stroke(); last = q; }); });
+      ['pointerup','pointercancel','pointerleave'].forEach(t => cv.addEventListener(t, () => { down = false; }));
+    };
+    card.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-sg]'); if (!b) return;
+      const a = b.dataset.sg; say('');
+      if (a === 'draw') pad();
+      else if (a === 'cancel') view();
+      else if (a === 'clear' && cv) { cx.clearRect(0, 0, cv.width, cv.height); inked = false; }
+      else if (a === 'ok' && cv) { if (!inked) { say('Firma antes de tocar Listo.'); return; } try { hid.value = sigProcess(cv, false); dirty(); view(); } catch(e){ say(e.message); } }
+      else if (a === 'del') { hid.value = ''; dirty(); view(); }
+      else if (a === 'up') {
+        const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+        inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (!f) return; sigFromFile(f).then(v => { hid.value = v; dirty(); view(); }).catch(e => say(e.message)); });
+        inp.click();
+      }
+    });
+    view();
+  });
+}
 function paseFs(m, {on, h = {}}){
   const has = !!h.paseNo;
   const val = k => esc(h[k] || '');
@@ -4986,13 +5100,11 @@ function paseFs(m, {on, h = {}}){
       ${f('paseHora', 'Hora de salida', {type:'time', val: h.paseHora})}
       ${f('paseVehiculo', 'Tipo de vehículo', {list:'dl_pzveh', val: h.paseVehiculo, ph:'Particular'})}
       ${f('pasePlacas', 'Placas', {list:'dl_pzpla', val: h.pasePlacas, ph:'P 488 LLT'})}
-      ${f('pasePiloto', 'Nombre del piloto', {list:'dl_pzpil', val: h.pasePiloto})}
       ${f('paseProv', 'Proveedor o taller', {list:'dl_pzprov', val: h.proveedor, ph:'Taller WJ'})}
       ${f('paseDireccion', 'Dirección', {list:'dl_pzdir', val: h.paseDireccion, ph:'Ciudad Guatemala'})}
       ${f('paseSolicitante', 'Solicitante', {list:'dl_pzsol', val: has ? h.paseSolicitante : paseLast('paseSolicitante')})}
       ${f('paseProposito', 'Propósito', {sel: PASE_PROP.includes(prop) ? PASE_PROP : [prop, ...PASE_PROP], val: prop})}
       ${f('paseRetorno', 'Retorno estimado', {type:'date', val: h.paseRetorno})}
-      ${f('paseAutoriza', 'Autoriza (nombre)', {list:'dl_pzaut', val: has ? h.paseAutoriza : paseLast('paseAutoriza')})}
       ${f('paseEntrada', 'Fecha de entrada a planta', {type:'date', val: h.paseEntrada})}
       <p class="sm muted pz-hint">Déjala vacía al sacar el motor; regístrala cuando regrese a la planta.</p>
     </div>
@@ -5001,13 +5113,21 @@ function paseFs(m, {on, h = {}}){
       <p class="ferr" hidden></p>
       <div class="pz-add-w"><button type="button" class="btn btn-sm pz-add">${ic('plus')} Agregar línea</button><span class="sm muted pz-cnt"></span></div></div>
     <div class="fg" style="margin-top:12px">${f('paseObs', 'Observaciones', {wide:1, area:1, val: h.paseObs || paseObsAuto(h.aviso, h.ot), ph:'Avisos SAP, OT o cualquier nota para portería'})}</div>
-    ${dl('dl_pzveh', 'paseVehiculo', PASE_VEH)}${dl('dl_pzpla', 'pasePlacas')}${dl('dl_pzpil', 'pasePiloto')}${dl('dl_pzprov', 'proveedor')}${dl('dl_pzdir', 'paseDireccion')}${dl('dl_pzsol', 'paseSolicitante')}${dl('dl_pzaut', 'paseAutoriza')}
+    <div class="sg-sec" id="pz_firmas"><h4 class="pz-sub">Nombres y firmas</h4>
+      <p class="sm muted" style="margin:0 0 10px">Escribe el nombre de quien firma. Pueden firmar aquí mismo con el dedo o el mouse, o subir una foto de su firma. Si no, la firma se hace a mano en la hoja impresa.</p>
+      <div class="sg-grid">
+        ${sigCard('paseFirmaPiloto', 'Piloto', 'pasePiloto', 'Nombre del piloto', h.pasePiloto, 'dl_pzpil', h)}
+        ${sigCard('paseFirmaAutoriza', 'Autorización', 'paseAutoriza', 'Nombre de quien autoriza', has ? h.paseAutoriza : paseLast('paseAutoriza'), 'dl_pzaut', h)}
+        ${sigCard('paseFirmaRecibe', 'Recibido · Auditoría', 'paseRecibe', 'Nombre de quien recibe', h.paseRecibe, 'dl_pzrec', h)}
+      </div></div>
+    ${dl('dl_pzrec', 'paseRecibe')}${dl('dl_pzveh', 'paseVehiculo', PASE_VEH)}${dl('dl_pzpla', 'pasePlacas')}${dl('dl_pzpil', 'pasePiloto')}${dl('dl_pzprov', 'proveedor')}${dl('dl_pzdir', 'paseDireccion')}${dl('dl_pzsol', 'paseSolicitante')}${dl('dl_pzaut', 'paseAutoriza')}
   </fieldset>`;
 }
 const PASE_MAX = 10;
 const paseRow = (it, i) => `<div class="pz-ir"><input data-k="c" value="${esc(it.c)}" inputmode="numeric" aria-label="Cantidad, línea ${i + 1}" autocomplete="off"><input data-k="d" value="${esc(it.d)}" aria-label="Descripción, línea ${i + 1}" placeholder="${i ? 'Otro artículo que sale (opcional)' : 'Qué sale de la planta'}" autocomplete="off"><button type="button" class="ib pz-del" aria-label="Quitar línea ${i + 1}" title="Quitar línea">${ic('x')}</button></div>`;
 function paseMount(form, m, h = {}){
   const fs = $('#h_pase', form), tg = form.paseOn; if (!fs || !tg) return;
+  sigMount(fs);
   /* líneas de cantidad y descripción: agregar y quitar */
   const rows = $('.pz-rows', fs), add = $('.pz-add', fs), cnt = $('.pz-cnt', fs);
   const relabel = () => {
@@ -5065,7 +5185,7 @@ function paseRead(form, fd, errs, selfId){
   const t = k => String(fd[k] || '').trim();
   return {paseNo: n != null ? String(n) : '', paseFecha: normDate(fd.paseFecha), paseHora: t('paseHora'), paseVehiculo: t('paseVehiculo'), pasePlacas: t('pasePlacas').toUpperCase(),
     pasePiloto: t('pasePiloto'), paseDireccion: t('paseDireccion'), paseSolicitante: t('paseSolicitante'), paseProposito: t('paseProposito'),
-    paseRetorno: normDate(fd.paseRetorno), paseEntrada: normDate(fd.paseEntrada), paseAutoriza: t('paseAutoriza'), paseItems: items.map(x => `${x.c} | ${x.d}`).join('\n'), paseObs: t('paseObs'), proveedor: t('paseProv')};
+    paseRetorno: normDate(fd.paseRetorno), paseEntrada: normDate(fd.paseEntrada), paseAutoriza: t('paseAutoriza'), paseRecibe: t('paseRecibe'), paseFirmaPiloto: sigSrc(fd.paseFirmaPiloto), paseFirmaAutoriza: sigSrc(fd.paseFirmaAutoriza), paseFirmaRecibe: sigSrc(fd.paseFirmaRecibe), paseItems: items.map(x => `${x.c} | ${x.d}`).join('\n'), paseObs: t('paseObs'), proveedor: t('paseProv')};
 }
 function paseHtml(h){
   const m = state.motores.find(x => x.id === h.motorId) || {};
@@ -5074,6 +5194,7 @@ function paseHtml(h){
   const many = items.length > 4;
   const hora = (() => { const x = /^(\d{1,2}):(\d{2})/.exec(h.paseHora || ''); if (!x) return esc(h.paseHora || ''); const hh = +x[1]; return `${hh % 12 || 12}:${x[2]} ${hh < 12 ? 'A. M.' : 'P. M.'}`; })();
   const ubic = [m.planta, m.linea].filter(Boolean).join(' / ');
+  const fP = sigSrc(h.paseFirmaPiloto), fA = sigSrc(h.paseFirmaAutoriza), fR = sigSrc(h.paseFirmaRecibe);
   return `<div class="pp ${many ? 'pp-many' : ''}">
     <table class="pp-hd"><colgroup><col style="width:27.6%"><col style="width:46.2%"><col style="width:8%"><col></colgroup>
       <tr><td rowspan="3" class="pp-logo"><img src="${PASE_LOGO}" alt="MULTI, líder en acero"></td><td rowspan="3" class="pp-tt">PASE DE SALIDA - ÁREA DE MANTENIMIENTO</td><td colspan="2" class="pp-c">Código: <b>MAN-FO-06</b></td></tr>
@@ -5095,36 +5216,39 @@ function paseHtml(h){
       ${items.map(it => `<tr><td>${esc(it.c)}</td><td>${u(it.d)}</td></tr>`).join('')}
     </table>
     <div class="pp-ob">OBSERVACIONES:&nbsp; ${u(h.paseObs)}</div>
-    <div class="pp-fi">
-      <div><span>${u(h.pasePiloto)}</span><i></i><small>NOMBRE Y FIRMA DE PILOTO</small></div>
-      <div><span>${u(h.paseAutoriza)}</span><i></i><small>AUTORIZACIÓN&nbsp; NOMBRE Y FIRMA</small></div>
-      <div><span></span><i></i><small>NOMBRE Y FIRMA DE RECIBIDO AUDITORÍA</small></div>
+    <div class="pp-fi ${fP || fA || fR ? 'has-sig' : ''}">
+      <div><b class="pp-sg">${fP ? `<img src="${fP}" alt="Firma del piloto">` : ''}</b><span>${u(h.pasePiloto)}</span><i></i><small>NOMBRE Y FIRMA DE PILOTO</small></div>
+      <div><b class="pp-sg">${fA ? `<img src="${fA}" alt="Firma de autorización">` : ''}</b><span>${u(h.paseAutoriza)}</span><i></i><small>AUTORIZACIÓN&nbsp; NOMBRE Y FIRMA</small></div>
+      <div><b class="pp-sg">${fR ? `<img src="${fR}" alt="Firma de recibido">` : ''}</b><span>${u(h.paseRecibe)}</span><i></i><small>NOMBRE Y FIRMA DE RECIBIDO AUDITORÍA</small></div>
     </div>
     <p class="pp-ft">Motor ${esc(h.motorId)}${ubic ? ` · ${esc(ubic)}` : ''}${m.equipoSap ? ` · Equipo SAP ${esc(m.equipoSap)}` : ''} · Registrado en Motores eléctricos, Confiabilidad Multiperfiles</p>
   </div>`;
 }
-function pasePreview(hid){
+function pasePreview(hid, modo){
   const h = state.historial.find(x => x.id === hid); if (!h || !h.paseNo) return;
+  const msg = modo === 'in'
+    ? `El motor ${esc(h.motorId)} quedó de regreso en planta el <b>${esc(fmtD(h.paseEntrada))}</b>. El pase ya lleva la fecha de entrada: imprímelo y archívalo junto con el original firmado.`
+    : `Quedó guardado con el servicio de ${esc(h.motorId)}. Revisa y toca Imprimir. Para firmar en digital toca <b>Firmar</b>; si no, se firma a mano en la hoja.`;
   openModal({
     title:`Pase de salida No. ${h.paseNo}`, wide:true,
-    body:`<p class="sm muted" style="margin:0 0 12px">Quedó guardado con el servicio de ${esc(h.motorId)}. Revisa y toca Imprimir; las firmas se hacen a mano.</p><div class="pz-prev">${paseHtml(h)}</div>`,
-    foot:`<button type="button" class="btn" data-a="pase-edit" data-id="${esc(h.id)}">${ic('edit')} Corregir</button><button type="button" class="btn" data-a="modal-close">Cerrar</button><button type="submit" class="btn btn-pri">${ic('print')} Imprimir</button>`,
+    body:`<p class="sm muted" style="margin:0 0 6px">${msg}</p><p class="sm muted" style="margin:0 0 12px">Para tenerlo en PDF: toca Imprimir y en <b>Destino</b> elige <b>Guardar como PDF</b>.</p><div class="pz-prev">${paseHtml(h)}</div>`,
+    foot:`<button type="button" class="btn" data-a="pase-firmar" data-id="${esc(h.id)}">${ic('edit')} Firmar</button><button type="button" class="btn" data-a="pase-edit" data-id="${esc(h.id)}">Corregir</button><button type="button" class="btn" data-a="modal-close">Cerrar</button><button type="submit" class="btn btn-pri">${ic('print')} Imprimir</button>`,
     onSubmit: () => printPase(h)
   });
 }
-function paseEditModal(hid){
+function paseEditModal(hid, firmar){
   const h = state.historial.find(x => x.id === hid); if (!h) return;
   const m = state.motores.find(x => x.id === h.motorId) || {id:h.motorId};
   openModal({
-    title:`Corregir pase de salida No. ${h.paseNo}`, wide:true,
+    title:`${firmar ? 'Firmar' : 'Corregir'} pase de salida No. ${h.paseNo}`, wide:true,
     body:`<input type="hidden" name="paseOn" value="1">${paseFs(m, {on:true, h})}`,
     foot:`<button type="button" class="btn" data-a="modal-close">Cancelar</button><button type="submit" class="btn btn-pri">Guardar pase</button>`,
-    onMount: form => paseMount(form, m, h),
+    onMount: form => { paseMount(form, m, h); if (firmar) setTimeout(() => { const el = $('#pz_firmas', form); el && el.scrollIntoView({block:'start'}); }, 120); },
     onSubmit: form => {
       const fd = Object.fromEntries(new FormData(form)), errs = {};
       const pz = paseRead(form, fd, errs, h.id);
       if (showErrs(form, errs)) return;
-      Object.assign(h, pz); persist(); render(); toast(`Pase de salida No. ${h.paseNo} actualizado.`); pasePreview(h.id);
+      Object.assign(h, pz); persist(); render(); toast(`Pase de salida No. ${h.paseNo} ${firmar ? 'firmado' : 'actualizado'}.`); pasePreview(h.id);
     }
   });
 }
@@ -5146,7 +5270,7 @@ function paseInModal(hid){
       const v = normDate(form.paseEntrada.value);
       if (!v) { showErrs(form, {paseEntrada:'Indica la fecha de entrada a planta.'}); return; }
       if (h.paseFecha && v < h.paseFecha) { showErrs(form, {paseEntrada:'La entrada no puede ser antes de la salida.'}); return; }
-      h.paseEntrada = v; persist(); closeModal(); toast(`Entrada a planta guardada (pase ${h.paseNo}).`); render();
+      h.paseEntrada = v; persist(); closeModal(); render(); toast(`Entrada a planta guardada (pase ${h.paseNo}).`); pasePreview(h.id, 'in');
     }
   });
 }
@@ -5159,10 +5283,11 @@ function printPase(h){
   const ph = ms.firstElementChild.getBoundingClientRect().height; ms.remove();
   el.style.zoom = ph > 690 ? String(Math.max(.6, 690 / ph)) : '';
   document.body.classList.add('print-pase');
-  const done = () => { document.body.classList.remove('print-pase'); window.removeEventListener('afterprint', done); window.removeEventListener('focus', done); };
+  /* nombre sugerido al guardar como PDF */
+  const prevTitle = document.title; document.title = `Pase de salida ${h.paseNo} ${h.motorId}`;
+  const done = () => { document.title = prevTitle; document.body.classList.remove('print-pase'); window.removeEventListener('afterprint', done); window.removeEventListener('focus', done); };
   window.addEventListener('afterprint', done);
-  const img = el.querySelector('img');
-  (img && img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => { window.print(); setTimeout(() => window.addEventListener('focus', done), 300); });
+  Promise.all([...el.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(() => {}) : null)).then(() => { window.print(); setTimeout(() => window.addEventListener('focus', done), 300); });
 }
 /* ---- Medición ---- */
 const MEDK = MDF.filter(f => f.t === 'num').map(f => f.k);
@@ -5285,8 +5410,9 @@ function exportXlsx(){
     if (data.length) ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:data.length, c:UCOL.length - 1}})};
     XLSX.utils.book_append_sheet(wb, ws, name);
   });
-  const H = [...state.historial].sort((a,b) => (b.fecha||'').localeCompare(a.fecha||'')).map(h => Object.fromEntries(HF.map(f => [f.l, h[f.k]])));
-  add(H.length ? H : [Object.fromEntries(HF.map(f => [f.l, '']))], 'Historial', HF.map(f => ({wch: f.k === 'descripcion' ? 60 : 16})));
+  const HFX = HF.filter(f => !f.sig);
+  const H = [...state.historial].sort((a,b) => (b.fecha||'').localeCompare(a.fecha||'')).map(h => Object.fromEntries(HFX.map(f => [f.l, h[f.k]])));
+  add(H.length ? H : [Object.fromEntries(HFX.map(f => [f.l, '']))], 'Historial', HFX.map(f => ({wch: f.k === 'descripcion' ? 60 : 16})));
   const M = [...state.mediciones].sort((a,b) => (b.fecha||'').localeCompare(a.fecha||'')).map(h => Object.fromEntries(MDF.map(f => [f.l, f.t === 'num' ? (num(h[f.k]) ?? '') : h[f.k]])));
   add(M.length ? M : [Object.fromEntries(MDF.map(f => [f.l, '']))], 'Mediciones', MDF.map(f => ({wch: 18})));
   const PZ = state.historial.filter(h => h.paseNo).sort((a, b) => (num(b.paseNo) || 0) - (num(a.paseNo) || 0)).map(h => {
@@ -5294,7 +5420,7 @@ function exportXlsx(){
     const out = parseD(h.paseFecha), back = parseD(h.paseEntrada);
     return {'Pase No.': num(h.paseNo) ?? h.paseNo, 'Fecha del pase': h.paseFecha, 'Hora de salida': h.paseHora, 'Motor': h.motorId, 'Descripción del motor': m.nombre || '', 'Planta': m.planta || '', 'Línea': m.linea || '',
       'Proveedor o taller': h.proveedor, 'Dirección': h.paseDireccion, 'Propósito': h.paseProposito, 'Tipo de vehículo': h.paseVehiculo, 'Placas': h.pasePlacas, 'Piloto': h.pasePiloto,
-      'Solicitante': h.paseSolicitante, 'Autoriza': h.paseAutoriza, 'Retorno estimado': h.paseRetorno, 'Entrada a planta': h.paseEntrada,
+      'Solicitante': h.paseSolicitante, 'Autoriza': h.paseAutoriza, 'Recibe (auditoría)': h.paseRecibe, 'Firmas digitales': [h.paseFirmaPiloto && 'Piloto', h.paseFirmaAutoriza && 'Autorización', h.paseFirmaRecibe && 'Recibido'].filter(Boolean).join(', ') || 'Ninguna', 'Retorno estimado': h.paseRetorno, 'Entrada a planta': h.paseEntrada,
       'Estado': back ? 'En planta' : 'Fuera de planta', 'Días fuera': out ? Math.max(0, diffDays(out, back || today())) : '',
       'Artículos': paseItemsOf(h).map(x => `${x.c ? x.c + ' x ' : ''}${x.d}`).join('; '), 'Observaciones': h.paseObs, 'Aviso SAP': h.aviso, 'OT': h.ot};
   });
@@ -5438,6 +5564,7 @@ document.addEventListener('click', ev => {
     case 'es-out': esOutModal(id); break;
     case 'pase-ver': pasePreview(id); break;
     case 'pase-edit': paseEditModal(id); break;
+    case 'pase-firmar': paseEditModal(id, true); break;
     case 'pase-in': paseInModal(id); break;
     case 'med-new': medModal(id); break;
     case 'ins-new': insulModal(id); break;
