@@ -365,7 +365,7 @@ body.dark .ev-drop{background:#1f1418;border-color:#4a3a40}body.dark .ev-ls li{b
 @media (prefers-reduced-motion:reduce){.pz-ir.new{animation:none}}
 .pz-add-w{display:flex;align-items:center;gap:12px;margin-top:4px}
 .pz-add{gap:6px}.pz-add svg{width:15px;height:15px}
-.pp-many .pp-r2{margin:14px 0}.pp-many .pp-vh td{height:34px}.pp-many .pp-it{margin-top:14px}.pp-many .pp-it td{height:22px;padding:2px 6px}.pp-many .pp-ob{margin-top:16px;min-height:34px}.pp-many .pp-fi{margin-top:44px}.pp-many .pp-ft{margin-top:12px}
+.pp-many .pp-r2{margin:14px 0}.pp-many .pp-vh td{height:34px}.pp-many .pp-it{margin-top:14px}.pp-many .pp-it td{height:22px;padding:2px 6px;line-height:1.15}.pp-many .pp-ob{margin-top:16px;min-height:34px}.pp-many .pp-fi{margin-top:40px}.pp-many .pp-ft{margin-top:12px}
 .pz-ih span{font-size:12.5px;font-weight:600;color:var(--muted)}
 .pz-it.err .pz-ir:first-child input[data-k=d]{border-color:var(--bad)}
 .pz-btn{gap:6px}
@@ -393,25 +393,25 @@ body.dark .pz-tg{background:#2a1a1f}
 .pp-logo{text-align:center;padding:6px 10px}.pp-logo img{width:78%;max-width:210px;height:auto;display:inline-block}
 .pp-tt{text-align:center;font-weight:700;font-size:14px}
 .pp-c{text-align:center;font-size:13.5px;padding:3px 6px}
-.pp-r2{display:flex;justify-content:space-between;align-items:center;margin:22px 0 22px}
+.pp-r2{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
 .pp-dt{width:35.5%!important}.pp-dt th,.pp-dt td{text-align:center;padding:3px 6px}.pp-dt th{font-weight:700}
 .pp-dt tr:first-child th:nth-child(1){width:28%}.pp-dt tr:first-child th:nth-child(3){width:21%}
 .pp-no{display:flex;align-items:center;gap:22px;margin-right:9.5%}
 .pp-no span{color:#E00000;font:700 14px Arial,sans-serif}
 .pp-no b{display:flex;align-items:center;justify-content:center;min-width:72px;height:50px;border:2px solid #000;font-weight:400;font-size:14px;padding:0 8px}
-.pp-vh td{height:44px;vertical-align:top;padding-top:6px}
+.pp-vh td{height:38px;vertical-align:top;padding-top:6px}
 .pp-vh tr.pp-lo td{height:auto;vertical-align:middle;padding:4px 6px}
-.pp-it{margin-top:24px}
+.pp-it{margin-top:16px}
 .pp-it th{font-weight:700;text-align:left}.pp-it th+th{text-align:center}
 .pp-it td{height:27px;text-align:center}
-.pp-ob{border:1px solid #000;margin-top:30px;min-height:42px;padding:6px 4px}
-.pp-fi{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8%;margin-top:70px}
+.pp-ob{border:1px solid #000;margin-top:20px;min-height:40px;padding:6px 4px}
+.pp-fi{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8%;margin-top:52px}
 .pp-fi div{display:flex;flex-direction:column;align-items:center;text-align:center}
 .pp-fi span{min-height:16px;font-size:12px}
 .pp-fi i{display:block;width:100%;border-top:2px solid #000;margin:3px 0 6px}
 .pp-fi small{font-size:10.5px}
-.pp-ft{margin:26px 0 0;font-size:9.5px;color:#777;text-align:right}
-@page pase{size:landscape;margin:12mm}
+.pp-ft{margin:14px 0 0;font-size:9.5px;color:#777;text-align:right}
+@page pase{size:landscape;margin:10mm}
 @media print{
   body.print-pase{background:#fff!important}
   body.print-pase::before,body.print-pase::after{display:none!important}
@@ -1060,6 +1060,9 @@ legend{font:600 17px var(--ff-h);color:var(--navy);padding:0;margin-bottom:10px}
 .ax-n{font:700 15px/1.2 var(--ff-h);color:#120005;grid-column:1}
 .ax-b{grid-column:2;grid-row:1/3;min-width:26px;height:26px;border-radius:13px;color:#fff;font:700 13px/26px var(--ff);text-align:center;padding:0 7px}
 .ax-0{grid-column:2;grid-row:1/3;font-size:12px;color:var(--faint)}
+.auxc.sinm{border-style:dashed;background:#FAFBFC}
+.auxc.sinm .ax-n{color:#3d4350}
+body.dark .auxc.sinm{background:transparent}
 .eqp{scroll-margin-top:80px}
 .eqp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
 .eqp-h h2{font:700 24px/1.1 var(--ff-h);color:#120005}
@@ -1961,6 +1964,7 @@ body.dark .ins-cur{background:#1B1215;border-color:#3a2a2f}body.dark .ins-bar{ba
     <div class="tools">
       <button class="sync" id="sync" data-st="local" type="button"><i></i><span>Modo local</span></button>
       <button class="thbtn" id="srchbtn" type="button" aria-label="Buscar motores" title="Buscar motores (Ctrl + K)"></button>
+      <button class="thbtn" id="xlsbtn" data-a="export" type="button" aria-label="Descargar datos en Excel" title="Descargar en Excel: motores, historial, pases de salida y mediciones"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></button>
       <button class="thbtn" id="thbtn" data-a="theme" type="button" aria-label="Cambiar a modo oscuro"></button>
       <button class="lockbtn" id="lockbtn" data-a="lock" type="button"></button>
     </div>
@@ -4186,7 +4190,11 @@ function renderLay(){
   const I = idx[P.id] || {motores:[], lineas:{}, sinLinea:[]};
   const LI = I.lineas[L.id] || {motores:[], eq:{}, sinEq:[]};
   const sel = R.e ? L.eq.find(e => e.cod === R.e) : null;
-  const aux = L.eq.filter(e => e.aux && (LI.eq[e.cod] || []).length);
+  /* tarjetas debajo del dibujo: sistemas auxiliares y todo equipo que no está dibujado porque todavía no tiene motores */
+  const hasM = e => (LI.eq[e.cod] || []).length > 0;
+  const conM0 = L.eq.filter(e => !e.aux && (hasM(e) || e.fijo));
+  const drawn = new Set((conM0.some(hasM) ? conM0 : L.eq.filter(e => !e.aux)).map(e => e.cod));
+  const aux = L.eq.filter(e => !drawn.has(e.cod));
   const al = nAlert(LI.motores);
   const selMs = sel ? (LI.eq[sel.cod] || []) : [];
   v.innerHTML = `${crumbsHtml([{l:'Taxonomía', a:'lay'}, {l:PAIS_N[P.pais], a:'lay-c', v:P.pais}, {l:P.nombre, a:'lay-p', v:P.id}, {l:LID(L)}])}
@@ -4197,7 +4205,7 @@ function renderLay(){
   <section class="panel stage-p"><div class="stage">${lineSvg(L, LI, sel && sel.cod)}</div>
     <div class="leg-l"><span class="mob-only">Desliza el dibujo de lado para ver toda la línea.</span>${al ? `<span><i class="lg-bad">2 de 4</i>Motores en alerta de los que tiene el equipo</span>` : ''}<span class="muted">Toca un equipo para ver sus motores.</span></div>
   </section>
-  ${aux.length ? `<div class="auxs">${aux.map(e => { const ms = LI.eq[e.cod] || []; const st = worstOf(ms); return `<button class="auxc ${sel && sel.cod === e.cod ? 'on' : ''}" data-a="lay-eq" data-v="${esc(e.cod)}"><span class="ax-c">${esc(e.sap)}</span><span class="ax-n">${esc(e.nombre)}</span>${ms.length ? (nAlert(ms) ? `<span class="ax-p ax-bad">${nAlert(ms)} de ${ms.length} en alerta</span>` : `<span class="ax-p ax-ok">${pl(ms.length,'motor','motores')}</span>`) : '<span class="ax-0">Sin motores</span>'}</button>`; }).join('')}</div>` : ''}
+  ${aux.length ? `<div class="auxs">${aux.map(e => { const ms = LI.eq[e.cod] || []; const st = worstOf(ms); return `<button class="auxc ${ms.length ? '' : 'sinm'} ${sel && sel.cod === e.cod ? 'on' : ''}" data-a="lay-eq" data-v="${esc(e.cod)}" ${ms.length ? '' : 'title="Equipo sin motores registrados. Tócalo para agregar uno."'}><span class="ax-c">${esc(e.sap)}</span><span class="ax-n">${esc(e.nombre)}</span>${ms.length ? (nAlert(ms) ? `<span class="ax-p ax-bad">${nAlert(ms)} de ${ms.length} en alerta</span>` : `<span class="ax-p ax-ok">${pl(ms.length,'motor','motores')}</span>`) : '<span class="ax-0">Sin motores</span>'}</button>`; }).join('')}</div>` : ''}
   ${sel ? '' : (al ? lineAlerts(L, LI) : '')}
   <section class="panel eqp" id="eqp">${sel ? `<div class="eqp-h"><div><span class="eqp-c">${esc(sel.sap)}${sel.aux ? ', sistema auxiliar' : ''}</span><h2>${esc(sel.nombre)}</h2></div><div class="eqp-a"><span class="sm">${pl(selMs.length,'motor','motores')}${selMs.length ? `, ${fmtN(kwSum(selMs),1)} kW` : ''}${nAlert(selMs) ? `, <b class="ink">${nAlert(selMs)} con alerta${nAlert(selMs) === 1 ? '' : 's'}</b>` : ''}</span><button class="btn btn-sm btn-pri" data-a="new-eq" data-id="${esc(sel.cod)}" data-v="${esc(P.id + '|' + L.id)}">${ic('plus')} Agregar motor</button></div></div>
       ${selMs.length ? motorTable(selMs) : `<div class="empty" style="padding:28px 16px"><p>Este equipo no tiene motores registrados. Al crear o editar un motor, pon este número en “N.º de equipo SAP”.</p></div>`}`
@@ -5145,6 +5153,11 @@ function paseInModal(hid){
 function printPase(h){
   let el = $('#pase-print'); if (!el) { el = document.createElement('div'); el.id = 'pase-print'; document.body.appendChild(el); }
   el.innerHTML = paseHtml(h);
+  /* si el pase trae muchas líneas largas, se reduce un poco para que quepa en una hoja */
+  const ms = document.createElement('div'); ms.style.cssText = 'position:absolute;left:-9999px;top:0;width:979px';
+  ms.innerHTML = paseHtml(h); document.body.appendChild(ms);
+  const ph = ms.firstElementChild.getBoundingClientRect().height; ms.remove();
+  el.style.zoom = ph > 690 ? String(Math.max(.6, 690 / ph)) : '';
   document.body.classList.add('print-pase');
   const done = () => { document.body.classList.remove('print-pase'); window.removeEventListener('afterprint', done); window.removeEventListener('focus', done); };
   window.addEventListener('afterprint', done);
@@ -5254,14 +5267,40 @@ function exportXlsx(){
   }
   const wb = XLSX.utils.book_new();
   const add = (data, name, widths) => { const ws = XLSX.utils.json_to_sheet(data); ws['!cols'] = widths; XLSX.utils.book_append_sheet(wb, ws, name); };
-  add(rows, 'Motores', Object.keys(rows[0] || {}).map(k => ({wch: Math.min(40, Math.max(12, k.length + 2))})));
+  /* una hoja por unidad de negocio, con las columnas del Excel original (MÁQUINA, U.T., CODIGO, TAG…) */
+  const UCOL = [['MÁQUINA','linea',16],['U.T.','ut',30],['CODIGO','equipoSap',11],['TAG','id',10],['EQUIPO','equipo',30],['MOTOR','nombre',46],['MARCA','marca',14],['TIPO','modelo',18],['VOLTAJE','voltaje',10],['KW','kw',8],['A','corriente',10],['HZ','hz',6],['RPM','rpm',8]];
+  const UORD = ['Guatemala','Costa Rica'], usado = new Set();
+  const unidades = uniq(state.motores.map(m => `${m.pais || 'Guatemala'}|${m.planta || 'Sin planta'}`))
+    .sort((a, b) => { const [pa, na] = a.split('|'), [pb, nb] = b.split('|'); const ord = (pais, n) => { const i = PLANTAS.findIndex(P => norm(P.nombre) === norm(n) && (P.pais === 'CR') === (pais === 'Costa Rica')); return i < 0 ? 99 : i; }; return (UORD.indexOf(pa) - UORD.indexOf(pb)) || (ord(pa, na) - ord(pb, nb)) || na.localeCompare(nb, 'es'); });
+  const natId = (a, b) => String(a.id).localeCompare(String(b.id), 'es', {numeric:true});
+  unidades.forEach(u => {
+    const [pais, planta] = u.split('|');
+    const ms = state.motores.filter(m => `${m.pais || 'Guatemala'}|${m.planta || 'Sin planta'}` === u)
+      .sort((a, b) => String(a.linea || '').localeCompare(String(b.linea || ''), 'es', {numeric:true}) || natId(a, b));
+    const data = ms.map(m => Object.fromEntries(UCOL.map(([h, k]) => { const v = m[k] ?? ''; const n = ['kw','hz','rpm','voltaje','corriente'].includes(k) && /^-?\d+(\.\d+)?$/.test(String(v).trim()) ? Number(v) : v; return [h, n]; })));
+    let name = `${planta.toUpperCase()} ${pais === 'Costa Rica' ? 'CR' : 'GT'}`.replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31);
+    while (usado.has(name)) name = name.slice(0, 29) + ' 2'; usado.add(name);
+    const ws = XLSX.utils.json_to_sheet(data.length ? data : [Object.fromEntries(UCOL.map(([h]) => [h, '']))], {header: UCOL.map(c => c[0])});
+    ws['!cols'] = UCOL.map(c => ({wch: c[2]}));
+    if (data.length) ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:data.length, c:UCOL.length - 1}})};
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  });
   const H = [...state.historial].sort((a,b) => (b.fecha||'').localeCompare(a.fecha||'')).map(h => Object.fromEntries(HF.map(f => [f.l, h[f.k]])));
   add(H.length ? H : [Object.fromEntries(HF.map(f => [f.l, '']))], 'Historial', HF.map(f => ({wch: f.k === 'descripcion' ? 60 : 16})));
   const M = [...state.mediciones].sort((a,b) => (b.fecha||'').localeCompare(a.fecha||'')).map(h => Object.fromEntries(MDF.map(f => [f.l, f.t === 'num' ? (num(h[f.k]) ?? '') : h[f.k]])));
   add(M.length ? M : [Object.fromEntries(MDF.map(f => [f.l, '']))], 'Mediciones', MDF.map(f => ({wch: 18})));
-  const plants = uniq(state.motores.map(m => m.planta || 'Sin planta'));
-  const S = plants.map(p => { const ms = state.motores.filter(m => (m.planta || 'Sin planta') === p); const r = {'Planta': p, 'Motores': ms.length, 'HP instalados': Math.round(ms.reduce((s,m) => s + (hpOf(m)||0), 0))}; ESTADOS.forEach(e => r[e.k] = ms.filter(m => m.estado === e.k).length); r['Preventivo vencido'] = ms.filter(m => cycle(m.ultimoMtto, m.frecMtto).st === 'bad').length; r['Medición fuera de rango'] = ms.filter(m => { const e = medEval(m); return e && e.worst && (e.worst.st === 'bad' || e.worst.st === 'warn'); }).length; return r; });
-  add(S, 'Resumen', Object.keys(S[0] || {Planta:1}).map(k => ({wch: Math.max(12, k.length + 2)})));
+  const PZ = state.historial.filter(h => h.paseNo).sort((a, b) => (num(b.paseNo) || 0) - (num(a.paseNo) || 0)).map(h => {
+    const m = state.motores.find(x => x.id === h.motorId) || {};
+    const out = parseD(h.paseFecha), back = parseD(h.paseEntrada);
+    return {'Pase No.': num(h.paseNo) ?? h.paseNo, 'Fecha del pase': h.paseFecha, 'Hora de salida': h.paseHora, 'Motor': h.motorId, 'Descripción del motor': m.nombre || '', 'Planta': m.planta || '', 'Línea': m.linea || '',
+      'Proveedor o taller': h.proveedor, 'Dirección': h.paseDireccion, 'Propósito': h.paseProposito, 'Tipo de vehículo': h.paseVehiculo, 'Placas': h.pasePlacas, 'Piloto': h.pasePiloto,
+      'Solicitante': h.paseSolicitante, 'Autoriza': h.paseAutoriza, 'Retorno estimado': h.paseRetorno, 'Entrada a planta': h.paseEntrada,
+      'Estado': back ? 'En planta' : 'Fuera de planta', 'Días fuera': out ? Math.max(0, diffDays(out, back || today())) : '',
+      'Artículos': paseItemsOf(h).map(x => `${x.c ? x.c + ' x ' : ''}${x.d}`).join('; '), 'Observaciones': h.paseObs, 'Aviso SAP': h.aviso, 'OT': h.ot};
+  });
+  if (PZ.length) add(PZ, 'Pases de salida', Object.keys(PZ[0]).map(k => ({wch: k === 'Artículos' || k === 'Descripción del motor' ? 50 : Math.max(12, k.length + 2)})));
+  const S = unidades.map(u => { const [pais, p] = u.split('|'); const ms = state.motores.filter(m => `${m.pais || 'Guatemala'}|${m.planta || 'Sin planta'}` === u); const r = {'País': pais, 'Unidad de negocio': p, 'Motores': ms.length, 'HP instalados': Math.round(ms.reduce((s,m) => s + (hpOf(m)||0), 0))}; ESTADOS.forEach(e => r[e.k] = ms.filter(m => m.estado === e.k).length); r['Preventivo vencido'] = ms.filter(m => cycle(m.ultimoMtto, m.frecMtto).st === 'bad').length; r['Medición fuera de rango'] = ms.filter(m => { const e = medEval(m); return e && e.worst && (e.worst.st === 'bad' || e.worst.st === 'warn'); }).length; return r; });
+  add(S, 'Resumen', Object.keys(S[0] || {'Unidad de negocio':1}).map(k => ({wch: Math.max(12, k.length + 2)})));
   XLSX.writeFile(wb, `Motores_Multi_${date}.xlsx`);
   toast('Excel descargado.');
 }
