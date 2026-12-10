@@ -3324,7 +3324,7 @@ function insulSec(m){
 function driveImg(u){ const mm = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); return mm ? `https://drive.google.com/thumbnail?id=${mm[1]}&sz=w1200` : u; }
 
 /* ============ Layout de líneas ============ */
-const E_ = (cod, nombre, t, aux, sap) => ({cod, sap: sap || cod, nombre, t: t || 'stand', aux: !!aux});
+const E_ = (cod, nombre, t, aux, sap, fijo) => ({cod, sap: sap || cod, nombre, t: t || 'stand', aux: !!aux, fijo: !!fijo});
 const PLANTAS = [
   {id:'TUBOACERO', pais:'GT', nombre:'Tuboacero', sigla:'TUB', lineas:[
     {id:'OM1687', nombre:'Oto Mills 1687', tipo:'Molino de tubería soldada', tag:'GT1-ESC-PAL-TUBOACE-OM1687-', al:['OTTO 1687','OTO MILLS 1687','OM1687','1687'], eq:[
@@ -3349,7 +3349,7 @@ const PLANTAS = [
       E_('101056','Desbobinador','bobina'), E_('101057','Empalmadora','cuchillas'), E_('101058','Acumulador','acumulador'),
       E_('101059','Perfiladora-SCF'), E_('101060','Perfiladora-ACB'), E_('101061','Perfiladora-Soldadura','soldadura'),
       E_('101062','Remetalizadora','spray'), E_('101063','Perfiladora-CAL'), E_('101064','Tren de corte','sierra'),
-      E_('101065','Vía rodillos','rodillos'), E_('101066','Empacadora','empaque'), E_('102462','Estenciladora OM765','marcado'),
+      E_('101065','Vía rodillos','rodillos'), E_('101066','Empacadora','empaque',0,0,1), E_('102462','Estenciladora OM765','marcado'),
       E_('101067','Sistema de soluble',0,1), E_('101068','Sistema eléctrico',0,1)]},
     {id:'TYH', et:'T&H', nombre:'T & H', tipo:'Molino de tubería soldada', tag:'GT1-ESC-PAL-TUBOACE-TYH----', al:['T&H','T & H','TYH','TH'], eq:[
       E_('101082','Desbobinador','bobina'), E_('101083','Empalmadora','cuchillas'), E_('101084','Acumulador','acumulador'),
@@ -3756,9 +3756,9 @@ const FLAG = {
   CR:'<rect width="60" height="40" fill="#002B7F"/><rect y="6.7" width="60" height="26.6" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#CE1126"/>'
 };
 function lineSvg(L, LI, sel, mini){
-  /* solo los equipos que tienen motores; si la línea todavía no tiene ninguno, se dibujan todos */
-  const conM = L.eq.filter(e => !e.aux && LI && (LI.eq[e.cod] || []).length);
-  const flujo = conM.length ? conM : L.eq.filter(e => !e.aux);
+  /* solo los equipos que tienen motores (o marcados como fijos); si la línea todavía no tiene ninguno, se dibujan todos */
+  const conM = L.eq.filter(e => !e.aux && ((LI && (LI.eq[e.cod] || []).length) || e.fijo));
+  const flujo = conM.some(e => LI && (LI.eq[e.cod] || []).length) ? conM : L.eq.filter(e => !e.aux);
   const FY = 236, PY = 164, PITCH = 106, MG = 56;
   const n = flujo.length, MINW = 620, mg = Math.max(MG, (MINW - (n - 1) * PITCH) / 2), W = mg * 2 + (n - 1) * PITCH;
   const xd = i => mg + i * PITCH;
