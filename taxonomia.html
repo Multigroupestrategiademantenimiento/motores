@@ -3524,13 +3524,14 @@ const PLANTAS = [
     {"id": "M2", "et": "Costanera M2", "nombre": "Costanera M2", "tipo": "Perfiladora de costanera", "tag": "GT1-ESC-PAL-TUBOACE-M2-----", "al": ["COSTANERA M2"], eq:[
       {"cod": "101116", "sap": "101116", "nombre": "Empalmadora", "t": "soldadura", "aux": false},
       {"cod": "SC-2", "sap": "", "nombre": "Bancada de Conformado", "t": "stand", "aux": false},
-      {"cod": "101119", "sap": "101119", "nombre": "Vía de Rodillos", "t": "rodillos", "aux": false},
+      {"cod": "101119", "sap": "101119", "nombre": "Vía de Rodillos", "t": "rodillos", "aux": false, "fijo": true},
       {"cod": "101121", "sap": "101121", "nombre": "Sistema de Soluble", "t": "stand", "aux": true}]},
     {"id": "M3", "et": "Costanera M3", "nombre": "Costanera M3", "tipo": "Perfiladora de costanera", "tag": "GT1-ESC-PAL-TUBOACE-M3-----", "al": ["COSTANERA M3"], eq:[
       {"cod": "102356", "sap": "102356", "nombre": "Desbobinador", "t": "bobina", "aux": false},
       {"cod": "102350", "sap": "102350", "nombre": "Empalmadora", "t": "soldadura", "aux": false},
       {"cod": "102363", "sap": "102363", "nombre": "Bancada de Conformado", "t": "stand", "aux": false},
       {"cod": "SC-4", "sap": "", "nombre": "Tren de Corte", "t": "cuchillas", "aux": false},
+      {"cod": "SC-5", "sap": "", "nombre": "Vía de Rodillos", "t": "rodillos", "aux": false, "fijo": true},
       {"cod": "102355", "sap": "102355", "nombre": "Sistema de Soluble", "t": "stand", "aux": true}]}
   ]},
   {id:'MAYACERO', pais:'GT', nombre:'Mayacero', sigla:'MAY', lineas:[
@@ -3893,9 +3894,8 @@ const FLAG = {
   CR:'<rect width="60" height="40" fill="#002B7F"/><rect y="6.7" width="60" height="26.6" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#CE1126"/>'
 };
 function lineSvg(L, LI, sel, mini){
-  /* solo los equipos que tienen motores (o marcados como fijos); si la línea todavía no tiene ninguno, se dibujan todos */
-  const conM = L.eq.filter(e => !e.aux && ((LI && (LI.eq[e.cod] || []).length) || e.fijo));
-  const flujo = conM.some(e => LI && (LI.eq[e.cod] || []).length) ? conM : L.eq.filter(e => !e.aux);
+  /* se dibujan todos los equipos de la taxonomía (menos los sistemas auxiliares), tengan o no motores */
+  const flujo = L.eq.filter(e => !e.aux);
   const FY = 236, PY = 164, PITCH = 106, MG = 56;
   const n = flujo.length, MINW = 620, mg = Math.max(MG, (MINW - (n - 1) * PITCH) / 2), W = mg * 2 + (n - 1) * PITCH;
   const xd = i => mg + i * PITCH;
@@ -4224,10 +4224,8 @@ function renderLay(){
   const I = idx[P.id] || {motores:[], lineas:{}, sinLinea:[]};
   const LI = I.lineas[L.id] || {motores:[], eq:{}, sinEq:[]};
   const sel = R.e ? L.eq.find(e => e.cod === R.e) : null;
-  /* tarjetas debajo del dibujo: sistemas auxiliares y todo equipo que no está dibujado porque todavía no tiene motores */
-  const hasM = e => (LI.eq[e.cod] || []).length > 0;
-  const conM0 = L.eq.filter(e => !e.aux && (hasM(e) || e.fijo));
-  const drawn = new Set((conM0.some(hasM) ? conM0 : L.eq.filter(e => !e.aux)).map(e => e.cod));
+  /* tarjetas debajo del dibujo: solo los sistemas auxiliares (todos los demás equipos van en el dibujo) */
+  const drawn = new Set(L.eq.filter(e => !e.aux).map(e => e.cod));
   const aux = L.eq.filter(e => !drawn.has(e.cod));
   const al = nAlert(LI.motores);
   const selMs = sel ? (LI.eq[sel.cod] || []) : [];
